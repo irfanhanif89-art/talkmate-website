@@ -24,6 +24,17 @@ const INDUSTRIES = [
 const TEAM_SIZES = ['Just me', '2 to 4', '5 to 9', '10 to 24', '25 or more']
 const CALL_VOLUMES = ['Under 25', '25 to 50', '50 to 150', '150 to 300', 'More than 300']
 
+// Calendly pre-fills the "we call you" phone field from ?location=, but it
+// needs international format. Turns "0412 345 678" into "+61412345678".
+function toE164AU(raw: string): string {
+  const d = raw.replace(/[^\d+]/g, '')
+  if (!d) return ''
+  if (d.startsWith('+')) return d
+  if (d.startsWith('61')) return '+' + d
+  if (d.startsWith('0')) return '+61' + d.slice(1)
+  return ''
+}
+
 const STEPS = [
   ['1 minute', 'Tell us about your business below.'],
   ['20 minutes', 'Pick a time for a setup call. We ask about your services, hours and how you take jobs.'],
@@ -35,7 +46,7 @@ export default function TrialPage() {
   const [plan, setPlan] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [done, setDone] = useState<{ name: string; email: string } | null>(null)
+  const [done, setDone] = useState<{ name: string; email: string; phone: string } | null>(null)
 
   useEffect(() => {
     captureAttribution()
@@ -59,7 +70,7 @@ export default function TrialPage() {
       if (!res.ok || out.ok === false) throw new Error(out.error || 'Something went wrong. Please try again.')
       track('generate_lead', { lead_type: 'trial', industry: data.industry, team_size: data.team_size })
       trackAdsConversion(ADS_TRIAL_CONVERSION)
-      setDone({ name: data.full_name ?? '', email: data.email ?? '' })
+      setDone({ name: data.full_name ?? '', email: data.email ?? '', phone: data.phone ?? '' })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setError((err as Error).message)
@@ -69,7 +80,7 @@ export default function TrialPage() {
   }
 
   const calendlySrc = done
-    ? `${CALENDLY_URL}?embed_domain=talkmate.com.au&embed_type=Inline&hide_gdpr_banner=1&primary_color=e8622a&name=${encodeURIComponent(done.name)}&email=${encodeURIComponent(done.email)}`
+    ? `${CALENDLY_URL}?embed_domain=talkmate.com.au&embed_type=Inline&hide_gdpr_banner=1&primary_color=e8622a&name=${encodeURIComponent(done.name)}&email=${encodeURIComponent(done.email)}${toE164AU(done.phone) ? `&location=${encodeURIComponent(toE164AU(done.phone))}` : ''}`
     : ''
 
   return (
