@@ -5,14 +5,15 @@ import Footer from '@/components/Footer'
 import StickyBottomBar from '@/components/StickyBottomBar'
 import ChatbotWidget from '@/components/ChatbotWidget'
 import AttributionCapture from '@/components/AttributionCapture'
+import { GOOGLE_ADS_ID } from '@/lib/track'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://talkmate.com.au'),
   title: "TalkMate, Australia's AI Receptionist for Small Business",
-  description: 'TalkMate is your AI receptionist. Answers every call in 2 seconds, takes orders, upsells customers, and never calls in sick. Live in 24 hours.',
+  description: 'TalkMate is an AI receptionist for Australian businesses with more calls than people. It answers every call 24/7, takes the details, books jobs and alerts you in the app. Free 7-day trial.',
   openGraph: {
     title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is your AI receptionist. Answers every call in 2 seconds, takes orders, upsells customers, and never calls in sick. Live in 24 hours.',
+    description: 'TalkMate is an AI receptionist for Australian businesses with more calls than people. It answers every call 24/7, takes the details, books jobs and alerts you in the app. Free 7-day trial.',
     url: 'https://talkmate.com.au',
     siteName: 'TalkMate',
     locale: 'en_AU',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is your AI receptionist. Answers every call in 2 seconds, takes orders, upsells customers, and never calls in sick. Live in 24 hours.',
+    description: 'TalkMate is an AI receptionist for Australian businesses with more calls than people. It answers every call 24/7, takes the details, books jobs and alerts you in the app. Free 7-day trial.',
     images: ['/og-image.png'],
   },
 }
@@ -45,16 +46,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }}
           />
         )}
-        {gaId && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}');`,
-              }}
-            />
-          </>
-        )}
+        {/* One gtag.js load serves both Google Analytics (gaId) and Google Ads
+            (GOOGLE_ADS_ID, needed for the trial-request conversion). */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId || GOOGLE_ADS_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());${gaId ? `gtag('config','${gaId}');` : ''}gtag('config','${GOOGLE_ADS_ID}');`,
+          }}
+        />
         {clarityId && (
           <script
             dangerouslySetInnerHTML={{
