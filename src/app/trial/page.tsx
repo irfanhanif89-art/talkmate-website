@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { captureAttribution, readAttribution } from '@/lib/attribution'
-import { track } from '@/lib/track'
+import { track, trackAdsConversion, ADS_TRIAL_CONVERSION } from '@/lib/track'
 
 // Free 7-day trial request. TalkMate sets every agent up by hand, so this is a
 // short qualifying form, then the visitor books a 20-minute setup call in
@@ -58,6 +58,7 @@ export default function TrialPage() {
       const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
       if (!res.ok || out.ok === false) throw new Error(out.error || 'Something went wrong. Please try again.')
       track('generate_lead', { lead_type: 'trial', industry: data.industry, team_size: data.team_size })
+      trackAdsConversion(ADS_TRIAL_CONVERSION)
       setDone({ name: data.full_name ?? '', email: data.email ?? '' })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
