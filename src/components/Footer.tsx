@@ -24,7 +24,6 @@ export default function Footer() {
           { href: '/how-it-works', label: 'How it works' },
           { href: '/features', label: 'Features' },
           { href: '/pricing', label: 'Pricing' },
-          { href: '/features#command', label: 'TalkMate Command' },
           { href: '/industries', label: 'Industries' },
         ]} />
 
