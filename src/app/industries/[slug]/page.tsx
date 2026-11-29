@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero'
 import FinalCTA from '@/components/FinalCTA'
 import IndustryDemo from '@/components/IndustryDemo'
 import AvatarCard from '@/components/AvatarCard'
-import { Check, MessageSquare } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { INDUSTRIES, getIndustry, INDUSTRY_CRM } from '@/lib/industries'
 import { Database } from 'lucide-react'
 import { receptionistForIndustry } from '@/lib/receptionists'
@@ -85,40 +85,6 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
               </div>
             </div>
             <IndustryDemo business={ind.demo.business} bubbles={ind.demo.bubbles} />
-          </div>
-        </div>
-      </section>
-
-      {/* Command for this industry */}
-      <section style={{ background: 'var(--light)' }}>
-        <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
-          <div style={{
-            background: 'white', border: '1px solid var(--edge)',
-            borderRadius: 18, padding: 32,
-            display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(220px, 360px)', gap: 32, alignItems: 'center',
-          }} className="cmd-grid">
-            <style>{`@media (max-width: 880px) { .cmd-grid { grid-template-columns: 1fr !important; } }`}</style>
-            <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 10px', borderRadius: 99, background: 'rgba(232,98,42,0.1)', color: 'var(--orange)', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', marginBottom: 12 }}>
-                <MessageSquare size={12} /> TALKMATE COMMAND · GROWTH & PRO
-              </div>
-              <h3 style={{ fontSize: 24, fontWeight: 800, color: 'var(--navy)', letterSpacing: '-0.5px', marginBottom: 8 }}>
-                Run your business by texting.
-              </h3>
-              <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.65 }}>{ind.command.intro}</p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-              {ind.command.examples.map(c => (
-                <span key={c} style={{
-                  fontSize: 12, fontWeight: 600,
-                  padding: '8px 12px',
-                  background: 'rgba(232,98,42,0.06)',
-                  border: '1px solid rgba(232,98,42,0.2)',
-                  borderRadius: 99,
-                  color: 'var(--navy)',
-                }}>&ldquo;{c}&rdquo;</span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

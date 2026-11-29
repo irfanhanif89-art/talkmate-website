@@ -18,7 +18,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
     faqs: [
       { q: 'How long does setup take?', a: 'Usually within 48 hours. We do it for you: a 20-minute setup call, then we train the agent on your business, test it with you and help you set up call forwarding.' },
       { q: 'Do I need to change my phone number?', a: 'No. Forward your existing business number to the TalkMate number we provision. Customers keep calling the same number you\'ve always advertised.' },
-      { q: 'What if my menu or services change?', a: 'Update them from the portal. Changes sync to your AI agent within seconds. Or, on Growth and Pro plans, just text TalkMate Command: "Add prawn cutlets $18.50 to specials" and it updates instantly.' },
+      { q: 'What if my menu or services change?', a: 'Update them from the portal. Changes sync to your AI agent within seconds.' },
       { q: 'Can I review what TalkMate sounds like before going live?', a: 'Yes. Once we\'ve trained your agent, you call the preview number and listen. We don\'t go live until you approve it.' },
     ],
   },

@@ -1,8 +1,7 @@
 import PageHero from '@/components/PageHero'
-import TwoProducts from '@/components/TwoProducts'
 import FeatureRow from '@/components/FeatureRow'
 import FinalCTA from '@/components/FinalCTA'
-import { Phone, MessageSquare, FileText, Volume2, Zap, ListChecks, Bell, Activity, CreditCard, Database, BarChart, Globe, Sparkles, Upload, Users, ListFilter, GitBranch, Search, Download, MessageCircle, CalendarDays, MapPin, Tag, Inbox as InboxIcon, Star, PhoneMissed, Bot, LineChart } from 'lucide-react'
+import { Phone, FileText, Volume2, Zap, ListChecks, Bell, Activity, CreditCard, Database, BarChart, Globe, Sparkles, Upload, Users, ListFilter, GitBranch, Search, Download, CalendarDays, MapPin, Tag, Inbox as InboxIcon, Star, PhoneMissed, Bot, LineChart } from 'lucide-react'
 
 const CORE = [
   { icon: Phone, title: 'AI Receptionist', body: 'Answers every call in under 2 seconds. Trained on your business. Speaks your menu, your prices, your hours.', accent: '#E8622A' },
@@ -17,7 +16,6 @@ const CORE = [
   { icon: Bell, title: 'SMS confirmations and reminders', body: 'Automatic confirmations and 24-hour and 2-hour reminders keep customers informed and slash no-shows.', accent: '#F59E0B' },
   { icon: Tag, title: 'Automated waitlist management', body: 'When a booking cancels, the next caller on the waitlist is texted immediately with a 30-minute claim window. Slots refill themselves.', accent: '#8B5CF6' },
   { icon: Users, title: 'Account client management', body: 'Trade accounts with multiple linked phone numbers. Account rates auto-apply when any linked number calls.', accent: '#06B6D4' },
-  { icon: MessageSquare, title: 'TalkMate Command', body: 'Run your business from the TalkMate app. Ask about calls, update your services or check results, in plain English, by typing or talking.', accent: '#1565C0' },
   { icon: Volume2, title: 'Australian voice and accent', body: 'Real Australian voice. Customers hear someone who sounds like a local.', accent: '#22C55E' },
   { icon: ListChecks, title: 'Order & job capture', body: 'Items, quantities, addresses, vehicles, urgency. Captured perfectly every time.', accent: '#8B5CF6' },
   { icon: FileText, title: 'Full transcripts and recordings', body: 'Every call logged with searchable transcript and audio. Flag wrong responses to retrain.', accent: '#EC4899' },
@@ -33,7 +31,6 @@ const CRM = [
   { icon: GitBranch, title: 'Pipeline view (real estate, trades, professional services)', body: 'Kanban board with default stages per industry. Drag cards between stages, or let calls auto-move them based on outcome (e.g. booking made → Inspection Booked).', accent: '#E8622A' },
   { icon: Search, title: 'Contact search and merge', body: 'Search by name or phone. Merge duplicates with one click — call history combines automatically.', accent: '#8B5CF6' },
   { icon: Download, title: 'CSV import and export', body: 'Bring an existing customer list across in 4 steps. Export everything anytime — name, phone, tags, call counts, industry data.', accent: '#06B6D4' },
-  { icon: MessageCircle, title: 'Command queries against contact database', body: '"Find Christina from Melbourne", "Show me lapsed regulars", "Who called about pricing this week?" All answered in the TalkMate app.', accent: '#F59E0B' },
 ]
 
 const RELIABILITY = [
@@ -56,8 +53,6 @@ export default function FeaturesPage() {
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
-      <TwoProducts />
-
       <section style={{ background: 'var(--navy)' }}>
         <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
@@ -66,7 +61,7 @@ export default function FeaturesPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 14 }}>
             {CORE.map(f => (
-              <div key={f.title} id={f.title === 'TalkMate Command' ? 'command' : undefined} style={{ scrollMarginTop: 80 }}>
+              <div key={f.title} style={{ scrollMarginTop: 80 }}>
                 <FeatureRow icon={f.icon} title={f.title} body={f.body} accent={f.accent} />
               </div>
             ))}

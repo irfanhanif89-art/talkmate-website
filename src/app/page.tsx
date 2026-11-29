@@ -612,8 +612,6 @@ export default function HomePage() {
                   <li>200 booking SMS confirmations and reminders</li>
                   <li>Automated waitlist management</li>
                   <li>Live distance quoting on calls</li>
-                  <li>Ask TalkMate anything in the app</li>
-                  <li>50 commands per day</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=growth">Start free trial</a>
               </div>
@@ -628,7 +626,6 @@ export default function HomePage() {
                   <li><strong>Unlimited calls</strong></li>
                   <li>Up to 3 locations</li>
                   <li>500 booking SMS confirmations and reminders</li>
-                  <li>Unlimited commands per day</li>
                   <li>Dedicated onboarding specialist</li>
                   <li>Priority phone support</li>
                 </ul>
