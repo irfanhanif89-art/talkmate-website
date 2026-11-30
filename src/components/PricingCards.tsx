@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Check, Sparkles } from 'lucide-react'
 import { EofyWas, EofyBadge } from '@/components/EofySale'
 
@@ -108,6 +109,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
   const isDark = background === 'dark'
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
   const isAnnual = cycle === 'annual'
+  const router = useRouter()
 
   return (
     <section style={{ background: isDark ? 'var(--navy)' : 'var(--light)', color: isDark ? 'white' : 'var(--navy)' }}>
@@ -188,15 +190,18 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
             const popular = p.popular
             const price = isAnnual ? p.annual : p.monthly
             const cardCta = isAnnual
-              ? `Get Started — Save $${formatAud(p.annual_savings)}`
+              ? `Get started, save $${formatAud(p.annual_savings)}`
               : p.cta
             const cardHref = isAnnual
               ? `${p.ctaHref}&billing=annual`
               : `${p.ctaHref}&billing=monthly`
 
             return (
-              <div key={p.name} style={{
+              // Whole card opens the trial form for this plan: Clarity showed a
+              // visitor clicking the price itself repeatedly with no effect.
+              <div key={p.name} onClick={() => router.push(cardHref)} style={{
                 position: 'relative',
+                cursor: 'pointer',
                 background: isDark ? (popular ? 'linear-gradient(135deg, rgba(232,98,42,0.08), rgba(74,159,232,0.04))' : 'rgba(255,255,255,0.03)') : 'white',
                 border: `${popular ? 2 : 1}px solid ${popular ? 'var(--orange)' : isDark ? 'rgba(255,255,255,0.07)' : 'var(--edge)'}`,
                 borderRadius: 18,
