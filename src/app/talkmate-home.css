@@ -874,6 +874,10 @@
 .tm-home .price-cta:hover { background: rgba(255, 255, 255, 0.08); border-color: #3a446a; }
 .tm-home .price-card.popular .price-cta { background: linear-gradient(180deg, var(--orange), #E85A26); border: none; box-shadow: 0 12px 30px -12px rgba(255, 107, 53, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
 .tm-home .price-card.popular .price-cta:hover { filter: brightness(1.08); }
+/* Whole price card is clickable: the CTA's hit area stretches over the card
+   (Clarity showed visitors clicking the price itself with no effect). */
+.tm-home .price-card { cursor: pointer; }
+.tm-home .price-cta::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 .tm-home .price-footnote { text-align: center; margin: 32px auto 0; font-size: 12.5px; color: var(--vmuted); max-width: 680px; line-height: 1.6; }
 
 /* ---------- Mobile adjustments for new sections ---------- */
