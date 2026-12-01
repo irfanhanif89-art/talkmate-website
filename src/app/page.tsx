@@ -585,15 +585,15 @@ export default function HomePage() {
               <div className="price-card">
                 <p className="price-name">Starter</p>
                 <div className="price-amount"><EofyWas net={299} /><strong>$299</strong><span>/month</span></div>
-                <p className="price-setup">No setup fee</p>
-                <p className="price-desc">For single-location businesses that want to stop missing calls and start capturing every order.</p>
+                <p className="price-setup">No setup fee. That&apos;s under $10 a day.</p>
+                <p className="price-desc">For a business with one location that wants every call answered and every job captured.</p>
                 <ul className="price-bullets">
                   <li><strong>1 location</strong></li>
                   <li><strong>300 calls</strong> per month</li>
-                  <li>24/7 AI receptionist</li>
-                  <li>Order taking and FAQs</li>
-                  <li>Upselling on every call</li>
-                  <li>Live dashboard</li>
+                  <li>24/7 AI receptionist, built for you</li>
+                  <li>Takes job details and answers FAQs</li>
+                  <li>Emergency calls put through to you</li>
+                  <li>Every call recorded and summarised in the app</li>
                   <li>Email support</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=starter">Start free trial</a>
@@ -604,14 +604,14 @@ export default function HomePage() {
                 <p className="price-name">Growth</p>
                 <div className="price-amount"><EofyWas net={499} /><strong>$499</strong><span>/month</span></div>
                 <p className="price-setup">No setup fee</p>
-                <p className="price-desc">For businesses ready to go further. All calls answered plus job scheduling, all run from the TalkMate app.</p>
+                <p className="price-desc">For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.</p>
                 <ul className="price-bullets">
                   <li><strong>Everything in Starter</strong></li>
                   <li><strong>800 calls</strong> per month</li>
-                  <li>Job scheduler with driver availability</li>
+                  <li>Job scheduler with team availability</li>
                   <li>200 booking SMS confirmations and reminders</li>
-                  <li>Automated waitlist management</li>
-                  <li>Live distance quoting on calls</li>
+                  <li>Call-out quotes by distance, on the call</li>
+                  <li>Ask TalkMate about your calls in the app</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=growth">Start free trial</a>
               </div>
@@ -633,7 +633,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. Annual plans save two months, ask on your setup call. Need 4+ locations? We&apos;ll quote it on the call.</p>
+            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. We build every agent by hand, so we only take on a few new businesses each week. Annual plans save two months, ask on your setup call. Need 4+ locations? We&apos;ll quote it on the call.</p>
           </div>
         </section>
 

@@ -25,8 +25,6 @@ const INDUSTRIES = [
   'Other trade or home service',
   'Other',
 ]
-const TEAM_SIZES = ['Just me', '2 to 4', '5 to 9', '10 to 24', '25 or more']
-const CALL_VOLUMES = ['Under 25', '25 to 50', '50 to 150', '150 to 300', 'More than 300']
 
 // Calendly pre-fills the "we call you" phone field from ?location=, but it
 // needs international format. Turns "0412 345 678" into "+61412345678".
@@ -40,7 +38,7 @@ function toE164AU(raw: string): string {
 }
 
 const STEPS = [
-  ['1 minute', 'Tell us about your business below.'],
+  ['30 seconds', 'Tell us about your business below.'],
   ['20 minutes', 'Pick a time for a setup call. We ask about your services, hours and how you take jobs.'],
   ['Within 48 hours', 'We build and test your agent. You hear it before any customer does.'],
   ['7 days free', 'Send it your calls. No card needed. Keep it from $299 a month, or walk away.'],
@@ -101,11 +99,15 @@ export default function TrialPage() {
         ) : (
           <div className="trial-grid">
             <section className="trial-intro">
-              <p className="trial-eyebrow">Free 7-day trial</p>
-              <h1>We build it. <span>You try it free.</span></h1>
+              <p className="trial-eyebrow">Every missed call is a job for someone else</p>
+              <h1>Never miss another job. <span>We set it up, you try it free.</span></h1>
               <p className="trial-lead">
-                TalkMate isn&apos;t a do-it-yourself app. We set up your AI front desk for your business, test it with you, then you try it on your real calls for 7 days.
+                TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We build it for your business and test it with you, then you try it on your real calls for 7 days.
               </p>
+              <div className="trial-price">
+                <p className="trial-price-main"><strong>From $299 a month</strong> after your free 7 days. That&apos;s under $10 a day.</p>
+                <p className="trial-price-sub">One extra job a month can cover it. No card needed to start, no lock-in, cancel anytime. <Link href="/pricing" target="_blank">See all plans</Link></p>
+              </div>
               <a
                 className="trial-call"
                 href={`tel:${DEMO_LINE_TEL}`}
@@ -127,10 +129,18 @@ export default function TrialPage() {
                   <li key={when}><strong>{when}</strong><span>{what}</span></li>
                 ))}
               </ol>
+              <ul className="trial-trust">
+                <li>Gold Coast owned and operated</li>
+                <li>Set up personally with you on a call</li>
+                <li>Tells callers it&apos;s an AI, never pretends to be human</li>
+                <li>Hand over to a real person any time</li>
+              </ul>
+              <p className="trial-more">Want the details first? <Link href="/how-it-works" target="_blank">See how it works</Link></p>
             </section>
 
             <form className="trial-form" onSubmit={submit}>
               <h2>Book your free trial</h2>
+              <p className="trial-spots">We build every agent by hand, so we only set up a few new businesses each week.</p>
               {plan && <p className="trial-plan">Plan: <strong>{plan[0].toUpperCase() + plan.slice(1)}</strong> (you can change it later)</p>}
 
               <label>Your name<input name="full_name" required autoComplete="name" maxLength={120} /></label>
@@ -139,26 +149,12 @@ export default function TrialPage() {
                 <label>Mobile<input name="phone" required type="tel" autoComplete="tel" maxLength={40} /></label>
                 <label>Email<input name="email" required type="email" autoComplete="email" maxLength={160} /></label>
               </div>
-              <label>Industry
+              <label>Your trade or industry
                 <select name="industry" required defaultValue="">
                   <option value="" disabled>Choose one</option>
                   {INDUSTRIES.map(i => <option key={i}>{i}</option>)}
                 </select>
               </label>
-              <div className="trial-row">
-                <label>How many people work in the business?
-                  <select name="team_size" required defaultValue="">
-                    <option value="" disabled>Choose one</option>
-                    {TEAM_SIZES.map(i => <option key={i}>{i}</option>)}
-                  </select>
-                </label>
-                <label>Roughly how many calls a week?
-                  <select name="calls_per_week" required defaultValue="">
-                    <option value="" disabled>Choose one</option>
-                    {CALL_VOLUMES.map(i => <option key={i}>{i}</option>)}
-                  </select>
-                </label>
-              </div>
               <label>Anything we should know? <span className="trial-opt">(optional)</span>
                 <textarea name="notes" rows={3} maxLength={1000} placeholder="For example: we miss calls after 5pm, or we use ServiceM8" />
               </label>
@@ -190,6 +186,16 @@ const CSS = `
 .trial-steps li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.03); font-size: 15px; line-height: 1.5; }
 .trial-steps strong { color: var(--orange); }
 .trial-steps span { color: rgba(255,255,255,0.8); }
+.trial-price { margin: 0 0 20px; padding: 14px 18px; border-left: 3px solid var(--green, #22C55E); background: rgba(34,197,94,0.08); border-radius: 0 12px 12px 0; }
+.trial-price p { margin: 0; }
+.trial-price-main { font-size: 16px; color: #fff; line-height: 1.5; }
+.trial-price-sub { margin-top: 4px !important; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.trial-price-sub a, .trial-more a { color: #fff; }
+.trial-trust { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.8); }
+.trial-trust li { display: flex; gap: 10px; align-items: flex-start; }
+.trial-trust li::before { content: '✓'; color: var(--green, #22C55E); font-weight: 800; }
+.trial-more { margin: 0; font-size: 14px; color: rgba(255,255,255,0.6); }
+.trial-spots { margin: -6px 0 0; font-size: 13.5px; color: #B4501F; font-weight: 600; }
 .trial-call { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; padding: 16px 18px; border: 1px solid rgba(232,98,42,0.55); border-radius: 14px; background: rgba(232,98,42,0.10); color: #fff; text-decoration: none; transition: background .15s, border-color .15s; }
 .trial-call:hover { background: rgba(232,98,42,0.18); border-color: var(--orange); }
 .trial-call-icon { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: var(--orange); color: #fff; display: grid; place-items: center; }
