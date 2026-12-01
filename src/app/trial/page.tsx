@@ -12,6 +12,10 @@ import { track, trackAdsConversion, ADS_TRIAL_CONVERSION } from '@/lib/track'
 
 const CALENDLY_URL = 'https://calendly.com/hello-talkmate/talkmate-free-trial-setup-call'
 
+// The live demo line: a TalkMate agent answers it 24/7.
+const DEMO_LINE_TEL = '+61480892284'
+const DEMO_LINE_DISPLAY = '0480 892 284'
+
 const INDUSTRIES = [
   'Plumbing',
   'Electrical',
@@ -102,6 +106,19 @@ export default function TrialPage() {
               <p className="trial-lead">
                 TalkMate isn&apos;t a do-it-yourself app. We set up your AI front desk for your business, test it with you, then you try it on your real calls for 7 days.
               </p>
+              <a
+                className="trial-call"
+                href={`tel:${DEMO_LINE_TEL}`}
+                onClick={() => track('demo_call_click', { location: 'trial' })}
+              >
+                <span className="trial-call-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
+                </span>
+                <span className="trial-call-text">
+                  <strong>Hear it first: call our AI now</strong>
+                  <span>Ring <b>{DEMO_LINE_DISPLAY}</b> any time and talk to it like a customer would. No sales pitch.</span>
+                </span>
+              </a>
             </section>
 
             <section className="trial-how">
@@ -110,7 +127,6 @@ export default function TrialPage() {
                   <li key={when}><strong>{when}</strong><span>{what}</span></li>
                 ))}
               </ol>
-              <p className="trial-note">Prefer to talk first? Call the demo line on <a href="tel:+61480892284">0480 892 284</a> and hear TalkMate answer.</p>
             </section>
 
             <form className="trial-form" onSubmit={submit}>
@@ -174,8 +190,12 @@ const CSS = `
 .trial-steps li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.03); font-size: 15px; line-height: 1.5; }
 .trial-steps strong { color: var(--orange); }
 .trial-steps span { color: rgba(255,255,255,0.8); }
-.trial-note { font-size: 14px; color: rgba(255,255,255,0.6); }
-.trial-note a { color: #fff; }
+.trial-call { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; padding: 16px 18px; border: 1px solid rgba(232,98,42,0.55); border-radius: 14px; background: rgba(232,98,42,0.10); color: #fff; text-decoration: none; transition: background .15s, border-color .15s; }
+.trial-call:hover { background: rgba(232,98,42,0.18); border-color: var(--orange); }
+.trial-call-icon { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: var(--orange); color: #fff; display: grid; place-items: center; }
+.trial-call-text { display: grid; gap: 3px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,0.75); }
+.trial-call-text strong { font-size: 16px; color: #fff; }
+.trial-call-text b { color: #fff; white-space: nowrap; }
 .trial-form { background: #fff; color: #0B1226; border-radius: 18px; padding: 26px 24px; display: grid; gap: 14px; box-shadow: 0 24px 60px -30px rgba(0,0,0,0.6); }
 .trial-form h2 { margin: 0; font-size: 22px; }
 .trial-plan { margin: 0; font-size: 14px; color: #4A5168; }
