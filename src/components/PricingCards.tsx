@@ -30,19 +30,17 @@ export const PLANS: Plan[] = [
     annual: 2990,
     annual_savings: 598,
     setup_fee: 299,
-    pitch: 'For single-location businesses that want to stop missing calls and start capturing every order.',
+    pitch: 'For a business with one location that wants every call answered and every job captured.',
     features: [
       '1 location',
       '300 calls per month',
-      '24/7 AI receptionist',
-      'Order taking and FAQs',
-      'Upselling on every call',
-      'Train TalkMate self-service knowledge base',
-      'Industry knowledge templates',
+      '24/7 AI receptionist, built for you',
+      'Takes job details and answers FAQs',
+      'Emergency calls put through to you',
+      'Every call recorded and summarised in the app',
       'ServiceM8 job sync',
       'Missed call win-back SMS',
       'Google review requests',
-      'Live dashboard',
       'Email support',
     ],
     cta: 'Start free trial',
@@ -56,17 +54,15 @@ export const PLANS: Plan[] = [
     annual_savings: 998,
     setup_fee: 349,
     popular: true,
-    pitch: 'For businesses ready to go further. All calls answered plus job scheduling, all run from the TalkMate app.',
+    pitch: 'For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.',
     features: [
       'Everything in Starter',
       '800 calls per month',
-      'AI email responder',
-      'Two-way SMS inbox with AI suggested replies',
-      'Job scheduler with driver availability',
+      'Job scheduler with team availability',
       '200 booking SMS confirmations and reminders per month',
-      'Automated waitlist management',
-      'Live distance quoting on calls',
-      'Account client management',
+      'Call-out quotes by distance, on the call',
+      'Ask TalkMate about your calls in the app',
+      'AI email responder',
       'Advanced analytics',
       'Priority support',
     ],
@@ -120,7 +116,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
             One subscription. <span style={{ color: 'var(--orange)' }}>Save 2 months with annual.</span>
           </h2>
           <p className={isDark ? 'section-p' : 'section-p dark'} style={{ margin: '12px auto 0' }}>
-            Simple monthly or annual pricing. Cancel anytime. Most clients break even within their first week.
+            Simple monthly or annual pricing. Cancel anytime. One extra job a month can cover the cost.
           </p>
         </div>
 
@@ -254,7 +250,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
                   fontSize: 12, color: isDark ? 'rgba(255,255,255,0.45)' : 'var(--muted)',
                   marginBottom: 12,
                 }}>
-                  No setup fee
+                  No setup fee{!isAnnual && p.key === 'starter' ? ". That's under $10 a day." : ''}
                 </div>
 
                 {isAnnual && (
