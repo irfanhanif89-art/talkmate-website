@@ -38,8 +38,6 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
 
-  if (pathname === '/') return null
-
   useEffect(() => {
     function onDoc(e: MouseEvent) {
       if (!ref.current) return
@@ -48,6 +46,10 @@ export default function Nav() {
     document.addEventListener('mousedown', onDoc)
     return () => document.removeEventListener('mousedown', onDoc)
   }, [])
+
+  // The homepage has its own nav. This return must stay AFTER every hook:
+  // an early return above a hook crashes the site when someone navigates to /.
+  if (pathname === '/') return null
 
   return (
     <nav style={{
