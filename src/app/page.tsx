@@ -633,7 +633,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. We build every agent by hand, so we only take on a few new businesses each week. Annual plans save two months, ask on your setup call. Need 4+ locations? We&apos;ll quote it on the call.</p>
+            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. Annual plans save two months, ask on your setup call. Need 4+ locations? We&apos;ll quote it on the call.</p>
           </div>
         </section>
 

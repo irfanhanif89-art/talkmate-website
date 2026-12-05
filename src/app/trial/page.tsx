@@ -140,7 +140,6 @@ export default function TrialPage() {
 
             <form className="trial-form" onSubmit={submit}>
               <h2>Book your free trial</h2>
-              <p className="trial-spots">We build every agent by hand, so we only set up a few new businesses each week.</p>
               {plan && <p className="trial-plan">Plan: <strong>{plan[0].toUpperCase() + plan.slice(1)}</strong> (you can change it later)</p>}
 
               <label>Your name<input name="full_name" required autoComplete="name" maxLength={120} /></label>
@@ -195,7 +194,6 @@ const CSS = `
 .trial-trust li { display: flex; gap: 10px; align-items: flex-start; }
 .trial-trust li::before { content: '✓'; color: var(--green, #22C55E); font-weight: 800; }
 .trial-more { margin: 0; font-size: 14px; color: rgba(255,255,255,0.6); }
-.trial-spots { margin: -6px 0 0; font-size: 13.5px; color: #B4501F; font-weight: 600; }
 .trial-call { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; padding: 16px 18px; border: 1px solid rgba(232,98,42,0.55); border-radius: 14px; background: rgba(232,98,42,0.10); color: #fff; text-decoration: none; transition: background .15s, border-color .15s; }
 .trial-call:hover { background: rgba(232,98,42,0.18); border-color: var(--orange); }
 .trial-call-icon { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: var(--orange); color: #fff; display: grid; place-items: center; }
