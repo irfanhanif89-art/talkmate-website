@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import FinalCTA from '@/components/FinalCTA'
+import PartnerForm from '@/components/PartnerForm'
 import { ArrowRight, Building2, Layers, LifeBuoy, Trophy } from 'lucide-react'
 
 const STEPS = [
@@ -30,7 +31,7 @@ export default function PartnersPage() {
         eyebrow="Partner program"
         title={<>Earn <span style={{ color: 'var(--green)' }}>monthly income</span> sharing TalkMate.</>}
         sub="Refer once. Earn every month. 15% of every subscription, paid into your bank on the 1st. No caps, no expiry."
-        primary={{ label: 'Join the Partner Program', href: 'https://app.talkmate.com.au/refer-and-earn' }}
+        primary={{ label: 'Join the Partner Program', href: '#join' }}
         secondary={{ label: 'Book a free trial', href: '/trial' }}
       />
 
@@ -120,7 +121,7 @@ export default function PartnersPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 36 }}>
             {[
-              { icon: Building2, title: 'Your brand on every portal', body: 'Custom logo, colours, support contact, and (Gold tier) full removal of TalkMate branding. Your members log in to your portal — not ours.' },
+              { icon: Building2, title: 'Your brand on every portal', body: 'Custom logo, colours, support contact, and (Gold tier) full removal of TalkMate branding. Your members log in to your portal, not ours.' },
               { icon: Layers, title: 'Earn on every agent in your network', body: 'Bulk pricing built for franchise groups and agencies. Take the margin between TalkMate wholesale and your retail price.' },
               { icon: LifeBuoy, title: 'Full support from the TalkMate team', body: 'Dedicated partner manager, priority engineering, and co-marketing collateral. We help you launch and stay successful.' },
             ].map(b => {
@@ -142,7 +143,7 @@ export default function PartnersPage() {
 
           <div style={{ textAlign: 'center' }}>
             <Link
-              href="/demo?type=whitelabel"
+              href="#join"
               className="btn-orange"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 15, padding: '14px 26px' }}
             >
@@ -152,11 +153,13 @@ export default function PartnersPage() {
         </div>
       </section>
 
+      <PartnerForm />
+
       <FinalCTA
         heading={<>Start earning from your <span className="orange">first referral</span>.</>}
         sub="Free to join. No minimum referrals. Paid the 1st of every month, automatic bank transfer."
         primary="Join the Partner Program"
-        primaryHref="https://app.talkmate.com.au/refer-and-earn"
+        primaryHref="#join"
       />
     </>
   )
