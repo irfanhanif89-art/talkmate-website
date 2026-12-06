@@ -3,6 +3,9 @@ import PageHero from '@/components/PageHero'
 import FinalCTA from '@/components/FinalCTA'
 import { INDUSTRIES } from '@/lib/industries'
 import { ArrowRight } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta('/industries', 'Industries we serve · TalkMate AI Receptionist', 'AI receptionists set up for trades, property managers and other busy Australian businesses. See how TalkMate handles calls in your industry.')
 
 export default function IndustriesPage() {
   return (

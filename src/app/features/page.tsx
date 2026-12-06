@@ -2,6 +2,9 @@ import PageHero from '@/components/PageHero'
 import FeatureRow from '@/components/FeatureRow'
 import FinalCTA from '@/components/FinalCTA'
 import { Phone, FileText, Volume2, Zap, ListChecks, Bell, Activity, CreditCard, Database, BarChart, Globe, Sparkles, Upload, Users, ListFilter, GitBranch, Search, Download, CalendarDays, MapPin, Tag, Inbox as InboxIcon, Star, PhoneMissed, Bot, LineChart } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta('/features', 'Features · TalkMate AI Receptionist', 'Everything TalkMate does for your business: answers every call 24/7, takes the details, books jobs, sends call summaries and alerts you in the app.')
 
 const CORE = [
   { icon: Phone, title: 'AI Receptionist', body: 'Answers every call in under 2 seconds. Trained on your business. Speaks your menu, your prices, your hours.', accent: '#E8622A' },

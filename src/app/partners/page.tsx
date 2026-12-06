@@ -3,6 +3,9 @@ import PageHero from '@/components/PageHero'
 import FinalCTA from '@/components/FinalCTA'
 import PartnerForm from '@/components/PartnerForm'
 import { ArrowRight, Building2, Layers, LifeBuoy, Trophy } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta('/partners', 'Partner program · TalkMate', 'Refer Australian businesses to TalkMate or offer it to your own clients, and earn a monthly commission for as long as they stay.')
 
 const STEPS = [
   { n: '1', title: 'Share your referral link', body: 'Send via SMS, WhatsApp, or email. We write the message for you so you don\'t have to.' },

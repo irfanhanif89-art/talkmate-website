@@ -2,6 +2,9 @@ import PageHero from '@/components/PageHero'
 import PricingCards from '@/components/PricingCards'
 import PricingComparison from '@/components/PricingComparison'
 import FinalCTA from '@/components/FinalCTA'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta('/pricing', 'Pricing: plans from $99 a month · TalkMate', 'Simple monthly plans for the TalkMate AI receptionist. Starter $99 and Growth $149 a month, GST included. No setup fee, no lock-in and a free 7-day trial.')
 
 const FAQS = [
   { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
