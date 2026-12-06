@@ -5,6 +5,9 @@ import FinalCTA from '@/components/FinalCTA'
 import FeatureRow from '@/components/FeatureRow'
 import DemoCard from '@/components/DemoCard'
 import { CheckCircle2, MessageSquare, Phone, Sparkles, ListChecks, ArrowRight } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta('/how-it-works', 'How it works · TalkMate AI Receptionist', 'We set up your AI receptionist with you, test it together, then you try it free on your real calls for 7 days.')
 
 const CALL_FLOW = [
   { icon: Phone, title: 'Answers in under 2 seconds', body: 'No matter the time of day. No hold music, no voicemail loops.' },
