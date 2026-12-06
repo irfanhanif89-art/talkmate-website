@@ -26,7 +26,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
     heading: 'Pricing and Billing',
     faqs: [
       { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We configure your AI receptionist, tune the voice, load your business knowledge and support you through go-live at no extra cost. You just pay your monthly or annual subscription.' },
-      { q: 'What happens if I exceed my call limit?', a: 'Overage is $0.45 per call. We send alerts at 80% and 95% so you can upgrade or accept the overage. No surprise bills.' },
+      { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
       { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime from your portal. You keep service through the end of your current billing period.' },
       { q: 'How does the free trial work?', a: 'We set up your agent for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
     ],

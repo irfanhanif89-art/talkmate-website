@@ -12,15 +12,15 @@ const VAPI_ASSISTANTS: Record<string, string> = {
 
 type VapiState = 'idle' | 'connecting' | 'active' | 'error'
 
-const VALUE_STACK: { icon: string; title: string; body: string }[] = [
-  { icon: '🛠️', title: 'Built and trained for you', body: 'We set it up on your services, prices, hours and rules, then test it before it takes a single call.' },
-  { icon: '📞', title: 'Every call answered, 24/7', body: 'Nights, weekends and the 8am rush. Several callers at once, nobody left on hold.' },
-  { icon: '📅', title: 'Books the job', body: 'Takes the details, books it into Google Calendar or ServiceM8 and texts the customer a confirmation.' },
-  { icon: '🚨', title: 'Emergencies to your on-call team', body: 'Urgent calls get put straight through, or texted to whoever is on call tonight.' },
-  { icon: '🙋', title: 'A real person when it counts', body: 'Callers can always be transferred to your team. Nobody gets stuck talking to a bot.' },
-  { icon: '📱', title: 'Everything in the TalkMate app', body: 'Every call, booked job and recording, with instant alerts on your iPhone. Or on your laptop, plus texts and email.' },
-  { icon: '💬', title: 'Follow-up done for you', body: 'Missed-call win-back texts, and a Google review request after every job.' },
-  { icon: '🔌', title: 'Works with your tools', body: 'ServiceM8, Google Calendar, a chat assistant for your website, and Zapier for everything else.' },
+const VALUE_STACK: { title: string; body: string }[] = [
+  { title: 'Built and trained for you', body: 'We set it up on your services, prices, hours and rules, then test it before it takes a single call.' },
+  { title: 'Every call answered, 24/7', body: 'Nights, weekends and the 8am rush. Several callers at once, nobody left on hold.' },
+  { title: 'Books the job', body: 'Takes the details, books it into Google Calendar or ServiceM8 and texts the customer a confirmation.' },
+  { title: 'Emergencies to your on-call team', body: 'Urgent calls get put straight through, or texted to whoever is on call tonight.' },
+  { title: 'A real person when it counts', body: 'Callers can always be transferred to your team. Nobody gets stuck talking to a bot.' },
+  { title: 'Everything in the TalkMate app', body: 'Every call, booked job and recording, with instant alerts on your iPhone. Or on your laptop, plus texts and email.' },
+  { title: 'Follow-up done for you', body: 'Missed-call win-back texts, and a Google review request after every job.' },
+  { title: 'Works with your tools', body: 'ServiceM8, Google Calendar, a chat assistant for your website, and Zapier for everything else.' },
 ]
 
 type Mark = 'yes' | 'no' | 'partly'
@@ -32,7 +32,7 @@ const COMPARE_ROWS: [string, Mark, Mark, Mark][] = [
   ['Books the job, not just a message', 'yes', 'yes', 'no'],
   ['Emergencies put through to your on-call team', 'yes', 'partly', 'partly'],
   ['Answers several calls at once', 'yes', 'yes', 'partly'],
-  ['Flat monthly price, calls included', 'yes', 'yes', 'no'],
+  ['Flat monthly price, no per-call fees', 'yes', 'yes', 'no'],
   ['Free trial, set up for you', 'yes', 'no', 'no'],
 ]
 
@@ -334,7 +334,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            <p className="hero-price-line">Free for 7 days, then from $299 a month. No card needed, no lock-in.</p>
+            <p className="hero-price-line">Free for 7 days, then from $99 a month. No card needed, no lock-in.</p>
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
@@ -440,7 +440,6 @@ export default function HomePage() {
             <div className="vs-grid">
               {VALUE_STACK.map((v) => (
                 <div className="vs-card" key={v.title}>
-                  <span className="vs-icon" aria-hidden="true">{v.icon}</span>
                   <h3>{v.title}</h3>
                   <p>{v.body}</p>
                 </div>
@@ -572,7 +571,7 @@ export default function HomePage() {
             <p className="section-eyebrow">One subscription</p>
             <div style={{ marginBottom: 12 }}><EofyBadge /></div>
             <h2 className="section-title">Simple, monthly. <span className="accent">No lock-in.</span></h2>
-            <p className="section-sub">Try any plan free for 7 days. We set it up for you. Swap up or down anytime.</p>
+            <p className="section-sub">Try Starter or Growth free for 7 days. We set it up for you. Swap up or down anytime.</p>
 
             <div className="price-trust-row">
               <span><span className="tk">✓</span> Setup included</span>
@@ -584,12 +583,11 @@ export default function HomePage() {
             <div className="price-grid">
               <div className="price-card">
                 <p className="price-name">Starter</p>
-                <div className="price-amount"><EofyWas net={299} /><strong>$299</strong><span>/month</span></div>
-                <p className="price-setup">No setup fee. That&apos;s under $10 a day.</p>
+                <div className="price-amount"><EofyWas net={99} /><strong>$99</strong><span>/month</span></div>
+                <p className="price-setup">No setup fee. That&apos;s about $3 a day.</p>
                 <p className="price-desc">For a business with one location that wants every call answered and every job captured.</p>
                 <ul className="price-bullets">
                   <li><strong>1 location</strong></li>
-                  <li><strong>300 calls</strong> per month</li>
                   <li>24/7 AI receptionist, built for you</li>
                   <li>Takes job details and answers FAQs</li>
                   <li>Emergency calls put through to you</li>
@@ -602,12 +600,11 @@ export default function HomePage() {
               <div className="price-card popular">
                 <span className="price-popular-pill">Most popular</span>
                 <p className="price-name">Growth</p>
-                <div className="price-amount"><EofyWas net={499} /><strong>$499</strong><span>/month</span></div>
+                <div className="price-amount"><EofyWas net={149} /><strong>$149</strong><span>/month</span></div>
                 <p className="price-setup">No setup fee</p>
                 <p className="price-desc">For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.</p>
                 <ul className="price-bullets">
                   <li><strong>Everything in Starter</strong></li>
-                  <li><strong>800 calls</strong> per month</li>
                   <li>Job scheduler with team availability</li>
                   <li>200 booking SMS confirmations and reminders</li>
                   <li>Call-out quotes by distance, on the call</li>
@@ -618,22 +615,22 @@ export default function HomePage() {
 
               <div className="price-card">
                 <p className="price-name">Pro</p>
-                <div className="price-amount"><EofyWas net={799} /><strong>$799</strong><span>/month</span></div>
-                <p className="price-setup">No setup fee</p>
+                <div className="price-amount"><strong>Let&apos;s talk</strong></div>
+                <p className="price-setup">Priced to fit your business. We&apos;ll quote it on a quick call.</p>
                 <p className="price-desc">Built for multi-location businesses and high-volume operators who need the lot.</p>
                 <ul className="price-bullets">
                   <li><strong>Everything in Growth</strong></li>
-                  <li><strong>Unlimited calls</strong></li>
-                  <li>Up to 3 locations</li>
+                  <li>Multiple locations</li>
+                  <li>Built for high call volumes</li>
                   <li>500 booking SMS confirmations and reminders</li>
                   <li>Dedicated onboarding specialist</li>
                   <li>Priority phone support</li>
                 </ul>
-                <a className="price-cta" href="/trial?plan=pro">Start free trial</a>
+                <a className="price-cta" href="/trial?plan=pro">Get a quote</a>
               </div>
             </div>
 
-            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. Annual plans save two months, ask on your setup call. Need 4+ locations? We&apos;ll quote it on the call.</p>
+            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. Annual plans save two months: $990 a year for Starter, $1,490 for Growth. Prices include GST.</p>
           </div>
         </section>
 

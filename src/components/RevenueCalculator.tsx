@@ -12,7 +12,7 @@ export default function RevenueCalculator() {
     const upsellPerMonth = totalCalls * avgValue * 0.23 * 30
     const totalRecovered = lostPerMonth + upsellPerMonth
     const dailyRecovered = totalRecovered / 30
-    const paybackDays = dailyRecovered > 0 ? Math.ceil(299 / dailyRecovered) : Infinity
+    const paybackDays = dailyRecovered > 0 ? Math.ceil(99 / dailyRecovered) : Infinity
     return { lostPerMonth, upsellPerMonth, totalRecovered, paybackDays }
   }, [missed, avgValue, totalCalls])
 
@@ -67,7 +67,7 @@ export default function RevenueCalculator() {
             <Output
               label="Pays for itself in"
               value={result.paybackDays === Infinity ? '—' : `${result.paybackDays} day${result.paybackDays === 1 ? '' : 's'}`}
-              hint="Starter plan, $299/mo"
+              hint="Starter plan, $99/mo"
               accent="var(--green)"
             />
           </div>

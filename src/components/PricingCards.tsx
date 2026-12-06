@@ -15,6 +15,7 @@ export interface Plan {
   annual: number          // 10× monthly — 2 months free
   annual_savings: number  // (monthly × 12) − annual
   setup_fee: number       // one-off
+  quote?: boolean         // no list price: priced on a call
   pitch: string
   features: string[]
   popular?: boolean
@@ -26,14 +27,13 @@ export const PLANS: Plan[] = [
   {
     key: 'starter',
     name: 'Starter',
-    monthly: 299,
-    annual: 2990,
-    annual_savings: 598,
-    setup_fee: 299,
+    monthly: 99,
+    annual: 990,
+    annual_savings: 198,
+    setup_fee: 0,
     pitch: 'For a business with one location that wants every call answered and every job captured.',
     features: [
       '1 location',
-      '300 calls per month',
       '24/7 AI receptionist, built for you',
       'Takes job details and answers FAQs',
       'Emergency calls put through to you',
@@ -49,15 +49,14 @@ export const PLANS: Plan[] = [
   {
     key: 'growth',
     name: 'Growth',
-    monthly: 499,
-    annual: 4990,
-    annual_savings: 998,
-    setup_fee: 349,
+    monthly: 149,
+    annual: 1490,
+    annual_savings: 298,
+    setup_fee: 0,
     popular: true,
     pitch: 'For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.',
     features: [
       'Everything in Starter',
-      '800 calls per month',
       'Job scheduler with team availability',
       '200 booking SMS confirmations and reminders per month',
       'Call-out quotes by distance, on the call',
@@ -72,20 +71,21 @@ export const PLANS: Plan[] = [
   {
     key: 'pro',
     name: 'Pro',
-    monthly: 799,
-    annual: 7990,
-    annual_savings: 1598,
-    setup_fee: 399,
-    pitch: 'Built for multi-location businesses and high-volume operators.',
+    monthly: 0,
+    annual: 0,
+    annual_savings: 0,
+    setup_fee: 0,
+    quote: true,
+    pitch: 'Built for multi-location businesses and high-volume operators. Priced to fit, quoted on a quick call.',
     features: [
       'Everything in Growth',
-      'Unlimited calls',
-      'Up to 3 locations',
+      'Multiple locations',
+      'Built for high call volumes',
       '500 booking SMS confirmations and reminders per month',
       'Dedicated onboarding specialist',
       'Priority phone support',
     ],
-    cta: 'Start free trial',
+    cta: 'Get a quote',
     ctaHref: '/trial?plan=pro',
   },
 ]
@@ -185,10 +185,12 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
           {PLANS.map(p => {
             const popular = p.popular
             const price = isAnnual ? p.annual : p.monthly
-            const cardCta = isAnnual
+            const cardCta = isAnnual && !p.quote
               ? `Get started, save $${formatAud(p.annual_savings)}`
               : p.cta
-            const cardHref = isAnnual
+            const cardHref = p.quote
+              ? p.ctaHref
+              : isAnnual
               ? `${p.ctaHref}&billing=annual`
               : `${p.ctaHref}&billing=monthly`
 
@@ -228,19 +230,21 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
                 <div style={{ fontSize: 15, fontWeight: 700, color: isDark ? 'white' : 'var(--navy)', marginBottom: 8 }}>{p.name}</div>
 
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
-                  {isAnnual && (
+                  {isAnnual && !p.quote && (
                     <Sparkles size={20} color="var(--orange)" style={{ marginRight: 2, marginBottom: -2 }} />
                   )}
-                  <EofyWas net={price} style={{ fontSize: 22 }} />
+                  {!p.quote && <EofyWas net={price} style={{ fontSize: 22 }} />}
                   <span style={{ fontSize: 44, fontWeight: 800, color: isDark ? 'white' : 'var(--navy)', letterSpacing: '-1px' }}>
-                    ${formatAud(price)}
+                    {p.quote ? "Let's talk" : `$${formatAud(price)}`}
                   </span>
-                  <span style={{ fontSize: 14, color: isDark ? 'rgba(255,255,255,0.5)' : 'var(--muted)' }}>
-                    {isAnnual ? '/year' : '/month'}
-                  </span>
+                  {!p.quote && (
+                    <span style={{ fontSize: 14, color: isDark ? 'rgba(255,255,255,0.5)' : 'var(--muted)' }}>
+                      {isAnnual ? '/year' : '/month'}
+                    </span>
+                  )}
                 </div>
 
-                {isAnnual ? (
+                {isAnnual && !p.quote ? (
                   <div style={{ fontSize: 12, color: isDark ? 'rgba(255,255,255,0.5)' : 'var(--muted)', marginBottom: 6 }}>
                     Billed annually
                   </div>
@@ -250,10 +254,10 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
                   fontSize: 12, color: isDark ? 'rgba(255,255,255,0.45)' : 'var(--muted)',
                   marginBottom: 12,
                 }}>
-                  No setup fee{!isAnnual && p.key === 'starter' ? ". That's under $10 a day." : ''}
+                  {p.quote ? 'Custom quote, no setup fee' : `No setup fee${!isAnnual && p.key === 'starter' ? ". That's about $3 a day." : ''}`}
                 </div>
 
-                {isAnnual && (
+                {isAnnual && !p.quote && (
                   <div style={{
                     display: 'inline-flex', alignItems: 'center', gap: 6,
                     alignSelf: 'flex-start',

@@ -41,7 +41,7 @@ const STEPS = [
   ['30 seconds', 'Tell us about your business below.'],
   ['20 minutes', 'Pick a time for a setup call. We ask about your services, hours and how you take jobs.'],
   ['Within 48 hours', 'We build and test your agent. You hear it before any customer does.'],
-  ['7 days free', 'Send it your calls. No card needed. Keep it from $299 a month, or walk away.'],
+  ['7 days free', 'Send it your calls. No card needed. Keep it from $99 a month, or walk away.'],
 ]
 
 export default function TrialPage() {
@@ -61,7 +61,7 @@ export default function TrialPage() {
     setSubmitting(true)
     setError(null)
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>
-    if (plan) data.notes = [`Interested in the ${plan} plan.`, data.notes].filter(Boolean).join(' ')
+    if (plan) data.notes = [plan === 'pro' ? 'Interested in the Pro plan (needs a quote).' : `Interested in the ${plan} plan.`, data.notes].filter(Boolean).join(' ')
     try {
       const res = await fetch('/api/trial', {
         method: 'POST',
@@ -105,7 +105,7 @@ export default function TrialPage() {
                 TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We build it for your business and test it with you, then you try it on your real calls for 7 days.
               </p>
               <div className="trial-price">
-                <p className="trial-price-main"><strong>From $299 a month</strong> after your free 7 days. That&apos;s under $10 a day.</p>
+                <p className="trial-price-main"><strong>From $99 a month</strong> after your free 7 days. That&apos;s about $3 a day.</p>
                 <p className="trial-price-sub">One extra job a month can cover it. No card needed to start, no lock-in, cancel anytime. <Link href="/pricing" target="_blank">See all plans</Link></p>
               </div>
               <a
@@ -140,7 +140,7 @@ export default function TrialPage() {
 
             <form className="trial-form" onSubmit={submit}>
               <h2>Book your free trial</h2>
-              {plan && <p className="trial-plan">Plan: <strong>{plan[0].toUpperCase() + plan.slice(1)}</strong> (you can change it later)</p>}
+              {plan && <p className="trial-plan">Plan: <strong>{plan[0].toUpperCase() + plan.slice(1)}</strong>{plan === 'pro' ? '. We\'ll quote it on your setup call.' : ' (you can change it later)'}</p>}
 
               <label>Your name<input name="full_name" required autoComplete="name" maxLength={120} /></label>
               <label>Business name<input name="business_name" required autoComplete="organization" maxLength={160} /></label>

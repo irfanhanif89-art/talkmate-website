@@ -97,7 +97,7 @@ export default function PortalPreview() {
 
             <div style={{ background: 'rgba(34,197,94,0.06)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: 12, padding: 14, fontSize: 12, color: 'rgba(255,255,255,0.7)', lineHeight: 1.5 }}>
               <strong style={{ color: '#22C55E' }}>🎉 Paying for itself</strong>
-              <br />Day 9 · Captured revenue beat your $499 plan.
+              <br />Day 9 · Captured revenue beat your $149 plan.
             </div>
           </div>
         </div>
