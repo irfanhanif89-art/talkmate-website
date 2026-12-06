@@ -4,7 +4,7 @@ import PricingComparison from '@/components/PricingComparison'
 import FinalCTA from '@/components/FinalCTA'
 
 const FAQS = [
-  { q: 'What happens if I go over my call limit?', a: 'Calls above your plan limit are billed at $0.45 each. We send you alerts at 80% and 95% so you can upgrade if needed. No silent overages, ever.' },
+  { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
   { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We configure your AI receptionist, tune the voice, load your business knowledge and support you through go-live at no extra cost. You just pay your monthly or annual subscription.' },
   { q: 'How does the free trial work?', a: 'We set up your agent for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
   { q: 'Can I change plans?', a: 'Yes. Anytime, from the portal. Changes apply immediately and prorate fairly.' },
@@ -16,7 +16,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title={<>Simple, honest pricing. <span style={{ color: 'var(--orange)' }}>2 months free on annual plans.</span></>}
-        sub="Try any plan free for 7 days. We set it up for you. Cancel anytime."
+        sub="Try Starter or Growth free for 7 days. We set it up for you. Cancel anytime. Prices include GST."
       />
 
       <PricingCards />

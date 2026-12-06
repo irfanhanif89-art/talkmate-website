@@ -72,7 +72,7 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' as const, marginTop: 18 }}>
             <Link href={r.pricingLink} className="btn-orange" style={{ fontSize: 16, padding: '15px 26px', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              {r.heroCTA}, $299/mo <ArrowRight size={16} />
+              {r.heroCTA}, $99/mo <ArrowRight size={16} />
             </Link>
             <Link href="/#try-it" className="btn-ghost" style={{ fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <Phone size={15} /> Talk to {r.name} now
@@ -171,7 +171,7 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
             We set up your receptionist for you. Try it free for 7 days, no card needed.
           </p>
           <Link href="/pricing" className="btn-orange" style={{ fontSize: 17, padding: '16px 30px', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            Get started for $299/mo <ArrowRight size={16} />
+            Get started for $99/mo <ArrowRight size={16} />
           </Link>
         </div>
       </section>
