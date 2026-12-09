@@ -12,49 +12,50 @@ const VAPI_ASSISTANTS: Record<string, string> = {
 
 type VapiState = 'idle' | 'connecting' | 'active' | 'error'
 
-const WHAT_IT_DOES: { title: string; points: string[] }[] = [
+// Each point is [bold lead words, rest of the line]
+const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
   {
     title: 'Answers calls',
     points: [
-      "Takes down the customer's details",
-      'Saves them in your customer list',
-      'Sends you a notification about everyone who called',
-      'Answers questions about your prices, hours and services, day or night',
+      ['Takes down', " the customer's details"],
+      ['Saves them', ' in your customer list'],
+      ['Sends you a notification', ' about everyone who called'],
+      ['Answers questions', ' about your prices, hours and services, day or night'],
     ],
   },
   {
     title: 'Scheduling',
     points: [
-      'Puts bookings straight into your calendar',
-      'Sends you a notification for every new booking',
-      'Sends customers reminders by text or email',
+      ['Puts bookings', ' straight into your calendar'],
+      ['Sends you a notification', ' for every new booking'],
+      ['Sends customers reminders', ' by text or email'],
     ],
   },
   {
     title: 'Quoting',
     points: [
-      'Knows your prices, call-out fees and public holiday rates',
-      'Gives the customer a price while they are on the phone',
-      'Works out call-out fees by distance during the call',
+      ['Knows your prices,', ' call-out fees and public holiday rates'],
+      ['Gives the customer a price', ' while they are on the phone'],
+      ['Works out call-out fees', ' by distance during the call'],
     ],
   },
   {
     title: 'Dispatch',
     points: [
-      'Handles emergency call-outs',
-      'Tracks your team on Google Maps for live updates',
-      'Works out which tradie is closest and sends the customer their booking details and live updates',
-      'Books same-day jobs',
-      "Sends the job details straight to your tradie's phone",
+      ['Handles emergency', ' call-outs'],
+      ['Tracks your team', ' on Google Maps for live updates'],
+      ['Works out which tradie is closest', ' and sends the customer their booking details and live updates'],
+      ['Books same-day', ' jobs'],
+      ['Sends the job details', " straight to your tradie's phone"],
     ],
   },
   {
     title: 'Call routing',
     points: [
-      'Puts urgent calls straight through to you or whoever is on call',
-      'Sends each call to the right person, like bookings, quotes or accounts',
-      'Takes a message when nobody can get to the phone',
-      'Hands over to a real person whenever a caller asks',
+      ['Puts urgent calls', ' straight through to you or whoever is on call'],
+      ['Sends each call to the right person,', ' like bookings, quotes or accounts'],
+      ['Takes a message', ' when nobody can get to the phone'],
+      ['Hands over to a real person', ' whenever a caller asks'],
     ],
   },
 ]
@@ -380,13 +381,13 @@ export default function HomePage() {
             <h2 className="section-title">What is <span className="accent">TalkMate?</span></h2>
             <p className="section-sub">TalkMate is an Aussie AI personal assistant that answers your phone calls for you. It also does:</p>
 
-            <div className="wid-grid">
-              {WHAT_IT_DOES.map((item) => (
-                <div className="wid-card" key={item.title}>
-                  <h3>{item.title}</h3>
+            <div className="wid-list">
+              {WHAT_IT_DOES.map((item, i) => (
+                <div className="wid-group" key={item.title}>
+                  <h3 className="wid-band"><b>Job #{i + 1}:</b> {item.title}</h3>
                   <ul>
-                    {item.points.map((pt) => (
-                      <li key={pt}><span className="wid-tick" aria-hidden="true">✓</span>{pt}</li>
+                    {item.points.map(([lead, rest]) => (
+                      <li key={lead}><span className="wid-check" aria-hidden="true">✓</span><span><b>{lead}</b>{rest}</span></li>
                     ))}
                   </ul>
                 </div>
