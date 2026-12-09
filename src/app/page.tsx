@@ -28,16 +28,14 @@ const WHAT_IT_DOES: { title: string; points: string[] }[] = [
       'Puts bookings straight into your calendar',
       'Sends you a notification for every new booking',
       'Sends customers reminders by text or email',
-      'Takes a deposit or part payment to lock in the booking',
     ],
   },
   {
-    title: 'Invoicing and quoting',
+    title: 'Quoting',
     points: [
       'Knows your prices, call-out fees and public holiday rates',
-      'Emails quotes to your customers',
-      'Sends the invoice once the job is done',
-      'Takes payment by text message, before or after the job',
+      'Gives the customer a price while they are on the phone',
+      'Works out call-out fees by distance during the call',
     ],
   },
   {
