@@ -491,7 +491,7 @@
 @media (max-width: 900px) {
   .tm-home { --pad: 20px; }
   .tm-home .nav-links { display: none; }
-  .tm-home .login { display: none; }
+  .tm-home .login { display: inline-block; }
   .tm-home .signup { padding: 9px 16px; font-size: 13px; }
   .tm-home .phone-pill { padding: 9px 10px; font-size: 0; gap: 0; }
   .tm-home .phone-pill .num-text { display: none; }
