@@ -25,7 +25,7 @@ export default function StickyBottomBar() {
         gap: 16, flexWrap: 'wrap',
       }}>
         <div style={{ flex: 1, minWidth: 200, fontSize: 14, color: 'var(--ink)', fontWeight: 500 }}>
-          <span style={{ color: 'var(--orange)', fontWeight: 700 }}>Every missed call</span> costs you money. TalkMate fixes that in 24 hours.
+          <span style={{ color: 'var(--orange)', fontWeight: 700 }}>Every missed call</span> costs you money. TalkMate can be answering for you within 48 hours.
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <Link href="/how-it-works" style={{

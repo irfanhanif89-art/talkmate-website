@@ -38,12 +38,12 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
         }} />
 
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative' as const, zIndex: 2 }}>
-          <Link href="/#meet-your-receptionist" style={{
+          <Link href="/industries" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             color: 'rgba(27,36,51,0.7)', fontSize: 13, textDecoration: 'none',
             marginBottom: 32,
           }}>
-            <ArrowLeft size={14} /> All receptionists
+            <ArrowLeft size={14} /> All industries
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 28, flexWrap: 'wrap' as const, marginBottom: 24 }}>

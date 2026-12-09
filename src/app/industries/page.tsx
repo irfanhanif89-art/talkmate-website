@@ -12,8 +12,8 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title={<>Built for the businesses that <span style={{ color: 'var(--orange)' }}>actually call</span> Australia.</>}
-        sub="Eight industry-specific configurations, each trained on the language, workflows, and edge cases that matter to your trade."
+        title={<>Built for the businesses <span style={{ color: 'var(--orange)' }}>Australians ring every day</span>.</>}
+        sub="Eight industries, each set up to know the words your customers use, how your jobs work and the curly questions that come up in your line of work."
       />
 
       <section style={{ background: 'var(--light)' }}>
@@ -41,7 +41,7 @@ export default function IndustriesPage() {
 
       <FinalCTA
         heading={<>Don&apos;t see your industry? <span className="orange">We probably handle it anyway.</span></>}
-        sub="The agent learns your specific workflow during onboarding. Book a 30-minute call and we'll show you exactly how it'd work for your business."
+        sub="We teach TalkMate how your business works when we set it up. Book a 20-minute setup call and we'll show you exactly how it would work for you."
         primary="Book your free 7-day trial"
         primaryHref="/trial"
       />

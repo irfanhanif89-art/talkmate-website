@@ -98,10 +98,10 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
               <style>{`@media (max-width: 880px) { .crm-grid { grid-template-columns: 1fr !important; } }`}</style>
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 12px', borderRadius: 99, background: 'rgba(74,159,232,0.1)', color: 'var(--bluel)', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginBottom: 12 }}>
-                  <Database size={12} /> Your CRM, automatic
+                  <Database size={12} /> Your customer list, done for you
                 </div>
                 <h2 style={{ fontSize: 32, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 14 }}>
-                  Every {ind.name.toLowerCase()} call becomes a contact.
+                  Every {ind.name.toLowerCase()} caller is saved as a customer.
                 </h2>
                 <p style={{ fontSize: 15, color: 'rgba(27,36,51,0.76)', lineHeight: 1.65 }}>{INDUSTRY_CRM[ind.slug.replace(/-/g, '_')].intro}</p>
               </div>
@@ -150,7 +150,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
 
       <FinalCTA
         heading={<>{ind.name}, ready to <span className="orange">stop missing calls</span>?</>}
-        sub={`Book a 30-minute demo. We'll show you exactly how TalkMate handles ${ind.name.toLowerCase()} calls and what it'd recover for your business.`}
+        sub={`Book a 20-minute setup call. We'll show you exactly how TalkMate handles ${ind.name.toLowerCase()} calls, then you try it free for 7 days.`}
         primary="Book your free 7-day trial"
         primaryHref="/trial"
       />

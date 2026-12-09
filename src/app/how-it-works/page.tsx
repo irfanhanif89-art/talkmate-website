@@ -11,11 +11,11 @@ export const metadata = pageMeta('/how-it-works', 'How it works · TalkMate AI R
 
 const CALL_FLOW = [
   { icon: Phone, title: 'Answers in under 2 seconds', body: 'No matter the time of day. No hold music, no voicemail loops.' },
-  { icon: ListChecks, title: 'Captures every detail', body: 'Name, phone, address, order, vehicle, urgency. Whatever your business needs.' },
-  { icon: Sparkles, title: 'Upsells naturally', body: 'Suggests garlic bread on a fish order. Offers extras on a job. Never pushy.' },
-  { icon: ArrowRight, title: 'Transfers when it matters', body: 'High-value caller, complaint, or anything outside its confidence zone goes straight to you.' },
-  { icon: MessageSquare, title: 'SMS confirmation in seconds', body: "Customer gets a confirmation text before they've hung up." },
-  { icon: CheckCircle2, title: 'Logs to your dashboard', body: 'Transcript, recording, outcome tag, attributed revenue. All searchable.' },
+  { icon: ListChecks, title: 'Takes down every detail', body: 'Name, number, address, order, vehicle, how urgent it is. Whatever your business needs.' },
+  { icon: Sparkles, title: 'Offers the extras', body: 'Suggests garlic bread with a fish order. Mentions extras on a job. Never pushy.' },
+  { icon: ArrowRight, title: 'Puts the important calls through', body: "A big job, a complaint, or anything it isn't sure about goes straight to you." },
+  { icon: MessageSquare, title: 'A confirmation text in seconds', body: "Customer gets a confirmation text before they've hung up." },
+  { icon: CheckCircle2, title: 'Saved in your TalkMate app', body: 'A recording, a written copy of the call, what happened and what the job was worth. Easy to search.' },
 ]
 
 export default function HowItWorksPage() {
@@ -23,8 +23,8 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         eyebrow="How it works"
-        title={<>From missed call to <span style={{ color: 'var(--orange)' }}>captured revenue</span> in 4 seconds.</>}
-        sub="TalkMate answers, captures, confirms, and logs every single inbound call. Here's exactly what happens when your phone rings."
+        title={<>From a ringing phone to <span style={{ color: 'var(--orange)' }}>a booked job</span>, without you lifting a finger.</>}
+        sub="TalkMate answers the call, takes the details, sends the customer a text and saves it all for you. Here&apos;s exactly what happens when your phone rings."
         primary={{ label: 'Book your free 7-day trial', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
@@ -56,8 +56,8 @@ export default function HowItWorksPage() {
       <OnboardingSteps />
 
       <FinalCTA
-        heading={<>Book a 30-minute onboarding call and you&apos;ll be <span className="orange">live before the end of the week</span>.</>}
-        sub="No salesperson reading from a script. A real person who'll listen to your business and have your AI live before Friday."
+        heading={<>Book a 20-minute setup call and TalkMate can be <span className="orange">answering your phone within 48 hours</span>.</>}
+        sub="No salesperson reading from a script. A real person who listens to how your business works, then sets it all up for you."
         primary="Book your free 7-day trial"
         primaryHref="/trial"
       />

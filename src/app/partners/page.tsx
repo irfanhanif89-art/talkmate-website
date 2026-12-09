@@ -8,9 +8,9 @@ import { pageMeta } from '@/lib/seo'
 export const metadata = pageMeta('/partners', 'Partner program · TalkMate', 'Refer Australian businesses to TalkMate or offer it to your own clients, and earn a monthly commission for as long as they stay.')
 
 const STEPS = [
-  { n: '1', title: 'Share your referral link', body: 'Send via SMS, WhatsApp, or email. We write the message for you so you don\'t have to.' },
-  { n: '2', title: 'They sign up and go live', body: 'Your referral completes their first billing month with 10+ calls answered.' },
-  { n: '3', title: 'You earn every month', body: '15% of their subscription, paid on the 1st of every month, automatic bank transfer via Stripe.' },
+  { n: '1', title: 'Share your referral link', body: 'Send it by text, WhatsApp or email. We write the message for you, so you don\'t have to.' },
+  { n: '2', title: 'They sign up and start using it', body: 'You start earning once they have paid for their first month and TalkMate has answered at least 10 of their calls.' },
+  { n: '3', title: 'You earn every month', body: '15% of what they pay us, paid into your bank account on the 1st of every month.' },
 ]
 
 const TIERS = [
@@ -33,7 +33,7 @@ export default function PartnersPage() {
       <PageHero
         eyebrow="Partner program"
         title={<>Earn <span style={{ color: '#15803D' }}>monthly income</span> sharing TalkMate.</>}
-        sub="Refer once. Earn every month. 15% of every subscription, paid into your bank on the 1st. No caps, no expiry."
+        sub="Refer once. Earn every month. 15% of what they pay, into your bank on the 1st. No limits, and it doesn&apos;t run out."
         primary={{ label: 'Join the Partner Program', href: '#join' }}
         secondary={{ label: 'Book a free trial', href: '/trial' }}
       />
@@ -116,17 +116,17 @@ export default function PartnersPage() {
         <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div className="section-eyebrow">White label</div>
-            <h2 className="section-h">Power your entire network with TalkMate <span className="orange">under your brand</span>.</h2>
+            <h2 className="section-h">Offer TalkMate to all your clients <span className="orange">under your own name</span>.</h2>
             <p className="section-p" style={{ margin: '12px auto 0', maxWidth: 720 }}>
-              Built for agencies, franchise groups, and industry networks. Your branding. Your pricing. Our infrastructure.
+              For agencies, franchise groups and industry groups. Your name and logo, your prices. We do the rest.
             </p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 36 }}>
             {[
-              { icon: Building2, title: 'Your brand on every portal', body: 'Custom logo, colours, support contact, and (Gold tier) full removal of TalkMate branding. Your members log in to your portal, not ours.' },
-              { icon: Layers, title: 'Earn on every agent in your network', body: 'Bulk pricing built for franchise groups and agencies. Take the margin between TalkMate wholesale and your retail price.' },
-              { icon: LifeBuoy, title: 'Full support from the TalkMate team', body: 'Dedicated partner manager, priority engineering, and co-marketing collateral. We help you launch and stay successful.' },
+              { icon: Building2, title: 'Your name on the app', body: 'Your logo, colours and contact details, and on Gold, no TalkMate name at all. Your clients log in to your version, not ours.' },
+              { icon: Layers, title: 'Earn on every client you sign up', body: 'Bulk pricing for franchise groups and agencies. You keep the difference between our wholesale price and what you charge.' },
+              { icon: LifeBuoy, title: 'Full support from the TalkMate team', body: 'Your own contact at TalkMate, quick fixes when you need them, and marketing material you can use. We help you get started and keep it going.' },
             ].map(b => {
               const Icon = b.icon
               return (
@@ -160,7 +160,7 @@ export default function PartnersPage() {
 
       <FinalCTA
         heading={<>Start earning from your <span className="orange">first referral</span>.</>}
-        sub="Free to join. No minimum referrals. Paid the 1st of every month, automatic bank transfer."
+        sub="Free to join. No minimum number of referrals. Paid into your bank on the 1st of every month."
         primary="Join the Partner Program"
         primaryHref="#join"
       />

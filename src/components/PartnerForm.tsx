@@ -53,7 +53,7 @@ export default function PartnerForm() {
               Free to join and you don&apos;t need to be a TalkMate customer. We&apos;ll set up your partner account, send your referral link and answer any questions.
             </p>
             <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.65, marginTop: 16 }}>
-              Already a TalkMate customer? Your referral link is ready in your portal.{' '}
+              Already a TalkMate customer? Your referral link is ready in your TalkMate app.{' '}
               <a href="https://app.talkmate.com.au/refer-and-earn" style={{ color: 'var(--orange)', fontWeight: 600 }}>
                 Log in to Refer and Earn
               </a>
@@ -93,7 +93,7 @@ export default function PartnerForm() {
                 <span>I&apos;m interested in</span>
                 <select name="interest" defaultValue="referral">
                   <option value="referral">Referring businesses (earn 15 to 25% monthly)</option>
-                  <option value="whitelabel">White label for my network or agency</option>
+                  <option value="whitelabel">Selling TalkMate under my own name</option>
                 </select>
               </label>
               <label className="pf-field">

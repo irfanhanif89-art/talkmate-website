@@ -41,7 +41,7 @@ export default function PricingTrialForm() {
           <div className="ptf-intro">
             <p className="ptf-eyebrow">Start your free 7 days</p>
             <h2>Happy with the price? <span>Try it free first.</span></h2>
-            <p className="ptf-lead">Fill this in and pick a time for a 20-minute setup call. We build your agent, test it with you, then you use it on your real calls for 7 days.</p>
+            <p className="ptf-lead">Fill this in and pick a time for a 20-minute setup call. We set it up for your business, test it with you, then you use it on your real calls for 7 days.</p>
             <ul className="ptf-trust">
               <li>No card needed to start</li>
               <li>No setup fee, no lock-in</li>

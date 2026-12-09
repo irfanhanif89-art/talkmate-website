@@ -8,16 +8,16 @@ interface Row {
 }
 
 const ROWS: Row[] = [
-  { feature: 'AI Website Chatbot', starter: false, growth: true, pro: true },
-  { feature: 'ROI Dashboard', starter: true, growth: true, pro: true },
-  { feature: 'Missed Call Win-back', starter: true, growth: true, pro: true },
-  { feature: 'Google Review Requests', starter: true, growth: true, pro: true },
-  { feature: 'Two-way SMS Inbox', starter: false, growth: true, pro: true },
-  { feature: 'Train TalkMate', starter: true, growth: true, pro: true },
-  { feature: 'Smart Setup (auto-populate from Google)', starter: true, growth: true, pro: true },
-  { feature: 'Agent naming and voice selection', starter: true, growth: true, pro: true },
-  { feature: 'Overflow and after-hours modes', starter: true, growth: true, pro: true },
-  { feature: 'Call flow intake questions', starter: true, growth: true, pro: true },
+  { feature: 'Chat assistant for your website', starter: false, growth: true, pro: true },
+  { feature: 'See what TalkMate has earned you', starter: true, growth: true, pro: true },
+  { feature: 'Texts people back if you miss their call', starter: true, growth: true, pro: true },
+  { feature: 'Asks happy customers for a Google review', starter: true, growth: true, pro: true },
+  { feature: 'Text back and forth with customers', starter: false, growth: true, pro: true },
+  { feature: 'Teach TalkMate new answers anytime', starter: true, growth: true, pro: true },
+  { feature: 'Quick setup using your Google business listing', starter: true, growth: true, pro: true },
+  { feature: 'Pick its name and voice', starter: true, growth: true, pro: true },
+  { feature: "Answers when you're busy, after hours, or both", starter: true, growth: true, pro: true },
+  { feature: 'Asks the questions you want asked', starter: true, growth: true, pro: true },
 ]
 
 const PLAN_HEADS = ['Starter', 'Growth', 'Pro'] as const

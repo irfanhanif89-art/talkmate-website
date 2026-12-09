@@ -3,7 +3,7 @@ import { Mail } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta('/about', 'About us · TalkMate', 'Why we built TalkMate, the Australian AI receptionist for small businesses with more calls than people.')
+export const metadata = pageMeta('/about', 'About us · TalkMate', 'Why we built TalkMate, the Australian AI receptionist for busy small businesses.')
 
 // Founder story body. Each entry renders as a <p> in the order listed.
 // Word-for-word from the brief, do not edit without checking the brief.

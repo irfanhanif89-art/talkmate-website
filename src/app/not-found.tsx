@@ -9,7 +9,7 @@ export default function NotFound() {
           That page took a wrong turn.
         </h1>
         <p style={{ fontSize: 16, color: 'rgba(27,36,51,0.73)', lineHeight: 1.6, marginBottom: 28 }}>
-          But the AI agent never does. Take a step back, or book a free trial and stop missing calls.
+          TalkMate never does. Head back home, or book a free trial and stop missing calls.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/" className="btn-orange">Back to home</Link>

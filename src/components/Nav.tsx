@@ -22,7 +22,6 @@ const INDUSTRY_LINKS: NavLinkItem[] = [
   { href: '/industries/retail', label: 'Retail' },
   { href: '/industries/professional-services', label: 'Professional Services' },
   { href: '/industries', label: 'View all industries' },
-  { href: '/#meet-your-receptionist', label: 'Meet your receptionist →', dividerBefore: true },
 ]
 
 const COMPANY_LINKS: NavLinkItem[] = [
