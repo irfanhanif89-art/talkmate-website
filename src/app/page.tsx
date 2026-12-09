@@ -12,6 +12,55 @@ const VAPI_ASSISTANTS: Record<string, string> = {
 
 type VapiState = 'idle' | 'connecting' | 'active' | 'error'
 
+const WHAT_IT_DOES: { title: string; points: string[] }[] = [
+  {
+    title: 'Answers calls',
+    points: [
+      "Takes down the customer's details",
+      'Saves them in your customer list',
+      'Sends you a notification about everyone who called',
+      'Answers questions about your prices, hours and services, day or night',
+    ],
+  },
+  {
+    title: 'Scheduling',
+    points: [
+      'Puts bookings straight into your calendar',
+      'Sends you a notification for every new booking',
+      'Sends customers reminders by text or email',
+      'Takes a deposit or part payment to lock in the booking',
+    ],
+  },
+  {
+    title: 'Invoicing and quoting',
+    points: [
+      'Knows your prices, call-out fees and public holiday rates',
+      'Emails quotes to your customers',
+      'Sends the invoice once the job is done',
+      'Takes payment by text message, before or after the job',
+    ],
+  },
+  {
+    title: 'Dispatch',
+    points: [
+      'Handles emergency call-outs',
+      'Tracks your team on Google Maps for live updates',
+      'Works out which tradie is closest and sends the customer their booking details and live updates',
+      'Books same-day jobs',
+      "Sends the job details straight to your tradie's phone",
+    ],
+  },
+  {
+    title: 'Call routing',
+    points: [
+      'Puts urgent calls straight through to you or whoever is on call',
+      'Sends each call to the right person, like bookings, quotes or accounts',
+      'Takes a message when nobody can get to the phone',
+      'Hands over to a real person whenever a caller asks',
+    ],
+  },
+]
+
 export default function HomePage() {
   // ----- Vapi live demo -----
   const vapiRef = useRef<{ start: (id: string) => Promise<unknown>; stop: () => void; on: (evt: string, fn: (...args: unknown[]) => void) => void } | null>(null)
@@ -325,6 +374,27 @@ export default function HomePage() {
             {vapiErr && <p className="demo-err hero-demo-err" role="alert">{vapiErr}</p>}
             <p className="try-it-note">Uses your microphone. No signup, nothing to install.</p>
           </section>
+        </section>
+
+        {/* 03b WHAT IS TALKMATE */}
+        <section className="section section--light" id="what-is-talkmate" data-screen-label="03b What is TalkMate">
+          <div className="wrap">
+            <h2 className="section-title">What is <span className="accent">TalkMate?</span></h2>
+            <p className="section-sub">TalkMate is an Aussie AI personal assistant that answers your phone calls for you. It also does:</p>
+
+            <div className="wid-grid">
+              {WHAT_IT_DOES.map((item) => (
+                <div className="wid-card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <ul>
+                    {item.points.map((pt) => (
+                      <li key={pt}><span className="wid-tick" aria-hidden="true">✓</span>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* 04 HOW IT WORKS */}
