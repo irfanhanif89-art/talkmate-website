@@ -32,7 +32,7 @@ export default function HowItWorksPage() {
       <HowItWorksIndustryPicker />
 
       {/* What happens on every call */}
-      <section style={{ background: 'var(--navy)' }}>
+      <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div className="section-eyebrow">Every single call</div>

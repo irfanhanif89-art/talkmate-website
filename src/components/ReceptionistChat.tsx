@@ -11,14 +11,14 @@ export default function ReceptionistChat({
 }) {
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.03)',
-      border: '1px solid rgba(255,255,255,0.08)',
+      background: 'rgba(27,36,51,0.03)',
+      border: '1px solid rgba(27,36,51,0.09)',
       borderRadius: 18, overflow: 'hidden',
     }}>
       <div style={{
         padding: '14px 18px',
-        background: 'rgba(255,255,255,0.04)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        background: 'rgba(27,36,51,0.04)',
+        borderBottom: '1px solid rgba(27,36,51,0.07)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -27,11 +27,11 @@ export default function ReceptionistChat({
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#FEBC2E' }} />
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#28C840' }} />
           </span>
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{business}</span>
+          <span style={{ fontSize: 12, color: 'rgba(27,36,51,0.67)' }}>{business}</span>
         </div>
         <span style={{
           display: 'flex', alignItems: 'center', gap: 6,
-          fontSize: 11, fontWeight: 700, color: 'var(--green)', letterSpacing: '0.1em',
+          fontSize: 11, fontWeight: 700, color: '#15803D', letterSpacing: '0.1em',
         }}>
           <span className="pulse-dot" style={{ width: 6, height: 6, background: 'var(--green)', borderRadius: '50%' }} /> LIVE
         </span>
@@ -49,10 +49,10 @@ export default function ReceptionistChat({
                 fontSize: 13, lineHeight: 1.55,
                 alignSelf: isCaller ? 'flex-start' : 'flex-end',
                 background: isCaller
-                  ? 'rgba(255,255,255,0.07)'
+                  ? 'rgba(27,36,51,0.06)'
                   : (isUpsell ? 'var(--orange)' : 'var(--blue)'),
-                color: isCaller ? 'rgba(255,255,255,0.85)' : 'white',
-                border: isCaller ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                color: isCaller ? 'var(--ink)' : 'white',
+                border: isCaller ? '1px solid rgba(27,36,51,0.1)' : 'none',
                 borderBottomLeftRadius: isCaller ? 4 : 14,
                 borderBottomRightRadius: isCaller ? 14 : 4,
               }}

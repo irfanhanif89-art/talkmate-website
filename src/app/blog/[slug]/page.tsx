@@ -23,7 +23,7 @@ export default function BlogPostPage() {
     <>
       <style>{`
         .post-hero {
-          background: #061322;
+          background: var(--bg);
           padding: 100px 60px 80px;
           font-family: var(--font-outfit-var), Outfit, sans-serif;
         }
@@ -70,7 +70,7 @@ export default function BlogPostPage() {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: '#4A9FE8',
+              color: '#2B7BD9',
               background: 'rgba(74,159,232,0.15)',
               borderRadius: '4px',
               padding: '4px 8px',
@@ -85,7 +85,7 @@ export default function BlogPostPage() {
             style={{
               fontSize: '44px',
               fontWeight: 800,
-              color: 'white',
+              color: 'var(--ink)',
               lineHeight: 1.1,
               letterSpacing: '-1px',
               marginBottom: '24px',
@@ -103,15 +103,15 @@ export default function BlogPostPage() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)' }}>
+            <span style={{ fontSize: '14px', color: 'rgba(27,36,51,0.7)' }}>
               {formattedDate}
             </span>
-            <span style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)' }}>·</span>
-            <span style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)' }}>
+            <span style={{ fontSize: '14px', color: 'rgba(27,36,51,0.7)' }}>·</span>
+            <span style={{ fontSize: '14px', color: 'rgba(27,36,51,0.7)' }}>
               {post.readTime}
             </span>
-            <span style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)' }}>·</span>
-            <span style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)' }}>
+            <span style={{ fontSize: '14px', color: 'rgba(27,36,51,0.7)' }}>·</span>
+            <span style={{ fontSize: '14px', color: 'rgba(27,36,51,0.7)' }}>
               {post.author}
             </span>
           </div>
@@ -120,7 +120,7 @@ export default function BlogPostPage() {
 
       {/* Hero image */}
       {post.imageUrl && (
-        <div style={{ background: '#0A1E38', padding: '0 60px 60px' }}>
+        <div style={{ background: '#FFFFFF', padding: '0 60px 60px' }}>
           <div style={{ maxWidth: '720px', margin: '0 auto', borderRadius: '16px', overflow: 'hidden', height: '400px' }}>
             <img src={post.imageUrl} alt={post.imageAlt || post.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
@@ -160,12 +160,12 @@ export default function BlogPostPage() {
           <p
             style={{
               fontSize: '16px',
-              color: 'rgba(255,255,255,0.75)',
+              color: 'rgba(255,255,255,0.85)',
               marginBottom: '32px',
               lineHeight: 1.6,
             }}
           >
-            TalkMate answers every call in 2 seconds, 24/7 — so you never lose a customer to voicemail again.
+            TalkMate answers every call in 2 seconds, 24/7, so you never lose a customer to voicemail again.
           </p>
           <Link
             href="/trial"

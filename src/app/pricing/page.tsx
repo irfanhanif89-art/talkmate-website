@@ -26,10 +26,10 @@ export default function PricingPage() {
 
       <PricingComparison />
 
-      <section style={{ background: 'var(--navy)' }}>
+      <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
-          <h3 style={{ fontSize: 22, fontWeight: 700, color: 'white', marginBottom: 10 }}>Need more than 3 locations?</h3>
-          <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.55)', marginBottom: 22, lineHeight: 1.65 }}>
+          <h3 style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)', marginBottom: 10 }}>Need more than 3 locations?</h3>
+          <p style={{ fontSize: 16, color: 'rgba(27,36,51,0.73)', marginBottom: 22, lineHeight: 1.65 }}>
             Talk to us about franchise and enterprise arrangements. We work with multi-site operators across Australia.
           </p>
           <a href="mailto:hello@talkmate.com.au?subject=Enterprise%20enquiry" className="btn-orange">Talk to us about enterprise →</a>

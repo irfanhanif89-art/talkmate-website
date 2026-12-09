@@ -56,7 +56,7 @@ export default function FeaturesPage() {
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
-      <section style={{ background: 'var(--navy)' }}>
+      <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div className="section-eyebrow">Core features</div>
@@ -72,7 +72,7 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
         <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div className="section-eyebrow">Built-in CRM</div>

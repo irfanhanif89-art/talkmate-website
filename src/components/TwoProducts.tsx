@@ -23,7 +23,7 @@ const COMMAND_EXAMPLES = [
 
 export default function TwoProducts() {
   return (
-    <section id="products" style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+    <section id="products" style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
       <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <div className="section-eyebrow">Two products</div>
@@ -38,7 +38,7 @@ export default function TwoProducts() {
           <div style={{
             position: 'relative', overflow: 'hidden',
             borderRadius: 20, padding: 36,
-            background: 'linear-gradient(135deg, #0A1E38, #061322)',
+            background: 'linear-gradient(135deg, #FFFFFF, #F7F9FC)',
             border: '1px solid rgba(74,159,232,0.2)',
           }}>
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #4A9FE8, #1565C0)' }} />
@@ -51,12 +51,12 @@ export default function TwoProducts() {
               <span style={{ fontSize: 10, fontWeight: 800, padding: '4px 10px', borderRadius: 100, background: 'rgba(74,159,232,0.15)', color: 'var(--bluel)', letterSpacing: '0.12em' }}>ALL PLANS</span>
             </div>
 
-            <h3 style={{ fontSize: 26, fontWeight: 800, color: 'white', letterSpacing: '-0.5px', marginBottom: 6 }}>TalkMate Receptionist</h3>
-            <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.55)', marginBottom: 22 }}>The AI that answers every call.</p>
+            <h3 style={{ fontSize: 26, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.5px', marginBottom: 6 }}>TalkMate Receptionist</h3>
+            <p style={{ fontSize: 14, color: 'rgba(27,36,51,0.73)', marginBottom: 22 }}>The AI that answers every call.</p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {VOICE_FEATURES.map(f => (
-                <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, color: 'rgba(255,255,255,0.75)' }}>
+                <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, color: 'rgba(27,36,51,0.85)' }}>
                   <Check size={15} color="var(--bluel)" style={{ flexShrink: 0, marginTop: 2 }} />
                   <span>{f}</span>
                 </div>
@@ -68,7 +68,7 @@ export default function TwoProducts() {
           <div style={{
             position: 'relative', overflow: 'hidden',
             borderRadius: 20, padding: 36,
-            background: 'linear-gradient(135deg, #1a0a00, #061322)',
+            background: 'linear-gradient(135deg, #1a0a00, #F7F9FC)',
             border: '1px solid rgba(232,98,42,0.2)',
           }}>
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #E8622A, #FF7A42)' }} />
@@ -84,8 +84,8 @@ export default function TwoProducts() {
               </span>
             </div>
 
-            <h3 style={{ fontSize: 26, fontWeight: 800, color: 'white', letterSpacing: '-0.5px', marginBottom: 6 }}>TalkMate Command</h3>
-            <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.55)', marginBottom: 22 }}>Run your business by typing or talking to the TalkMate app.</p>
+            <h3 style={{ fontSize: 26, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.5px', marginBottom: 6 }}>TalkMate Command</h3>
+            <p style={{ fontSize: 14, color: 'rgba(27,36,51,0.73)', marginBottom: 22 }}>Run your business by typing or talking to the TalkMate app.</p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 18 }}>
               {COMMAND_EXAMPLES.map(c => (
@@ -95,12 +95,12 @@ export default function TwoProducts() {
                   background: 'rgba(232,98,42,0.08)',
                   border: '1px solid rgba(232,98,42,0.2)',
                   borderRadius: 99,
-                  color: 'rgba(255,255,255,0.85)',
+                  color: 'rgba(27,36,51,0.91)',
                 }}>&quot;{c}&quot;</span>
               ))}
             </div>
 
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'rgba(27,36,51,0.67)', lineHeight: 1.6 }}>
               Plain English commands. Confirmations for anything risky. Daily summaries on demand. Like having a 24/7 staff member that doesn&apos;t sleep.
             </p>
           </div>

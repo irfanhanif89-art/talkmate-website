@@ -15,7 +15,7 @@ export default function FinalCTA({ heading, sub, primary = 'Book your free 7-day
   const primaryIsExternal = /^https?:\/\//.test(primaryHref)
   const secondaryIsExternal = /^https?:\/\//.test(secondaryHref)
   return (
-    <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.07)' }}>
       <div className="section-pad" style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
         <h2 className="section-h">
           {heading ?? <>Every day you wait is <span className="orange">revenue left behind</span>.</>}
@@ -43,7 +43,7 @@ export default function FinalCTA({ heading, sub, primary = 'Book your free 7-day
             </Link>
           )}
         </div>
-        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)' }}>
+        <p style={{ fontSize: 13, color: 'rgba(27,36,51,0.64)' }}>
           Set up for you · Free for 7 days · No card needed
         </p>
       </div>

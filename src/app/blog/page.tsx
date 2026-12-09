@@ -12,7 +12,7 @@ export default function BlogPage() {
     <>
       <style>{`
         .blog-hero {
-          background: #061322;
+          background: var(--bg);
           padding: 100px 60px 80px;
           text-align: center;
           font-family: var(--font-outfit-var), Outfit, sans-serif;
@@ -53,7 +53,7 @@ export default function BlogPage() {
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: '#4A9FE8',
+              color: '#2B7BD9',
               marginBottom: '16px',
             }}
           >
@@ -63,7 +63,7 @@ export default function BlogPage() {
             style={{
               fontSize: '48px',
               fontWeight: 800,
-              color: 'white',
+              color: 'var(--ink)',
               lineHeight: 1.1,
               marginBottom: '20px',
               letterSpacing: '-1px',
@@ -74,7 +74,7 @@ export default function BlogPage() {
           <p
             style={{
               fontSize: '18px',
-              color: 'rgba(255,255,255,0.65)',
+              color: 'rgba(27,36,51,0.79)',
               lineHeight: 1.7,
             }}
           >
@@ -133,7 +133,7 @@ export default function BlogPage() {
                 style={{
                   fontSize: '20px',
                   fontWeight: 700,
-                  color: '#061322',
+                  color: 'var(--ink)',
                   margin: '12px 0 8px',
                   lineHeight: 1.3,
                 }}
@@ -162,7 +162,7 @@ export default function BlogPage() {
                   justifyContent: 'space-between',
                 }}
               >
-                <span style={{ fontSize: '13px', color: '#9CA3AF' }}>
+                <span style={{ fontSize: '13px', color: '#5A6577' }}>
                   {post.readTime}
                 </span>
                 <Link

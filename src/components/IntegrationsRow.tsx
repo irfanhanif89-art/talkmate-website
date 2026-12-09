@@ -89,11 +89,11 @@ function Logo({ name, colour, svg }: { name: string; colour: string; svg: string
       className="integration-logo"
     >
       <div
-        style={{ width: 44, height: 44, color: '#94A3B8' }}
+        style={{ width: 44, height: 44, color: '#5A6577' }}
         className="logo-icon"
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <span style={{ fontSize: 11, fontWeight: 600, color: '#94A3B8', letterSpacing: '0.02em', whiteSpace: 'nowrap' }} className="logo-label">
+      <span style={{ fontSize: 11, fontWeight: 600, color: '#5A6577', letterSpacing: '0.02em', whiteSpace: 'nowrap' }} className="logo-label">
         {name}
       </span>
       <style>{`

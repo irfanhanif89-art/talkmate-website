@@ -25,14 +25,14 @@ export default function AvatarImage({
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     flexShrink: 0,
     position: 'relative',
-    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+    boxShadow: 'inset 0 0 0 1px rgba(27,36,51,0.09)',
   }
 
   if (errored) {
     return (
       <span style={wrapperStyle} aria-label={`${name} avatar`}>
         <span style={{
-          color: 'white', fontWeight: 800,
+          color: 'var(--ink)', fontWeight: 800,
           fontSize: Math.round(size * 0.42),
           letterSpacing: '-0.02em',
           fontFamily: 'Outfit, sans-serif',

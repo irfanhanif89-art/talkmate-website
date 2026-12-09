@@ -77,7 +77,7 @@ export default function CostComparison() {
         }}>
           <div style={{
             display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr',
-            background: 'var(--navy)', color: 'white',
+            background: 'var(--ink)', color: 'white',
             fontSize: 13, fontWeight: 700, letterSpacing: '0.04em',
             textTransform: 'uppercase' as const,
           }}>
@@ -88,7 +88,7 @@ export default function CostComparison() {
 
           {COST_ROWS.map((row, i) => {
             const totalStyle: React.CSSProperties = row.isTotal
-              ? { background: 'var(--navy)', color: 'white', fontWeight: 800 }
+              ? { background: 'var(--ink)', color: 'white', fontWeight: 800 }
               : { background: i % 2 === 0 ? 'white' : '#F8FAFC' }
             return (
               <div
@@ -148,7 +148,7 @@ export default function CostComparison() {
         </div>
 
         <p style={{
-          fontSize: 10, color: '#64748B', lineHeight: 1.6,
+          fontSize: 10, color: '#5A6577', lineHeight: 1.6,
           textAlign: 'center' as const, maxWidth: 720, margin: '0 auto 28px',
         }}>
           Salary data based on SEEK and Hays Australia 2026 averages for receptionist roles.

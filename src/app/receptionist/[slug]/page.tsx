@@ -26,9 +26,9 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
     <>
       {/* Hero */}
       <section style={{
-        background: 'var(--navy)',
+        background: 'var(--bg)',
         padding: '120px 32px 72px',
-        borderBottom: '1px solid rgba(255,255,255,0.05)',
+        borderBottom: '1px solid rgba(27,36,51,0.06)',
         position: 'relative' as const,
         overflow: 'hidden',
       }}>
@@ -42,7 +42,7 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative' as const, zIndex: 2 }}>
           <Link href="/#meet-your-receptionist" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
-            color: 'rgba(255,255,255,0.5)', fontSize: 13, textDecoration: 'none',
+            color: 'rgba(27,36,51,0.7)', fontSize: 13, textDecoration: 'none',
             marginBottom: 32,
           }}>
             <ArrowLeft size={14} /> All receptionists
@@ -60,11 +60,11 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
               }}>{r.industry}</span>
               <h1 style={{
                 fontSize: 'clamp(34px, 5vw, 52px)', fontWeight: 900,
-                color: 'white', letterSpacing: '-1.6px', lineHeight: 1.05, marginBottom: 14,
+                color: 'var(--ink)', letterSpacing: '-1.6px', lineHeight: 1.05, marginBottom: 14,
               }}>
                 {r.name} is your <span style={{ color: 'var(--orange)' }}>{r.industry}</span> receptionist.
               </h1>
-              <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.65)', lineHeight: 1.55, maxWidth: 620 }}>
+              <p style={{ fontSize: 18, color: 'rgba(27,36,51,0.79)', lineHeight: 1.55, maxWidth: 620 }}>
                 {r.tagline}
               </p>
             </div>
@@ -126,13 +126,13 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
       </section>
 
       {/* Sample call */}
-      <section style={{ background: 'var(--navy)', padding: '88px 32px' }}>
+      <section style={{ background: 'var(--bg)', padding: '88px 32px' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{ textAlign: 'center' as const, marginBottom: 28 }}>
             <div className="section-eyebrow">Live example</div>
             <h2 style={{
               fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 800,
-              color: 'white', letterSpacing: '-1px', lineHeight: 1.2,
+              color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.2,
               marginTop: 10,
             }}>
               Hear {r.name} handle a real <span style={{ color: 'var(--orange)' }}>{r.industry.toLowerCase()}</span> call.
@@ -154,20 +154,20 @@ export default function ReceptionistPage({ params }: { params: { slug: string } 
 
       {/* Final CTA */}
       <section style={{
-        background: 'linear-gradient(135deg, rgba(232,98,42,0.08), rgba(6,19,34,0))',
+        background: 'linear-gradient(135deg, rgba(232,98,42,0.08), rgba(247,249,252,0))',
         padding: '88px 32px',
         textAlign: 'center' as const,
-        borderTop: '1px solid rgba(255,255,255,0.04)',
+        borderTop: '1px solid rgba(27,36,51,0.04)',
       }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
           <h2 style={{
             fontSize: 'clamp(28px, 4.4vw, 40px)', fontWeight: 800,
-            color: 'white', letterSpacing: '-1.2px', lineHeight: 1.15,
+            color: 'var(--ink)', letterSpacing: '-1.2px', lineHeight: 1.15,
             marginBottom: 14,
           }}>
             Ready to <span style={{ color: 'var(--orange)' }}>hire {r.name}</span>?
           </h2>
-          <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, marginBottom: 30 }}>
+          <p style={{ fontSize: 16, color: 'rgba(27,36,51,0.76)', lineHeight: 1.6, marginBottom: 30 }}>
             We set up your receptionist for you. Try it free for 7 days, no card needed.
           </p>
           <Link href="/pricing" className="btn-orange" style={{ fontSize: 17, padding: '16px 30px', display: 'inline-flex', alignItems: 'center', gap: 8 }}>

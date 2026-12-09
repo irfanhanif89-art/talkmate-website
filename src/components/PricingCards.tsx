@@ -102,7 +102,8 @@ function formatAud(n: number): string {
 }
 
 export default function PricingCards({ background = 'light' }: { background?: 'light' | 'dark' }) {
-  const isDark = background === 'dark'
+  // Light theme (Dec 2026): always use the light treatment.
+  const isDark = background === 'dark' && false
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
   const isAnnual = cycle === 'annual'
   const router = useRouter()
@@ -123,7 +124,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
         {/* Trust signal strip */}
         <div style={{
           background: isDark ? 'rgba(255,255,255,0.03)' : 'white',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'var(--edge)'}`,
+          border: `1px solid ${isDark ? 'rgba(27,36,51,0.07)' : 'var(--edge)'}`,
           borderRadius: 100,
           padding: '10px 18px',
           display: 'flex', flexWrap: 'wrap', gap: 16,
@@ -151,7 +152,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
           border: '1px solid rgba(34,197,94,0.35)',
           width: 'fit-content', maxWidth: '100%',
           marginLeft: 'auto', marginRight: 'auto',
-          color: '#22C55E', fontSize: 14, fontWeight: 700,
+          color: '#15803D', fontSize: 14, fontWeight: 700,
           fontFamily: 'Outfit, sans-serif', textAlign: 'center' as const,
         }}>
           <Sparkles size={16} color="#22C55E" />
@@ -164,8 +165,8 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
         }}>
           <div style={{
             display: 'inline-flex', gap: 4, padding: 4, borderRadius: 99,
-            background: 'var(--navy)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: 'var(--bg)',
+            border: '1px solid rgba(27,36,51,0.09)',
           }}>
             <ToggleButton
               label="Monthly"
@@ -201,7 +202,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
                 position: 'relative',
                 cursor: 'pointer',
                 background: isDark ? (popular ? 'linear-gradient(135deg, rgba(232,98,42,0.08), rgba(74,159,232,0.04))' : 'rgba(255,255,255,0.03)') : 'white',
-                border: `${popular ? 2 : 1}px solid ${popular ? 'var(--orange)' : isDark ? 'rgba(255,255,255,0.07)' : 'var(--edge)'}`,
+                border: `${popular ? 2 : 1}px solid ${popular ? 'var(--orange)' : isDark ? 'rgba(27,36,51,0.08)' : 'var(--edge)'}`,
                 borderRadius: 18,
                 padding: 30,
                 display: 'flex', flexDirection: 'column',
@@ -264,7 +265,7 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
                     padding: '4px 11px', borderRadius: 99,
                     background: 'rgba(34,197,94,0.12)',
                     border: '1px solid rgba(34,197,94,0.35)',
-                    color: '#22C55E', fontSize: 12, fontWeight: 800,
+                    color: '#15803D', fontSize: 12, fontWeight: 800,
                     marginBottom: 16,
                     animation: 'pricingSavingsPop 280ms ease-out',
                   }}>
@@ -323,7 +324,7 @@ function ToggleButton({
         display: 'inline-flex', alignItems: 'center', gap: 8,
         padding: '10px 18px', borderRadius: 99, border: 'none', cursor: 'pointer',
         background: active ? 'var(--orange)' : 'transparent',
-        color: active ? 'white' : 'rgba(255,255,255,0.7)',
+        color: active ? 'white' : 'rgba(27,36,51,0.75)',
         fontFamily: 'Outfit, sans-serif', fontSize: 14, fontWeight: 700,
         transition: 'all 0.15s ease',
       }}
@@ -334,7 +335,7 @@ function ToggleButton({
           fontSize: 9, fontWeight: 800, letterSpacing: '0.08em',
           padding: '2px 7px', borderRadius: 99,
           background: active ? 'rgba(255,255,255,0.18)' : 'rgba(34,197,94,0.18)',
-          color: active ? 'white' : '#22C55E',
+          color: active ? 'white' : '#15803D',
           border: `1px solid ${active ? 'rgba(255,255,255,0.25)' : 'rgba(34,197,94,0.35)'}`,
         }}>
           {badge}
