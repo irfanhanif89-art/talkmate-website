@@ -1025,23 +1025,20 @@
 @media (max-width: 600px) {
 }
 
-/* What is TalkMate: 5 capability cards, 3 + 2 centred on desktop */
-.tm-home .wid-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; max-width: 1180px; margin: 0 auto; }
-.tm-home .wid-card { grid-column: span 2; background: #fff; padding: 28px 26px; border-radius: 18px; border: 1px solid rgba(11, 18, 38, 0.06); box-shadow: 0 16px 40px -28px rgba(11, 18, 38, 0.22); color: var(--ink); }
-.tm-home .wid-card:nth-child(4) { grid-column: 2 / span 2; }
-.tm-home .wid-card:nth-child(5) { grid-column: 4 / span 2; }
-.tm-home .wid-card h3 { margin: 0 0 14px; font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-.tm-home .wid-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tm-home .wid-card li { display: flex; gap: 10px; align-items: flex-start; color: #4A5168; font-size: 15px; line-height: 1.5; }
-.tm-home .wid-tick { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: rgba(232, 98, 42, 0.12); color: var(--orange); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
-@media (max-width: 980px) {
-  .tm-home .wid-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .tm-home .wid-card, .tm-home .wid-card:nth-child(4), .tm-home .wid-card:nth-child(5) { grid-column: auto; }
-  .tm-home .wid-card:nth-child(5) { grid-column: 1 / -1; }
-}
+/* What is TalkMate: Expert Secrets style list. One narrow column, pale blue
+   heading strips, big check-mark lines with bold lead words. No boxes. */
+.tm-home .wid-list { max-width: 840px; margin: 0 auto; text-align: left; }
+.tm-home .wid-group + .wid-group { margin-top: 44px; }
+.tm-home .wid-band { background: rgba(72, 117, 185, 0.1); padding: 12px 18px; margin: 0 0 22px; text-align: center; font-family: 'Montserrat', 'Inter', system-ui, sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.25; color: var(--ink); letter-spacing: -.01em; }
+.tm-home .wid-band b { font-weight: 800; }
+.tm-home .wid-group ul { list-style: none; margin: 0; padding: 0 0 0 6px; display: flex; flex-direction: column; gap: 14px; }
+.tm-home .wid-group li { display: flex; gap: 14px; align-items: flex-start; font-family: 'Montserrat', 'Inter', system-ui, sans-serif; font-size: 20px; line-height: 1.45; color: #2F2F2F; }
+.tm-home .wid-group li b { font-weight: 700; color: var(--ink); }
+.tm-home .wid-check { flex-shrink: 0; margin-top: 2px; font-size: 22px; line-height: 1; font-weight: 800; color: var(--ink); }
 @media (max-width: 600px) {
-  .tm-home .wid-grid { grid-template-columns: 1fr; gap: 12px; }
-  .tm-home .wid-card:nth-child(5) { grid-column: auto; }
-  .tm-home .wid-card { padding: 22px 20px; }
-  .tm-home .wid-card h3 { font-size: 19px; }
+  .tm-home .wid-group + .wid-group { margin-top: 32px; }
+  .tm-home .wid-band { padding: 10px 12px; margin-bottom: 16px; }
+  .tm-home .wid-group ul { padding-left: 0; gap: 12px; }
+  .tm-home .wid-group li { font-size: 17px; gap: 10px; }
+  .tm-home .wid-check { font-size: 19px; }
 }
