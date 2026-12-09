@@ -8,6 +8,7 @@ import { Check } from 'lucide-react'
 import { INDUSTRIES, getIndustry, INDUSTRY_CRM } from '@/lib/industries'
 import { Database } from 'lucide-react'
 import { receptionistForIndustry } from '@/lib/receptionists'
+import { pageMeta } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return INDUSTRIES.map(i => ({ slug: i.slug }))
@@ -16,10 +17,11 @@ export async function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const i = getIndustry(params.slug)
   if (!i) return { title: 'Industry · TalkMate' }
-  return {
-    title: `${i.name} · TalkMate AI Receptionist`,
-    description: `${i.tagline} TalkMate answers, captures, and confirms every call for ${i.name.toLowerCase()} in Australia.`,
-  }
+  return pageMeta(
+    `/industries/${i.slug}`,
+    `${i.name} · TalkMate AI Receptionist`,
+    `${i.tagline} TalkMate answers, captures, and confirms every call for ${i.name.toLowerCase()} in Australia.`,
+  )
 }
 
 export default function IndustryPage({ params }: { params: { slug: string } }) {

@@ -35,7 +35,7 @@ export default function StickyBottomBar() {
             border: '1px solid rgba(27,36,51,0.1)',
             borderRadius: 8, textDecoration: 'none',
           }}>Learn more</Link>
-          <a href="/trial" style={{
+          <a href={pathname === '/pricing' ? '#start-trial' : '/trial'} style={{
             padding: '9px 20px', fontSize: 13, fontWeight: 700,
             color: 'white', background: 'var(--orange)',
             border: 'none', borderRadius: 8, textDecoration: 'none',
