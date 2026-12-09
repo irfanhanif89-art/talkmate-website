@@ -12,42 +12,6 @@ const VAPI_ASSISTANTS: Record<string, string> = {
 
 type VapiState = 'idle' | 'connecting' | 'active' | 'error'
 
-const VALUE_STACK: { title: string; body: string }[] = [
-  { title: 'Built and trained for you', body: 'We set it up on your services, prices, hours and rules, then test it before it takes a single call.' },
-  { title: 'Every call answered, 24/7', body: 'Nights, weekends and the 8am rush. Several callers at once, nobody left on hold.' },
-  { title: 'Books the job', body: 'Takes the details, books it into Google Calendar or ServiceM8 and texts the customer a confirmation.' },
-  { title: 'Emergencies to your on-call team', body: 'Urgent calls get put straight through, or texted to whoever is on call tonight.' },
-  { title: 'A real person when it counts', body: 'Callers can always be transferred to your team. Nobody gets stuck talking to a bot.' },
-  { title: 'Everything in the TalkMate app', body: 'Every call, booked job and recording, with instant alerts on your iPhone. Or on your laptop, plus texts and email.' },
-  { title: 'Follow-up done for you', body: 'Missed-call win-back texts, and a Google review request after every job.' },
-  { title: 'Works with your tools', body: 'ServiceM8, Google Calendar, a chat assistant for your website, and Zapier for everything else.' },
-]
-
-type Mark = 'yes' | 'no' | 'partly'
-
-// TalkMate vs DIY AI apps vs answering services. Keep every mark defensible:
-// use 'partly' where a rival can do it with extra setup or only sometimes.
-const COMPARE_ROWS: [string, Mark, Mark, Mark][] = [
-  ['Set up and trained for you', 'yes', 'no', 'partly'],
-  ['Books the job, not just a message', 'yes', 'yes', 'no'],
-  ['Emergencies put through to your on-call team', 'yes', 'partly', 'partly'],
-  ['Answers several calls at once', 'yes', 'yes', 'partly'],
-  ['Flat monthly price, no per-call fees', 'yes', 'yes', 'no'],
-  ['Free trial, set up for you', 'yes', 'no', 'no'],
-]
-
-const MARK_LABEL: Record<Mark, string> = { yes: 'Yes', no: 'No', partly: 'Partly' }
-
-function MarkCell({ mark, us = false }: { mark: Mark; us?: boolean }) {
-  return (
-    <td className={`cmp-mark${us ? ' cmp-us' : ''}`}>
-      {mark === 'partly'
-        ? <span className="cmp-partly">Partly</span>
-        : <span className={`cmp-icon cmp-${mark}`} role="img" aria-label={MARK_LABEL[mark]}>{mark === 'yes' ? '✓' : '✕'}</span>}
-    </td>
-  )
-}
-
 export default function HomePage() {
   // ----- Vapi live demo -----
   const vapiRef = useRef<{ start: (id: string) => Promise<unknown>; stop: () => void; on: (evt: string, fn: (...args: unknown[]) => void) => void } | null>(null)
@@ -157,7 +121,7 @@ export default function HomePage() {
   const [callerLabel, setCallerLabel] = useState('incoming call')
   const [callerName, setCallerName] = useState('Unknown caller')
   const [callerSub, setCallerSub] = useState('Mobile · +61 4XX XXX XXX')
-  const [callStatus, setCallStatus] = useState('TalkMate is answering · 1.2s')
+  const [callStatus, setCallStatus] = useState('TalkMate is answering')
   const [chip1Visible, setChip1Visible] = useState(false)
   const [chip2Visible, setChip2Visible] = useState(false)
   const [swapLabel, setSwapLabel] = useState(false)
@@ -193,7 +157,7 @@ export default function HomePage() {
       swap(setSwapLabel, setCallerLabel, 'incoming call')
       swap(setSwapName, setCallerName, 'Unknown caller')
       swap(setSwapSub, setCallerSub, 'Mobile · +61 4XX XXX XXX')
-      swap(setSwapStatus, setCallStatus, 'TalkMate is answering · 1.2s')
+      swap(setSwapStatus, setCallStatus, 'TalkMate is answering')
       setChip1Visible(false)
       setChip2Visible(false)
 
@@ -201,11 +165,11 @@ export default function HomePage() {
         swap(setSwapLabel, setCallerLabel, 'active call')
         swap(setSwapName, setCallerName, 'Sarah · Northcote')
         swap(setSwapSub, setCallerSub, 'Mobile · +61 422 187 503')
-        swap(setSwapStatus, setCallStatus, 'Booking job · Tues 14:30')
+        swap(setSwapStatus, setCallStatus, 'Booking job · Tues 2:30pm')
       }, 1600)
 
       schedule(() => setChip1Visible(true), 2600)
-      schedule(() => swap(setSwapStatus, setCallStatus, 'Sending confirmation SMS…'), 3800)
+      schedule(() => swap(setSwapStatus, setCallStatus, 'Texting the customer…'), 3800)
       schedule(() => setChip2Visible(true), 4400)
       schedule(() => swap(setSwapStatus, setCallStatus, 'Call complete · 47s'), 6000)
       schedule(() => {
@@ -255,7 +219,7 @@ export default function HomePage() {
             </h1>
 
             <p className="subhead">
-              TalkMate is an AI front desk we build and run for you. It answers every call, books the job and puts emergencies through to your on-call team. Made for plumbers, electricians, air con and property managers with more calls than people.
+              TalkMate answers your phone when you can&apos;t. It picks up every call, takes the customer&apos;s details, books the job and puts urgent calls straight through to you. Made for plumbers, sparkies, air con techs and property managers who can&apos;t always get to the phone.
             </p>
 
             <div className="cta-row">
@@ -271,7 +235,7 @@ export default function HomePage() {
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
-              <span><span className="tick">✓</span> Live in 48 hours</span>
+              <span><span className="tick">✓</span> Ready in 48 hours</span>
               <span><span className="tick">✓</span> Free 7-day trial</span>
               <span><span className="tick">✓</span> Cancel anytime</span>
             </div>
@@ -297,11 +261,11 @@ export default function HomePage() {
 
             <div className={`chip-float chip-1${chip1Visible ? ' visible' : ''}`}>
               <span className="chip-dot-orange"></span>
-              Job booked · 14:30 Tues
+              Job booked · Tues 2:30pm
             </div>
             <div className={`chip-float chip-2${chip2Visible ? ' visible' : ''}`}>
               <span className="chip-dot-blue"></span>
-              SMS sent · 0.8s
+              Text sent to customer
             </div>
 
             <div className={`phone phone-demo-${vapiState}`} role="group" aria-label="Live demo: tap the green button to talk to TalkMate">
@@ -324,7 +288,7 @@ export default function HomePage() {
 
                 <p className={`incoming${swapLabel ? ' swap' : ''}`}><span>{demoLive ? 'live demo' : callerLabel}</span></p>
                 <p className={`caller-name${swapName ? ' swap' : ''}`}><span>{demoLive ? 'TalkMate' : callerName}</span></p>
-                <p className={`caller-sub${swapSub ? ' swap' : ''}`}><span>{demoLive ? 'Your AI front desk' : callerSub}</span></p>
+                <p className={`caller-sub${swapSub ? ' swap' : ''}`}><span>{demoLive ? 'Answering for you' : callerSub}</span></p>
 
                 <div className="avatar" aria-hidden="true">
                   <svg viewBox="0 0 64 64" fill="none">
@@ -363,73 +327,12 @@ export default function HomePage() {
           </section>
         </section>
 
-        {/* 01b WHAT YOU GET (value stack) */}
-        <section className="section section--light vs-section" id="included" data-screen-label="01b What you get">
-          <div className="wrap">
-            <p className="section-eyebrow">What you get</p>
-            <h2 className="section-title">One price. <span className="accent">Everything done for you.</span></h2>
-            <p className="section-sub">Every plan includes all of this. No add-ons to work out, no setup to do yourself.</p>
-
-            <div className="vs-grid">
-              {VALUE_STACK.map((v) => (
-                <div className="vs-card" key={v.title}>
-                  <h3>{v.title}</h3>
-                  <p>{v.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 01c COMPARISON */}
-        <section className="section section--light vs-section" id="compare" data-screen-label="01c Compare" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <p className="section-eyebrow">Compare</p>
-            <h2 className="section-title">Why not a cheap AI app, <span className="accent">or an answering service?</span></h2>
-            <p className="section-sub">What you get with each, at a glance.</p>
-
-            <div className="cmp-scroll">
-              <table className="cmp-table">
-                <thead>
-                  <tr>
-                    <th scope="col"><span className="sr-only">Feature</span></th>
-                    <th scope="col" className="cmp-us">TalkMate</th>
-                    <th scope="col">DIY AI apps</th>
-                    <th scope="col">Answering services</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARE_ROWS.map(([label, us, diy, human]) => (
-                    <tr key={label}>
-                      <th scope="row">{label}</th>
-                      <MarkCell mark={us} us />
-                      <MarkCell mark={diy} />
-                      <MarkCell mark={human} />
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <p className="cmp-legend">
-              <span><span className="cmp-icon cmp-yes" aria-hidden="true">✓</span> Included</span>
-              <span><span className="cmp-icon cmp-no" aria-hidden="true">✕</span> Not included</span>
-              <span><span className="cmp-partly">Partly</span> Only with extra setup, or sometimes</span>
-            </p>
-
-            <div className="vs-cta">
-              <a className="btn btn-primary" href="/trial"><span>Book your free 7-day trial →</span></a>
-              <p>We set it up. You try it free for 7 days. Keep it only if it works for you.</p>
-            </div>
-          </div>
-        </section>
-
         {/* 04 HOW IT WORKS */}
         <section className="section" id="how" data-screen-label="04 How it works">
           <div className="wrap">
             <p className="section-eyebrow">How it works</p>
-            <h2 className="section-title">Three steps. <span className="accent">Nothing for you to build.</span></h2>
-            <p className="section-sub">You run your business. We set up and run your front desk.</p>
+            <h2 className="section-title">Three steps. <span className="accent">We do the setup.</span></h2>
+            <p className="section-sub">You get on with the job. We get it all working for you.</p>
 
             <div className="how-grid">
               <div className="how-card">
@@ -439,13 +342,13 @@ export default function HomePage() {
               </div>
               <div className="how-card">
                 <p className="how-step">Step 02</p>
-                <h3>We build your agent</h3>
-                <p>We train it on your services, prices, hours and rules, then test it with you. Usually live within 48 hours.</p>
+                <h3>We set it up for you</h3>
+                <p>We teach it your services, prices, opening hours and how you like things done, then test it with you. Usually ready within 48 hours.</p>
               </div>
               <div className="how-card">
                 <p className="how-step">Step 03</p>
-                <h3>Send it your calls</h3>
-                <p>Forward your overflow or after-hours calls. Every call lands on your dashboard. After 7 days, keep it or walk away.</p>
+                <h3>Switch your calls over</h3>
+                <p>Send your calls to TalkMate when you&apos;re busy or after hours. You&apos;ll see every call and job in the TalkMate app. After 7 days, keep it or walk away.</p>
               </div>
             </div>
           </div>
@@ -456,42 +359,42 @@ export default function HomePage() {
           <div className="wrap">
             <p className="section-eyebrow">Built on trust</p>
             <h2 className="section-title">A few lines we <span className="accent">don&apos;t cross.</span></h2>
-            <p className="section-sub">AI is new, and a fair bit of it is hype. Here&apos;s what TalkMate won&apos;t ever do, no matter who&apos;s asking.</p>
+            <p className="section-sub">There&apos;s a lot of hype around AI. Here&apos;s what TalkMate will never do, no matter who&apos;s asking.</p>
 
             <div className="trust-list">
               <div className="trust-row-item">
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t pretend to be human.</h4>
-                  <p>If a caller asks, TalkMate says it&apos;s an AI. No tricks, no fake names, no doing voices. The product works because it&apos;s good, not because the caller is fooled.</p>
+                  <p>If a caller asks, TalkMate tells them it&apos;s AI. No tricks and no fake names. It works because it does a good job, not because it fools anyone.</p>
                 </div>
               </div>
               <div className="trust-row-item">
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t take payment details over the phone.</h4>
-                  <p>Card numbers stay between your customer and your payment provider. TalkMate sends a secure pay-link by SMS instead. Less liability for you, safer for them.</p>
+                  <p>Card numbers stay between your customer and whoever handles your payments. TalkMate texts them a secure payment link instead. Less risk for you, safer for them.</p>
                 </div>
               </div>
               <div className="trust-row-item">
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t call your customers without consent.</h4>
-                  <p>Cold-calling under Australian law is a minefield, and AI doesn&apos;t get a free pass. TalkMate answers your line, sends SMS replies, follows up by email. Outbound voice only when you&apos;ve signed it off.</p>
+                  <p>Cold calling comes with strict rules in Australia, and AI is no exception. TalkMate answers your calls and replies by text and email. It only rings your customers when you&apos;ve said it can.</p>
                 </div>
               </div>
               <div className="trust-row-item">
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t lock you into a contract.</h4>
-                  <p>Month-to-month. Try it free for 7 days first, then cancel anytime from the dashboard. No awkward phone call required.</p>
+                  <p>Pay month to month. Try it free for 7 days first, then cancel anytime in the app. No awkward phone call needed.</p>
                 </div>
               </div>
               <div className="trust-row-item">
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t make decisions you haven&apos;t approved.</h4>
-                  <p>Refunds, complaints, big-ticket quotes, anything off-script. TalkMate captures the conversation, sends it to your phone, and lets you make the call.</p>
+                  <p>Refunds, complaints, big quotes, anything out of the ordinary. TalkMate takes the details, sends them to your phone and leaves the decision to you.</p>
                 </div>
               </div>
             </div>
@@ -501,10 +404,10 @@ export default function HomePage() {
         {/* 10b PRICING */}
         <section className="section section--pricing" id="pricing" data-screen-label="10b Pricing">
           <div className="wrap">
-            <p className="section-eyebrow">One subscription</p>
+            <p className="section-eyebrow">Pricing</p>
             <div style={{ marginBottom: 12 }}><EofyBadge /></div>
             <h2 className="section-title">Simple, monthly. <span className="accent">No lock-in.</span></h2>
-            <p className="section-sub">Try Starter or Growth free for 7 days. We set it up for you. Swap up or down anytime.</p>
+            <p className="section-sub">Try Starter or Growth free for 7 days. We set it up for you. Change plans anytime.</p>
 
             <div className="price-trust-row">
               <span><span className="tk">✓</span> Setup included</span>
@@ -518,13 +421,13 @@ export default function HomePage() {
                 <p className="price-name">Starter</p>
                 <div className="price-amount"><EofyWas net={99} /><strong>$99</strong><span>/month</span></div>
                 <p className="price-setup">No setup fee. That&apos;s about $3 a day.</p>
-                <p className="price-desc">For a business with one location that wants every call answered and every job captured.</p>
+                <p className="price-desc">For a business with one location that wants every call answered and no job missed.</p>
                 <ul className="price-bullets">
                   <li><strong>1 location</strong></li>
-                  <li>24/7 AI receptionist, built for you</li>
-                  <li>Takes job details and answers FAQs</li>
-                  <li>Emergency calls put through to you</li>
-                  <li>Every call recorded and summarised in the app</li>
+                  <li>Answers your calls 24/7, set up for you</li>
+                  <li>Takes job details and answers common questions</li>
+                  <li>Urgent calls put straight through to you</li>
+                  <li>Every call recorded, with a short summary, in the app</li>
                   <li>Email support</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=starter">Start free trial</a>
@@ -535,13 +438,13 @@ export default function HomePage() {
                 <p className="price-name">Growth</p>
                 <div className="price-amount"><EofyWas net={149} /><strong>$149</strong><span>/month</span></div>
                 <p className="price-setup">No setup fee</p>
-                <p className="price-desc">For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.</p>
+                <p className="price-desc">For busy teams. Jobs booked around when your crew is free, all from the TalkMate app.</p>
                 <ul className="price-bullets">
                   <li><strong>Everything in Starter</strong></li>
-                  <li>Job scheduler with team availability</li>
-                  <li>200 booking SMS confirmations and reminders</li>
-                  <li>Call-out quotes by distance, on the call</li>
-                  <li>Ask TalkMate about your calls in the app</li>
+                  <li>Books jobs around your team&apos;s availability</li>
+                  <li>200 booking confirmation and reminder texts</li>
+                  <li>Quotes your call-out fee by distance, during the call</li>
+                  <li>Ask the app about your calls in plain English</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=growth">Start free trial</a>
               </div>
@@ -550,13 +453,13 @@ export default function HomePage() {
                 <p className="price-name">Pro</p>
                 <div className="price-amount"><strong>Let&apos;s talk</strong></div>
                 <p className="price-setup">Priced to fit your business. We&apos;ll quote it on a quick call.</p>
-                <p className="price-desc">Built for multi-location businesses and high-volume operators who need the lot.</p>
+                <p className="price-desc">For businesses with more than one location, or a lot of calls.</p>
                 <ul className="price-bullets">
                   <li><strong>Everything in Growth</strong></li>
                   <li>Multiple locations</li>
-                  <li>Built for high call volumes</li>
-                  <li>500 booking SMS confirmations and reminders</li>
-                  <li>Dedicated onboarding specialist</li>
+                  <li>Handles lots of calls at once</li>
+                  <li>500 booking confirmation and reminder texts</li>
+                  <li>Your own setup contact</li>
                   <li>Priority phone support</li>
                 </ul>
                 <a className="price-cta" href="/trial?plan=pro">Get a quote</a>
@@ -572,7 +475,7 @@ export default function HomePage() {
           <span id="contact" aria-hidden="true" />
           <div className="wrap">
             <h2 className="section-title">Every missed call is <span className="accent">a job for someone else.</span></h2>
-            <p className="section-sub">Book a 20-minute setup call. We build your agent, you try it free for 7 days.</p>
+            <p className="section-sub">Book a 20-minute setup call. We set it up for you, then you try it free for 7 days.</p>
             <div className="final-cta-row">
               <a className="btn btn-primary" href="/trial">Book your free 7-day trial →</a>
               <a className="btn btn-secondary" href="#hero" onClick={handleAnchor}>Hear it answer a call</a>
@@ -591,7 +494,7 @@ export default function HomePage() {
                 <span className="brand-mark" aria-hidden="true"></span>
                 <span>TalkMate</span>
               </a>
-              <p>Australia&apos;s AI team for small business.</p>
+              <p>Never miss another call. Made in Australia for small business.</p>
               <p className="footer-muted">Gold Coast owned and operated.</p>
             </div>
             <div className="footer-col">
@@ -629,7 +532,7 @@ export default function HomePage() {
         <div className={`sticky-cta${stickyShow ? ' show' : ''}`}>
           <p><span className="accent">Every missed call</span> is a job for someone else. Try TalkMate free for 7 days.</p>
           <div className="sticky-right">
-            <a className="btn-pill" href="#included" onClick={handleAnchor}>What you get</a>
+            <a className="btn-pill" href="#pricing" onClick={handleAnchor}>Pricing</a>
             <a className="btn-pill btn-pill-primary" href="/trial">Free trial →</a>
             <button className="sticky-close" aria-label="Dismiss" onClick={dismissSticky}>×</button>
           </div>
