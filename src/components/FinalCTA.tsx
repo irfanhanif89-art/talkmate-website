@@ -18,10 +18,10 @@ export default function FinalCTA({ heading, sub, primary = 'Book your free 7-day
     <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.07)' }}>
       <div className="section-pad" style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
         <h2 className="section-h">
-          {heading ?? <>Every day you wait is <span className="orange">revenue left behind</span>.</>}
+          {heading ?? <>Every missed call is <span className="orange">a job for someone else</span>.</>}
         </h2>
         <p className="section-p" style={{ margin: '12px auto 32px' }}>
-          {sub ?? 'The average TalkMate client recovers $4,200 in missed orders in their first month. Setup takes 24 hours. We handle everything.'}
+          {sub ?? 'We set it up for you, usually within 48 hours, then you try it free on your real calls for 7 days.'}
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 18 }}>
           {primaryIsExternal ? (

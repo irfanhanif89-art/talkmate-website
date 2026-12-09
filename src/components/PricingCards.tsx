@@ -31,16 +31,16 @@ export const PLANS: Plan[] = [
     annual: 990,
     annual_savings: 198,
     setup_fee: 0,
-    pitch: 'For a business with one location that wants every call answered and every job captured.',
+    pitch: 'For a business with one location that wants every call answered and no job missed.',
     features: [
       '1 location',
-      '24/7 AI receptionist, built for you',
-      'Takes job details and answers FAQs',
-      'Emergency calls put through to you',
-      'Every call recorded and summarised in the app',
-      'ServiceM8 job sync',
-      'Missed call win-back SMS',
-      'Google review requests',
+      'Answers your calls 24/7, set up for you',
+      'Takes job details and answers common questions',
+      'Urgent calls put straight through to you',
+      'Every call recorded, with a short summary, in the app',
+      'Jobs sent straight into ServiceM8',
+      'Texts people back if you miss their call',
+      'Asks happy customers for a Google review',
       'Email support',
     ],
     cta: 'Start free trial',
@@ -54,15 +54,15 @@ export const PLANS: Plan[] = [
     annual_savings: 298,
     setup_fee: 0,
     popular: true,
-    pitch: 'For busy teams. Jobs scheduled around your crew, all run from the TalkMate app.',
+    pitch: 'For busy teams. Jobs booked around when your crew is free, all from the TalkMate app.',
     features: [
       'Everything in Starter',
-      'Job scheduler with team availability',
-      '200 booking SMS confirmations and reminders per month',
-      'Call-out quotes by distance, on the call',
-      'Ask TalkMate about your calls in the app',
-      'AI email responder',
-      'Advanced analytics',
+      "Books jobs around your team's availability",
+      '200 booking confirmation and reminder texts a month',
+      'Quotes your call-out fee by distance, during the call',
+      'Ask the app about your calls in plain English',
+      'Replies to your customer emails for you',
+      'Detailed reports on your calls and jobs',
       'Priority support',
     ],
     cta: 'Start free trial',
@@ -76,13 +76,13 @@ export const PLANS: Plan[] = [
     annual_savings: 0,
     setup_fee: 0,
     quote: true,
-    pitch: 'Built for multi-location businesses and high-volume operators. Priced to fit, quoted on a quick call.',
+    pitch: 'For businesses with more than one location, or a lot of calls. Priced to fit, quoted on a quick call.',
     features: [
       'Everything in Growth',
       'Multiple locations',
-      'Built for high call volumes',
-      '500 booking SMS confirmations and reminders per month',
-      'Dedicated onboarding specialist',
+      'Handles lots of calls at once',
+      '500 booking confirmation and reminder texts a month',
+      'Your own setup contact',
       'Priority phone support',
     ],
     cta: 'Get a quote',
@@ -114,10 +114,10 @@ export default function PricingCards({ background = 'light' }: { background?: 'l
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <div style={{ marginBottom: 14 }}><EofyBadge /></div>
           <h2 className={isDark ? 'section-h' : 'section-h dark'}>
-            One subscription. <span style={{ color: 'var(--orange)' }}>Save 2 months with annual.</span>
+            One subscription. <span style={{ color: 'var(--orange)' }}>Pay yearly, get 2 months free.</span>
           </h2>
           <p className={isDark ? 'section-p' : 'section-p dark'} style={{ margin: '12px auto 0' }}>
-            Simple monthly or annual pricing. Cancel anytime. One extra job a month can cover the cost.
+            Pay monthly or yearly. Cancel anytime. One extra job a month can cover the cost.
           </p>
         </div>
 

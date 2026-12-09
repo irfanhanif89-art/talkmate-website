@@ -78,7 +78,7 @@ export default function BlogPage() {
               lineHeight: 1.7,
             }}
           >
-            Practical guides for Australian business owners on AI, automation, and never missing a call.
+            Practical guides for Australian business owners on never missing a call, and getting more out of the ones you get.
           </p>
         </div>
       </div>

@@ -18,7 +18,7 @@ const DEMO_LINE_DISPLAY = '0480 892 284'
 const STEPS = [
   ['30 seconds', 'Tell us about your business below.'],
   ['20 minutes', 'Pick a time for a setup call. We ask about your services, hours and how you take jobs.'],
-  ['Within 48 hours', 'We build and test your agent. You hear it before any customer does.'],
+  ['Within 48 hours', 'We set it up for your business and test it. You hear it before any customer does.'],
   ['7 days free', 'Send it your calls. No card needed. Keep it from $99 a month, or walk away.'],
 ]
 
@@ -67,7 +67,7 @@ export default function TrialPage() {
               <p className="trial-eyebrow">Every missed call is a job for someone else</p>
               <h1>Never miss another job. <span>We set it up, you try it free.</span></h1>
               <p className="trial-lead">
-                TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We build it for your business and test it with you, then you try it on your real calls for 7 days.
+                TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We set it up for your business and test it with you, then you try it on your real calls for 7 days.
               </p>
               <div className="trial-price">
                 <p className="trial-price-main"><strong>From $99 a month</strong> after your free 7 days. That&apos;s about $3 a day.</p>

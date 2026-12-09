@@ -7,31 +7,31 @@ export const metadata = pageMeta('/faq', 'Questions and answers · TalkMate AI R
 
 const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }> = [
   {
-    heading: 'The Product',
+    heading: 'How it works',
     faqs: [
-      { q: 'Does TalkMate work for my type of business?', a: 'TalkMate works for any business that takes inbound calls. We have specific configurations for restaurants, towing, real estate, trades, healthcare, NDIS providers, retail, and professional services. If your business takes calls, TalkMate is built for you.' },
-      { q: 'Will my customers know they\'re talking to an AI?', a: 'Most won\'t. The voice is natural and the conversation is conversational. If a caller directly asks, TalkMate always answers honestly. We believe in transparency.' },
-      { q: 'What if the AI gets something wrong?', a: 'Confidence thresholds mean TalkMate transfers to you rather than guesses. From your portal you can flag any incorrect response and it\'s used to retrain the agent. You stay in control.' },
-      { q: 'Is my data stored in Australia?', a: 'Yes. All data is stored on Australian servers. We are Privacy Act 1988 compliant and follow the Australian Privacy Principles (APPs).' },
-      { q: 'How accurate is TalkMate?', a: 'Across our active client base, the answer rate is 100% (every call is answered) and the AI resolution rate (no transfer needed) sits between 78% and 94% depending on industry.' },
+      { q: 'Does TalkMate work for my type of business?', a: 'TalkMate works for any business that gets phone calls. We have ready-made setups for restaurants, towing, real estate, trades, healthcare, NDIS providers, retail and professional services. If your phone rings, TalkMate can answer it.' },
+      { q: 'Will my customers know they\'re talking to an AI?', a: 'Most won\'t notice. The voice sounds natural and it chats like a person would. If a caller asks, TalkMate always tells them it\'s AI. We don\'t believe in fooling anyone.' },
+      { q: 'What if the AI gets something wrong?', a: 'If TalkMate isn\'t sure, it puts the call through to you or takes a message instead of guessing. If it ever gets something wrong, flag it in the app and we fix it. You stay in control.' },
+      { q: 'Is my data stored in Australia?', a: 'Yes. Your information is kept on servers here in Australia, and we follow Australian privacy law.' },
+      { q: 'How good is TalkMate at handling calls?', a: 'It answers every call. Most calls it handles start to finish on its own, and anything it can\'t handle goes to you. You can listen back to every call in the app, and you hear it on test calls before it ever talks to a customer.' },
     ],
   },
   {
-    heading: 'Setup and Onboarding',
+    heading: 'Getting set up',
     faqs: [
-      { q: 'How long does setup take?', a: 'Usually within 48 hours. We do it for you: a 20-minute setup call, then we train the agent on your business, test it with you and help you set up call forwarding.' },
-      { q: 'Do I need to change my phone number?', a: 'No. Forward your existing business number to the TalkMate number we provision. Customers keep calling the same number you\'ve always advertised.' },
-      { q: 'What if my menu or services change?', a: 'Update them from the portal. Changes sync to your AI agent within seconds.' },
-      { q: 'Can I review what TalkMate sounds like before going live?', a: 'Yes. Once we\'ve trained your agent, you call the preview number and listen. We don\'t go live until you approve it.' },
+      { q: 'How long does setup take?', a: 'Usually within 48 hours. We do it for you: a 20-minute setup call, then we teach it about your business, test it with you and help you send your calls to it.' },
+      { q: 'Do I need to change my phone number?', a: 'No. You keep your number and send your calls to a TalkMate number we give you. Customers keep ringing the same number they always have.' },
+      { q: 'What if my menu or services change?', a: 'Change them in the TalkMate app. Your receptionist knows about it within seconds.' },
+      { q: 'Can I review what TalkMate sounds like before going live?', a: 'Yes. Once it\'s set up, you ring a test number and hear it for yourself. Your customers don\'t hear it until you\'re happy.' },
     ],
   },
   {
-    heading: 'Pricing and Billing',
+    heading: 'Price and payments',
     faqs: [
-      { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We configure your AI receptionist, tune the voice, load your business knowledge and support you through go-live at no extra cost. You just pay your monthly or annual subscription.' },
+      { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
       { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
-      { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime from your portal. You keep service through the end of your current billing period.' },
-      { q: 'How does the free trial work?', a: 'We set up your agent for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
+      { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime in the TalkMate app. It keeps working until the end of the period you\'ve paid for.' },
+      { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
     ],
   },
 ]
@@ -40,7 +40,7 @@ export default function FAQPage() {
   return (
     <>
       <PageHero
-        eyebrow="FAQ"
+        eyebrow="Questions"
         title={<>Honest answers. <span style={{ color: 'var(--orange)' }}>No spin.</span></>}
         sub="The questions Australian business owners actually ask before they sign up."
       />

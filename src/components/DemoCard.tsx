@@ -16,9 +16,9 @@ const CONVERSATIONS: Record<IndustryKey, Conversation> = {
     business: '🐟 Example: fish & chip shop',
     bubbles: [
       { from: 'caller', text: "G'day, can I get one large fish and chips please?" },
-      { from: 'agent', text: 'No worries — large fish and chips. Would you like to add our garlic bread for $4? It pairs beautifully.' },
+      { from: 'agent', text: 'No worries, one large fish and chips. Want to add garlic bread for $4? Goes great with it.' },
       { from: 'caller', text: 'Yeah go on, throw it in.' },
-      { from: 'agent', text: "Sweet. What's the best number for the SMS confirmation?", orange: true },
+      { from: 'agent', text: "Sweet. Is the number you're calling from the best one to text your confirmation to?", orange: true },
     ],
     summary: {
       lines: [
@@ -30,7 +30,7 @@ const CONVERSATIONS: Record<IndustryKey, Conversation> = {
     stats: [
       { n: '<2s', l: 'answer time' },
       { n: '24/7', l: 'orders taken' },
-      { n: 'SMS', l: 'order confirmation' },
+      { n: 'Text', l: 'order confirmation' },
     ],
   },
   towing: {
@@ -39,7 +39,7 @@ const CONVERSATIONS: Record<IndustryKey, Conversation> = {
       { from: 'caller', text: "I've broken down on the M1 northbound, just past Robina." },
       { from: 'agent', text: "Got it. Are you safe? I'll send a tow now. Can I confirm your name and a contact number?" },
       { from: 'caller', text: "Yeah I'm fine, pulled off. Adam, 0412 555 234." },
-      { from: 'agent', text: 'Job logged #TM-2847. ETA 28 minutes. Driver will SMS when 5 min away.', orange: true },
+      { from: 'agent', text: 'All booked in. The truck will be there in about 28 minutes, and the driver will text you when he is 5 minutes away.', orange: true },
     ],
     stats: [
       { n: '24/7', l: 'breakdown coverage' },
@@ -53,12 +53,12 @@ const CONVERSATIONS: Record<IndustryKey, Conversation> = {
       { from: 'caller', text: 'Hi, I saw the listing on Norfolk Avenue, can I book an inspection?' },
       { from: 'agent', text: 'Sure. Are you pre-approved, and what budget range are you working with?' },
       { from: 'caller', text: "Yes, pre-approved up to $1.2M." },
-      { from: 'agent', text: "Inspection booked Saturday 11am. Confirmation SMS coming through now.", orange: true },
+      { from: 'agent', text: "You're booked in for the inspection Saturday at 11am. I'm texting you the details now.", orange: true },
     ],
     stats: [
       { n: '<2s', l: 'answer time' },
-      { n: 'Auto', l: 'inspection booking' },
-      { n: '24/7', l: 'enquiries captured' },
+      { n: 'Booked', l: 'inspections on the call' },
+      { n: '24/7', l: 'enquiries answered' },
     ],
   },
   trades: {
@@ -67,12 +67,12 @@ const CONVERSATIONS: Record<IndustryKey, Conversation> = {
       { from: 'caller', text: "There's water leaking out of my hot water system, it's spreading." },
       { from: 'agent', text: "Sounds urgent. I'll get someone out today. Can I take your address and best contact number?" },
       { from: 'caller', text: "12 Banksia Drive, Mermaid Waters. 0412 999 100." },
-      { from: 'agent', text: 'Booked for 3pm today. Plumber will SMS 30 min before arrival.', orange: true },
+      { from: 'agent', text: "You're booked in for 3pm today. The plumber will text you 30 minutes before he arrives.", orange: true },
     ],
     stats: [
       { n: 'same-day', l: 'job booking' },
       { n: '<2s', l: 'answer time' },
-      { n: 'SMS', l: 'arrival alerts' },
+      { n: 'Text', l: 'when the plumber is on the way' },
     ],
   },
 }

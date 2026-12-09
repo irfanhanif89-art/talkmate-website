@@ -22,15 +22,15 @@ interface IndustryFlow {
 const GENERIC_STEPS: [Step, Step, Step] = [
   {
     title: 'Tell us about your business',
-    body: 'Takes 5 minutes. Business name, phone number, your services, and how you want calls handled.',
+    body: 'A 20-minute call. Your services, prices, hours and how you want calls handled.',
   },
   {
-    title: 'We configure your receptionist',
-    body: 'Same day. We set up your AI receptionist with your specific business knowledge, tone, and call handling rules.',
+    title: 'We set up your receptionist',
+    body: 'We teach your AI receptionist about your business, how you like to talk to customers and what to do with each kind of call.',
   },
   {
     title: 'Your number goes live',
-    body: 'Within 24 hours. Your receptionist starts answering every call. You get a dashboard to see every call, transcript, and outcome.',
+    body: 'Within 48 hours. Your receptionist starts answering every call, and you can see every call and what happened in the TalkMate app.',
   },
 ]
 
@@ -39,72 +39,72 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     key: 'restaurants',
     label: 'Restaurants',
     steps: [
-      { title: 'Tell us about your menu and hours', body: 'Takes 5 minutes. Your menu items, prices, delivery zones, and opening hours.' },
-      { title: 'We train Bella on your business', body: 'Same day. Your receptionist learns your full menu, upsell items, dietary options, and order flow.' },
-      { title: 'Bella answers every order call', body: 'Within 24 hours. Orders taken, upsells offered, SMS confirmations sent. You focus on cooking.' },
+      { title: 'Tell us about your menu and hours', body: 'Your menu, prices, delivery areas and opening hours.' },
+      { title: 'We train Bella on your business', body: 'Your receptionist learns your full menu, the extras to offer, dietary options and how you take orders.' },
+      { title: 'Bella answers every order call', body: 'Within 48 hours. Orders taken, extras offered, confirmation texts sent. You focus on cooking.' },
     ],
   },
   {
     key: 'towing',
     label: 'Towing',
     steps: [
-      { title: 'Tell us about your services and coverage', body: 'Takes 5 minutes. Your job types, service area, rates, and dispatch process.' },
-      { title: 'We train Troy on your business', body: 'Same day. Troy learns every job type you handle, the right questions to ask, and how to capture job details.' },
-      { title: 'Troy takes every dispatch call', body: 'Within 24 hours. Jobs logged, ETAs given, SMS confirmations sent to every caller automatically.' },
+      { title: 'Tell us about your services and coverage', body: 'Your job types, the area you cover, your rates and how you send out trucks.' },
+      { title: 'We train Troy on your business', body: 'Troy learns every type of job you do, the right questions to ask and the details to take down.' },
+      { title: 'Troy takes every job call', body: 'Within 48 hours. Jobs taken down, arrival times given and a confirmation text sent to every caller.' },
     ],
   },
   {
     key: 'real-estate',
     label: 'Real Estate',
     steps: [
-      { title: 'Tell us about your agency and listings', body: 'Takes 5 minutes. Your agency name, areas you cover, and how you handle enquiries.' },
-      { title: 'We train Charlotte on your business', body: 'Same day. Charlotte learns how to qualify buyers, book inspections, and handle after-hours calls.' },
-      { title: 'Charlotte answers every property enquiry', body: "Within 24 hours. Buyers qualified, inspections booked, your pipeline building automatically while you're at open homes." },
+      { title: 'Tell us about your agency and listings', body: 'Your agency, the areas you cover and how you handle enquiries.' },
+      { title: 'We train Charlotte on your business', body: 'Charlotte learns the questions to ask buyers, how to book inspections and how to handle after-hours calls.' },
+      { title: 'Charlotte answers every property enquiry', body: "Within 48 hours. Buyers sorted, inspections booked and new leads coming in while you're at open homes." },
     ],
   },
   {
     key: 'trades',
     label: 'Trades',
     steps: [
-      { title: 'Tell us about your trade and service area', body: 'Takes 5 minutes. What you do, where you work, and how you handle job bookings.' },
-      { title: 'We train Jake on your business', body: 'Same day. Jake learns your job types, how to triage urgency, and how to book call-backs correctly.' },
-      { title: 'Jake answers every job enquiry', body: "Within 24 hours. Emergencies flagged, jobs booked, no enquiry falls through the cracks while you're on tools." },
+      { title: 'Tell us about your trade and service area', body: 'What you do, where you work and how you book jobs.' },
+      { title: 'We train Jake on your business', body: "Jake learns your job types, how to tell what's urgent and how to book call-backs properly." },
+      { title: 'Jake answers every job enquiry', body: "Within 48 hours. Emergencies flagged, jobs booked, and no enquiry falls through the cracks while you're on the tools." },
     ],
   },
   {
     key: 'healthcare',
     label: 'Healthcare',
     steps: [
-      { title: 'Tell us about your clinic and practitioners', body: 'Takes 5 minutes. Your services, practitioners, and appointment booking process.' },
-      { title: 'We train Grace on your clinic', body: 'Same day. Grace learns your appointment types, billing options, and when to transfer calls urgently.' },
-      { title: 'Grace manages every patient call', body: 'Within 24 hours. Appointments booked, patients triaged, your reception phone finally quiet.' },
+      { title: 'Tell us about your clinic and practitioners', body: 'Your services, practitioners and how appointments are booked.' },
+      { title: 'We train Grace on your clinic', body: 'Grace learns your appointment types, how billing works and when a call needs to go straight to your team.' },
+      { title: 'Grace manages every patient call', body: 'Within 48 hours. Appointments booked, urgent patients put through, and your front desk phone finally quiet.' },
     ],
   },
   {
     key: 'ndis',
     label: 'NDIS',
     steps: [
-      { title: 'Tell us about your services and participants', body: 'Takes 5 minutes. Your support types, coverage areas, and intake process.' },
-      { title: 'We train Sophie on your business', body: 'Same day. Sophie learns your services, funding categories, and how to handle participant and coordinator calls with care.' },
-      { title: 'Sophie answers every enquiry', body: 'Within 24 hours. Participants and coordinators handled warmly and professionally every time.' },
+      { title: 'Tell us about your services and participants', body: 'The supports you offer, the areas you cover and how you take on new participants.' },
+      { title: 'We train Sophie on your business', body: 'Sophie learns your services, funding types and how to look after participant and coordinator calls with care.' },
+      { title: 'Sophie answers every enquiry', body: 'Within 48 hours. Participants and coordinators looked after warmly and professionally, every time.' },
     ],
   },
   {
     key: 'retail',
     label: 'Retail',
     steps: [
-      { title: 'Tell us about your store and products', body: 'Takes 5 minutes. Your product range, opening hours, location, and common customer questions.' },
-      { title: 'We train Mia on your business', body: 'Same day. Mia learns your stock, policies, and how to handle every type of customer enquiry.' },
-      { title: 'Mia answers every customer call', body: 'Within 24 hours. Stock questions answered, orders taken, your team free to focus on in-store customers.' },
+      { title: 'Tell us about your store and products', body: 'Your products, opening hours, location and the questions customers usually ask.' },
+      { title: 'We train Mia on your business', body: 'Mia learns your stock, your policies and how to handle every kind of customer question.' },
+      { title: 'Mia answers every customer call', body: 'Within 48 hours. Stock questions answered, orders taken, and your team free for the customers in store.' },
     ],
   },
   {
     key: 'professional-services',
     label: 'Professional Services',
     steps: [
-      { title: 'Tell us about your firm and services', body: 'Takes 5 minutes. Your practice areas, team, and how you handle new client enquiries.' },
-      { title: 'We train James on your business', body: 'Same day. James learns how to qualify new enquiries, book consultations, and handle existing client calls correctly.' },
-      { title: 'James manages every incoming call', body: 'Within 24 hours. New clients qualified, consultations booked, your time protected.' },
+      { title: 'Tell us about your firm and services', body: 'What you do, your team and how you handle new client enquiries.' },
+      { title: 'We train James on your business', body: 'James learns which questions to ask new enquiries, how to book consultations and how to handle calls from existing clients.' },
+      { title: 'James manages every incoming call', body: 'Within 48 hours. New enquiries sorted, consultations booked and your time protected.' },
     ],
   },
 ]
@@ -126,7 +126,7 @@ export default function HowItWorksIndustryPicker() {
             Three steps. One missed call <span style={{ color: 'var(--orange)' }}>becomes a sale</span>.
           </h2>
           <p className="section-p dark" style={{ margin: '12px auto 0' }}>
-            Pick your industry to see exactly what onboarding looks like for you.
+            Pick your industry to see exactly what getting set up looks like for you.
           </p>
         </div>
 
