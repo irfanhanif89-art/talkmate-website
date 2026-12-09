@@ -14,9 +14,9 @@ const STEPS = [
 ]
 
 const TIERS = [
-  { tier: 'Starter Partner', range: '1 to 2 active referrals', rate: '15%', color: '#4A9FE8' },
-  { tier: 'Silver Partner', range: '3 to 9 active referrals', rate: '20%', color: '#9CA3AF' },
-  { tier: 'Gold Partner', range: '10 or more active referrals', rate: '25%', color: '#F59E0B' },
+  { tier: 'Starter Partner', range: '1 to 2 active referrals', rate: '15%', color: '#2B7BD9' },
+  { tier: 'Silver Partner', range: '3 to 9 active referrals', rate: '20%', color: '#5A6577' },
+  { tier: 'Gold Partner', range: '10 or more active referrals', rate: '25%', color: '#B45309' },
 ]
 
 const EARNINGS = [
@@ -32,13 +32,13 @@ export default function PartnersPage() {
     <>
       <PageHero
         eyebrow="Partner program"
-        title={<>Earn <span style={{ color: 'var(--green)' }}>monthly income</span> sharing TalkMate.</>}
+        title={<>Earn <span style={{ color: '#15803D' }}>monthly income</span> sharing TalkMate.</>}
         sub="Refer once. Earn every month. 15% of every subscription, paid into your bank on the 1st. No caps, no expiry."
         primary={{ label: 'Join the Partner Program', href: '#join' }}
         secondary={{ label: 'Book a free trial', href: '/trial' }}
       />
 
-      <section style={{ background: 'var(--navy)' }}>
+      <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div className="section-eyebrow">How it works</div>
@@ -47,13 +47,13 @@ export default function PartnersPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
             {STEPS.map(s => (
               <div key={s.n} style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
+                background: 'rgba(27,36,51,0.03)',
+                border: '1px solid rgba(27,36,51,0.08)',
                 borderRadius: 16, padding: 26,
               }}>
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(232,98,42,0.15)', border: '1px solid rgba(232,98,42,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 800, color: 'var(--orange)', marginBottom: 14 }}>{s.n}</div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'white', marginBottom: 8 }}>{s.title}</h3>
-                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65 }}>{s.body}</p>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink)', marginBottom: 8 }}>{s.title}</h3>
+                <p style={{ fontSize: 13, color: 'rgba(27,36,51,0.73)', lineHeight: 1.65 }}>{s.body}</p>
               </div>
             ))}
           </div>
@@ -112,7 +112,7 @@ export default function PartnersPage() {
       </section>
 
       {/* White-label section (Session 3 brief Part 7) */}
-      <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
         <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div className="section-eyebrow">White label</div>
@@ -131,14 +131,14 @@ export default function PartnersPage() {
               const Icon = b.icon
               return (
                 <div key={b.title} style={{
-                  background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
+                  background: 'rgba(27,36,51,0.03)', border: '1px solid rgba(27,36,51,0.09)',
                   borderRadius: 16, padding: 26,
                 }}>
                   <div style={{ width: 44, height: 44, background: 'rgba(232,98,42,0.12)', borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <Icon size={22} color="#E8622A" />
                   </div>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'white', marginBottom: 8, letterSpacing: '-0.3px' }}>{b.title}</h3>
-                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65 }}>{b.body}</p>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink)', marginBottom: 8, letterSpacing: '-0.3px' }}>{b.title}</h3>
+                  <p style={{ fontSize: 13, color: 'rgba(27,36,51,0.73)', lineHeight: 1.65 }}>{b.body}</p>
                 </div>
               )
             })}

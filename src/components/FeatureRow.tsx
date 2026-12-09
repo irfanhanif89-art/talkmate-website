@@ -10,7 +10,9 @@ interface Props {
 }
 
 export default function FeatureRow({ icon: Icon, emoji, title, body, accent = '#E8622A', variant = 'dark' }: Props) {
-  const isDark = variant === 'dark'
+  // Light theme (Dec 2026): the site no longer has dark sections, so every
+  // card uses the light treatment whatever variant is passed.
+  const isDark = variant === 'dark' && false
   return (
     <div style={{
       display: 'flex', gap: 18, padding: 22,

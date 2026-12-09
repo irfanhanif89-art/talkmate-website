@@ -56,8 +56,8 @@ export default function Nav() {
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
       height: 68, padding: '0 32px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      background: 'rgba(6,19,34,0.97)',
-      borderBottom: '1px solid rgba(255,255,255,0.06)',
+      background: 'rgba(247,249,252,0.97)',
+      borderBottom: '1px solid rgba(27,36,51,0.07)',
     }} ref={ref}>
       <Link href="/" aria-label="TalkMate home" style={{ textDecoration: 'none' }}>
         <Logo />
@@ -88,8 +88,8 @@ export default function Nav() {
           href="https://app.talkmate.com.au/login"
           style={{
             padding: '9px 20px', fontFamily: 'Outfit, sans-serif',
-            fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,0.7)',
-            background: 'transparent', border: '1px solid rgba(255,255,255,0.15)',
+            fontSize: 14, fontWeight: 600, color: 'rgba(27,36,51,0.82)',
+            background: 'transparent', border: '1px solid rgba(27,36,51,0.1)',
             borderRadius: 9, cursor: 'pointer', textDecoration: 'none',
           }}
         >Log in</a>
@@ -108,16 +108,16 @@ export default function Nav() {
         className="lg:hidden"
         aria-label="Open menu"
         onClick={() => setMobileOpen(true)}
-        style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 6 }}
+        style={{ background: 'transparent', border: 'none', color: 'var(--ink)', cursor: 'pointer', padding: 6 }}
       >
         <Menu size={22} />
       </button>
 
       {mobileOpen && (
-        <div className="lg:hidden" style={{ position: 'fixed', inset: 0, background: 'var(--navy)', zIndex: 200, padding: 24, overflowY: 'auto' }}>
+        <div className="lg:hidden" style={{ position: 'fixed', inset: 0, background: 'var(--bg)', zIndex: 200, padding: 24, overflowY: 'auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
             <Logo />
-            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 4 }}>
+            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" style={{ background: 'transparent', border: 'none', color: 'var(--ink)', cursor: 'pointer', padding: 4 }}>
               <X size={24} />
             </button>
           </div>
@@ -128,20 +128,20 @@ export default function Nav() {
               ['/pricing', 'Pricing'],
               ['/faq', 'FAQ'],
             ].map(([href, label]) => (
-              <Link key={href} href={href} onClick={() => setMobileOpen(false)} style={{ padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.06)', color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: 16 }}>{label}</Link>
+              <Link key={href} href={href} onClick={() => setMobileOpen(false)} style={{ padding: '14px 0', borderBottom: '1px solid rgba(27,36,51,0.07)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600, fontSize: 16 }}>{label}</Link>
             ))}
-            <details style={{ padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <summary style={{ color: 'white', fontWeight: 600, fontSize: 16, cursor: 'pointer', listStyle: 'none' }}>Industries ›</summary>
+            <details style={{ padding: '14px 0', borderBottom: '1px solid rgba(27,36,51,0.07)' }}>
+              <summary style={{ color: 'var(--ink)', fontWeight: 600, fontSize: 16, cursor: 'pointer', listStyle: 'none' }}>Industries ›</summary>
               <div style={{ paddingTop: 8, paddingLeft: 16 }}>
                 {INDUSTRY_LINKS.map(l => (
                   <span key={l.href + l.label} style={{ display: 'block' }}>
-                    {l.dividerBefore && <span style={{ display: 'block', height: 1, margin: '6px 0', background: 'rgba(255,255,255,0.08)' }} aria-hidden="true" />}
+                    {l.dividerBefore && <span style={{ display: 'block', height: 1, margin: '6px 0', background: 'rgba(27,36,51,0.09)' }} aria-hidden="true" />}
                     <Link
                       href={l.href}
                       onClick={() => setMobileOpen(false)}
                       style={{
                         display: 'block', padding: '8px 0',
-                        color: l.dividerBefore ? 'var(--orange)' : 'rgba(255,255,255,0.7)',
+                        color: l.dividerBefore ? 'var(--orange)' : 'rgba(27,36,51,0.78)',
                         textDecoration: 'none', fontSize: 14,
                         fontWeight: l.dividerBefore ? 700 : 400,
                       }}
@@ -150,17 +150,17 @@ export default function Nav() {
                 ))}
               </div>
             </details>
-            <details style={{ padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <summary style={{ color: 'white', fontWeight: 600, fontSize: 16, cursor: 'pointer', listStyle: 'none' }}>Company ›</summary>
+            <details style={{ padding: '14px 0', borderBottom: '1px solid rgba(27,36,51,0.07)' }}>
+              <summary style={{ color: 'var(--ink)', fontWeight: 600, fontSize: 16, cursor: 'pointer', listStyle: 'none' }}>Company ›</summary>
               <div style={{ paddingTop: 8, paddingLeft: 16 }}>
                 {COMPANY_LINKS.map(l => (
-                  <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', padding: '8px 0', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: 14 }}>{l.label}</Link>
+                  <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', padding: '8px 0', color: 'rgba(27,36,51,0.82)', textDecoration: 'none', fontSize: 14 }}>{l.label}</Link>
                 ))}
               </div>
             </details>
           </nav>
           <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <a href="https://app.talkmate.com.au/login" style={{ padding: '14px 18px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.15)', color: 'white', textDecoration: 'none', fontWeight: 600, textAlign: 'center', fontSize: 15 }}>Log in</a>
+            <a href="https://app.talkmate.com.au/login" style={{ padding: '14px 18px', borderRadius: 10, border: '1px solid rgba(27,36,51,0.1)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600, textAlign: 'center', fontSize: 15 }}>Log in</a>
             <a href="/trial" onClick={() => setMobileOpen(false)} style={{ padding: '14px 18px', borderRadius: 10, background: 'var(--orange)', color: 'white', textDecoration: 'none', fontWeight: 700, textAlign: 'center', fontSize: 15 }}>Free trial</a>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function Nav() {
 
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} style={{ fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>{children}</Link>
+    <Link href={href} style={{ fontSize: 14, fontWeight: 500, color: 'rgba(27,36,51,0.76)', textDecoration: 'none' }}>{children}</Link>
   )
 }
 
@@ -183,7 +183,7 @@ function Dropdown({ label, isOpen, onToggle, links }: { label: string; isOpen: b
         style={{
           display: 'flex', alignItems: 'center', gap: 4,
           background: 'transparent', border: 'none',
-          fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,0.6)',
+          fontSize: 14, fontWeight: 500, color: 'rgba(27,36,51,0.76)',
           cursor: 'pointer', fontFamily: 'Outfit, sans-serif',
           padding: 0,
         }}
@@ -194,7 +194,7 @@ function Dropdown({ label, isOpen, onToggle, links }: { label: string; isOpen: b
       {isOpen && (
         <div className="fade-up" style={{
           position: 'absolute', top: 'calc(100% + 12px)', left: -8, minWidth: 240,
-          background: 'var(--navy2)', border: '1px solid rgba(255,255,255,0.08)',
+          background: 'var(--surface)', border: '1px solid rgba(27,36,51,0.09)',
           borderRadius: 12, padding: 6,
           boxShadow: '0 16px 40px rgba(0,0,0,0.4)',
         }}>
@@ -203,13 +203,13 @@ function Dropdown({ label, isOpen, onToggle, links }: { label: string; isOpen: b
               {l.dividerBefore && (
                 <span style={{
                   display: 'block', height: 1, margin: '6px 8px',
-                  background: 'rgba(255,255,255,0.08)',
+                  background: 'rgba(27,36,51,0.09)',
                 }} aria-hidden="true" />
               )}
               <Link href={l.href} onClick={onToggle} style={{
                 display: 'block', padding: '9px 12px', borderRadius: 8,
                 fontSize: 13,
-                color: l.dividerBefore ? 'var(--orange)' : 'rgba(255,255,255,0.75)',
+                color: l.dividerBefore ? 'var(--orange)' : 'rgba(27,36,51,0.78)',
                 textDecoration: 'none',
                 fontWeight: l.dividerBefore ? 700 : 500,
               }}>{l.label}</Link>

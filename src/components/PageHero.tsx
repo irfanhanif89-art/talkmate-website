@@ -18,7 +18,7 @@ export default function PageHero({ eyebrow, title, sub, primary, secondary }: Pr
     <section style={{
       position: 'relative', overflow: 'hidden',
       padding: '140px 32px 72px',
-      background: 'var(--navy)',
+      background: 'var(--bg)',
     }}>
       <div style={{
         position: 'absolute', top: -200, right: -200,
@@ -28,7 +28,7 @@ export default function PageHero({ eyebrow, title, sub, primary, secondary }: Pr
       }} />
       <div style={{
         position: 'absolute', inset: 0,
-        backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
+        backgroundImage: 'linear-gradient(rgba(27,36,51,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(27,36,51,0.02) 1px, transparent 1px)',
         backgroundSize: '60px 60px',
         pointerEvents: 'none',
       }} />
@@ -37,10 +37,10 @@ export default function PageHero({ eyebrow, title, sub, primary, secondary }: Pr
         <h1 style={{
           fontSize: 'clamp(36px, 5.5vw, 56px)',
           fontWeight: 800, lineHeight: 1.05, letterSpacing: '-1.5px',
-          color: 'white', marginBottom: sub ? 18 : 0,
+          color: 'var(--ink)', marginBottom: sub ? 18 : 0,
         }}>{title}</h1>
         {sub && (
-          <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65, maxWidth: 660, margin: '0 auto' }}>
+          <p style={{ fontSize: 18, color: 'rgba(27,36,51,0.73)', lineHeight: 1.65, maxWidth: 660, margin: '0 auto' }}>
             {sub}
           </p>
         )}

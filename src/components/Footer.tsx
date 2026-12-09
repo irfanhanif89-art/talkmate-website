@@ -8,14 +8,14 @@ export default function Footer() {
   const pathname = usePathname()
   if (pathname === '/') return null
   return (
-    <footer style={{ background: '#020A14', borderTop: '1px solid rgba(255,255,255,0.05)', paddingBottom: 90 }}>
+    <footer style={{ background: '#EEF2F7', borderTop: '1px solid rgba(27,36,51,0.08)', paddingBottom: 90 }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '64px 32px 32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 40 }}>
         <div>
           <Logo />
-          <p style={{ marginTop: 16, fontSize: 13, color: 'rgba(255,255,255,0.45)', lineHeight: 1.7, maxWidth: 240 }}>
+          <p style={{ marginTop: 16, fontSize: 13, color: 'rgba(27,36,51,0.67)', lineHeight: 1.7, maxWidth: 240 }}>
             Australia&apos;s AI receptionist for small business.
           </p>
-          <p style={{ marginTop: 12, fontSize: 12, color: 'rgba(255,255,255,0.3)' }}>
+          <p style={{ marginTop: 12, fontSize: 12, color: 'rgba(27,36,51,0.58)' }}>
             Gold Coast owned and operated.
           </p>
         </div>
@@ -45,9 +45,9 @@ export default function Footer() {
 
       <div style={{
         maxWidth: 1280, margin: '0 auto', padding: '20px 32px',
-        borderTop: '1px solid rgba(255,255,255,0.05)',
+        borderTop: '1px solid rgba(27,36,51,0.06)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap',
-        fontSize: 12, color: 'rgba(255,255,255,0.35)',
+        fontSize: 12, color: 'rgba(27,36,51,0.61)',
       }}>
         <span>© 2026 TalkMate Pty Ltd · Gold Coast, QLD</span>
         <span>Built on the <span style={{ color: 'var(--orange)' }}>Gold Coast</span> for Australian business</span>
@@ -59,10 +59,10 @@ export default function Footer() {
 function FooterCol({ heading, links }: { heading: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 700, color: 'white', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>{heading}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>{heading}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
         {links.map(l => (
-          <Link key={l.href + l.label} href={l.href} style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{l.label}</Link>
+          <Link key={l.href + l.label} href={l.href} style={{ fontSize: 13, color: 'rgba(27,36,51,0.7)', textDecoration: 'none' }}>{l.label}</Link>
         ))}
       </div>
     </div>

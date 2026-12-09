@@ -9,9 +9,9 @@ export default function MeetYourReceptionist() {
     <section
       id="meet-your-receptionist"
       style={{
-        background: '#061322',
+        background: '#F7F9FC',
         padding: '96px 32px',
-        borderTop: '1px solid rgba(255,255,255,0.05)',
+        borderTop: '1px solid rgba(27,36,51,0.06)',
       }}
     >
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -21,7 +21,7 @@ export default function MeetYourReceptionist() {
             Trained for your industry. <span style={{ color: 'var(--bluel)' }}>Ready in 24 hours.</span>
           </h2>
           <p style={{
-            fontSize: 18, color: 'rgba(255,255,255,0.55)', lineHeight: 1.6,
+            fontSize: 18, color: 'rgba(27,36,51,0.73)', lineHeight: 1.6,
             marginTop: 14, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto',
           }}>
             Every TalkMate receptionist knows your industry inside out. They ask the right questions, use the right

@@ -17,7 +17,7 @@ export default function RevenueCalculator() {
   }, [missed, avgValue, totalCalls])
 
   return (
-    <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+    <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)', borderBottom: '1px solid rgba(27,36,51,0.06)' }}>
       <div className="section-pad" style={{ maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <div className="section-eyebrow">Revenue calculator</div>
@@ -28,8 +28,8 @@ export default function RevenueCalculator() {
         </div>
 
         <div style={{
-          background: 'rgba(255,255,255,0.03)',
-          border: '1px solid rgba(255,255,255,0.07)',
+          background: 'rgba(27,36,51,0.03)',
+          border: '1px solid rgba(27,36,51,0.08)',
           borderRadius: 20, padding: 36,
           display: 'grid', gap: 32,
           gridTemplateColumns: 'minmax(260px, 1fr) minmax(260px, 360px)',
@@ -83,7 +83,7 @@ function Slider({ label, value, setValue, min, max, step = 1, display }: {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.7)' }}>{label}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(27,36,51,0.82)' }}>{label}</span>
         <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--orange)' }}>{display}</span>
       </div>
       <input
@@ -102,13 +102,13 @@ function Slider({ label, value, setValue, min, max, step = 1, display }: {
 function Output({ label, value, hint, accent }: { label: string; value: string; hint: string; accent: string }) {
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.04)',
+      background: 'rgba(27,36,51,0.04)',
       border: `1px solid ${accent}40`,
       borderRadius: 12, padding: 16,
     }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>{label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(27,36,51,0.67)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>{label}</div>
       <div style={{ fontSize: 26, fontWeight: 800, color: accent, letterSpacing: '-0.5px', lineHeight: 1.1 }}>{value}</div>
-      <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', marginTop: 5 }}>{hint}</div>
+      <div style={{ fontSize: 11, color: 'rgba(27,36,51,0.64)', marginTop: 5 }}>{hint}</div>
     </div>
   )
 }

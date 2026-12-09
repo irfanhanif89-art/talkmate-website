@@ -15,7 +15,7 @@ export default function StickyBottomBar() {
   return (
     <div style={{
       position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 80,
-      background: 'rgba(6,19,34,0.97)',
+      background: '#FFFFFF', boxShadow: '0 -8px 24px -12px rgba(27,36,51,0.18)',
       borderTop: '1px solid rgba(232,98,42,0.2)',
       padding: '12px 24px',
     }}>
@@ -24,15 +24,15 @@ export default function StickyBottomBar() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         gap: 16, flexWrap: 'wrap',
       }}>
-        <div style={{ flex: 1, minWidth: 200, fontSize: 14, color: 'white', fontWeight: 500 }}>
+        <div style={{ flex: 1, minWidth: 200, fontSize: 14, color: 'var(--ink)', fontWeight: 500 }}>
           <span style={{ color: 'var(--orange)', fontWeight: 700 }}>Every missed call</span> costs you money. TalkMate fixes that in 24 hours.
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <Link href="/how-it-works" style={{
             padding: '9px 18px', fontSize: 13, fontWeight: 600,
-            color: 'rgba(255,255,255,0.75)',
+            color: 'rgba(27,36,51,0.85)',
             background: 'transparent',
-            border: '1px solid rgba(255,255,255,0.15)',
+            border: '1px solid rgba(27,36,51,0.1)',
             borderRadius: 8, textDecoration: 'none',
           }}>Learn more</Link>
           <a href="/trial" style={{
@@ -40,7 +40,7 @@ export default function StickyBottomBar() {
             color: 'white', background: 'var(--orange)',
             border: 'none', borderRadius: 8, textDecoration: 'none',
           }}>Free 7-day trial →</a>
-          <button onClick={() => setClosed(true)} aria-label="Dismiss" style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', padding: 4, marginLeft: 4 }}>
+          <button onClick={() => setClosed(true)} aria-label="Dismiss" style={{ background: 'transparent', border: 'none', color: 'rgba(27,36,51,0.64)', cursor: 'pointer', padding: 4, marginLeft: 4 }}>
             <X size={16} />
           </button>
         </div>

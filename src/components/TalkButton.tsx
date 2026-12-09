@@ -80,9 +80,9 @@ export default function TalkButton() {
   return (
     <section id="hear-it-live" style={{
       padding: '96px 32px',
-      background: 'linear-gradient(135deg, rgba(21,101,192,0.06), rgba(6,19,34,0))',
-      borderTop: '1px solid rgba(255,255,255,0.05)',
-      borderBottom: '1px solid rgba(255,255,255,0.05)',
+      background: 'linear-gradient(135deg, rgba(21,101,192,0.06), rgba(247,249,252,0))',
+      borderTop: '1px solid rgba(27,36,51,0.06)',
+      borderBottom: '1px solid rgba(27,36,51,0.06)',
       textAlign: 'center',
     }}>
       <span id="live-demo" style={{ position: 'absolute', marginTop: -96 }} aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function TalkButton() {
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap' }}>
           {['Real Australian voice', 'Real-time conversation', 'Try ordering, asking, transferring'].map(t => (
-            <span key={t} style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)' }}>✓ {t}</span>
+            <span key={t} style={{ fontSize: 13, color: 'rgba(27,36,51,0.64)' }}>✓ {t}</span>
           ))}
         </div>
       </div>

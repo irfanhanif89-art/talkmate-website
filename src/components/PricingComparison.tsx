@@ -41,11 +41,11 @@ function Cell({ on }: { on: boolean }) {
           aria-label="Not included"
           style={{
             width: 26, height: 26, borderRadius: '50%',
-            background: 'rgba(255,255,255,0.04)',
+            background: 'rgba(27,36,51,0.04)',
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           }}
         >
-          <X size={15} color="rgba(255,255,255,0.3)" />
+          <X size={15} color="rgba(27,36,51,0.35)" />
         </span>
       )}
     </div>
@@ -54,7 +54,7 @@ function Cell({ on }: { on: boolean }) {
 
 export default function PricingComparison() {
   return (
-    <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+    <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
       <div className="section-pad" style={{ maxWidth: 880, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div className="section-eyebrow">Compare plans</div>
@@ -62,7 +62,7 @@ export default function PricingComparison() {
         </div>
 
         <div style={{
-          border: '1px solid rgba(255,255,255,0.07)',
+          border: '1px solid rgba(27,36,51,0.08)',
           borderRadius: 16,
           overflow: 'hidden',
         }}>
@@ -72,12 +72,12 @@ export default function PricingComparison() {
             gridTemplateColumns: 'minmax(0,1.6fr) repeat(3, minmax(70px,1fr))',
             alignItems: 'center',
             padding: '16px 20px',
-            background: 'rgba(255,255,255,0.03)',
-            borderBottom: '1px solid rgba(255,255,255,0.07)',
+            background: 'rgba(27,36,51,0.03)',
+            borderBottom: '1px solid rgba(27,36,51,0.08)',
           }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Feature</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'rgba(27,36,51,0.73)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Feature</div>
             {PLAN_HEADS.map(h => (
-              <div key={h} style={{ textAlign: 'center', fontSize: 14, fontWeight: 700, color: 'white' }}>{h}</div>
+              <div key={h} style={{ textAlign: 'center', fontSize: 14, fontWeight: 700, color: 'var(--ink)' }}>{h}</div>
             ))}
           </div>
 
@@ -90,11 +90,11 @@ export default function PricingComparison() {
                 gridTemplateColumns: 'minmax(0,1.6fr) repeat(3, minmax(70px,1fr))',
                 alignItems: 'center',
                 padding: '15px 20px',
-                background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
-                borderTop: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.05)',
+                background: i % 2 === 0 ? 'transparent' : 'rgba(27,36,51,0.025)',
+                borderTop: i === 0 ? 'none' : '1px solid rgba(27,36,51,0.07)',
               }}
             >
-              <div style={{ fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{row.feature}</div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: 'rgba(27,36,51,0.91)' }}>{row.feature}</div>
               <Cell on={row.starter} />
               <Cell on={row.growth} />
               <Cell on={row.pro} />

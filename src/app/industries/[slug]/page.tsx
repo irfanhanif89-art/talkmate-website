@@ -39,11 +39,11 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       />
 
       {receptionist && (
-        <section style={{ background: 'var(--navy)', padding: '64px 32px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+        <section style={{ background: 'var(--bg)', padding: '64px 32px', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
           <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center' as const }}>
             <div className="section-eyebrow">Meet your receptionist</div>
             <h2 style={{
-              fontSize: 'clamp(24px, 3.6vw, 34px)', fontWeight: 800, color: 'white',
+              fontSize: 'clamp(24px, 3.6vw, 34px)', fontWeight: 800, color: 'var(--ink)',
               letterSpacing: '-1px', lineHeight: 1.2, marginTop: 10, marginBottom: 28,
             }}>
               Meet <span style={{ color: 'var(--orange)' }}>{receptionist.name}</span>, your {ind.name.toLowerCase()} receptionist.
@@ -66,18 +66,18 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       )}
 
       {/* Demo + handles */}
-      <section style={{ background: 'var(--navy)' }}>
+      <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(280px, 480px)', gap: 40, alignItems: 'flex-start' }} className="ind-grid">
             <style>{`@media (max-width: 900px) { .ind-grid { grid-template-columns: 1fr !important; } }`}</style>
             <div>
               <div className="section-eyebrow">What TalkMate handles</div>
-              <h2 style={{ fontSize: 32, fontWeight: 800, color: 'white', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 22 }}>
+              <h2 style={{ fontSize: 32, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 22 }}>
                 Specifically for <span style={{ color: 'var(--orange)' }}>{ind.name.toLowerCase()}</span>.
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {ind.handles.map(h => (
-                  <div key={h} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5 }}>
+                  <div key={h} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 14, color: 'rgba(27,36,51,0.88)', lineHeight: 1.5 }}>
                     <Check size={16} color="var(--green)" style={{ flexShrink: 0, marginTop: 2 }} />
                     <span>{h}</span>
                   </div>
@@ -90,7 +90,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       </section>
 
       {INDUSTRY_CRM[ind.slug.replace(/-/g, '_')] && (
-        <section style={{ background: 'var(--navy)' }}>
+        <section style={{ background: 'var(--bg)' }}>
           <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(280px, 480px)', gap: 40, alignItems: 'center' }} className="crm-grid">
               <style>{`@media (max-width: 880px) { .crm-grid { grid-template-columns: 1fr !important; } }`}</style>
@@ -98,18 +98,18 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 12px', borderRadius: 99, background: 'rgba(74,159,232,0.1)', color: 'var(--bluel)', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginBottom: 12 }}>
                   <Database size={12} /> Your CRM, automatic
                 </div>
-                <h2 style={{ fontSize: 32, fontWeight: 800, color: 'white', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 14 }}>
+                <h2 style={{ fontSize: 32, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 14 }}>
                   Every {ind.name.toLowerCase()} call becomes a contact.
                 </h2>
-                <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.6)', lineHeight: 1.65 }}>{INDUSTRY_CRM[ind.slug.replace(/-/g, '_')].intro}</p>
+                <p style={{ fontSize: 15, color: 'rgba(27,36,51,0.76)', lineHeight: 1.65 }}>{INDUSTRY_CRM[ind.slug.replace(/-/g, '_')].intro}</p>
               </div>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {INDUSTRY_CRM[ind.slug.replace(/-/g, '_')].useCases.map(uc => (
                   <li key={uc} style={{
                     display: 'flex', gap: 12, alignItems: 'flex-start',
-                    padding: '12px 14px', background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.06)', borderRadius: 10,
-                    fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5,
+                    padding: '12px 14px', background: 'rgba(27,36,51,0.03)',
+                    border: '1px solid rgba(27,36,51,0.07)', borderRadius: 10,
+                    fontSize: 13, color: 'rgba(27,36,51,0.88)', lineHeight: 1.5,
                   }}>
                     <span style={{ color: 'var(--bluel)', flexShrink: 0, marginTop: 1 }}>✓</span>
                     <span>{uc}</span>

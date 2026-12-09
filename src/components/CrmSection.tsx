@@ -23,7 +23,7 @@ const CARDS = [
 
 export default function CrmSection() {
   return (
-    <section style={{ background: 'var(--navy)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+    <section style={{ background: 'var(--bg)', borderTop: '1px solid rgba(27,36,51,0.06)' }}>
       <div className="section-pad" style={{ maxWidth: 1180, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <div className="section-eyebrow">Built-in CRM</div>
@@ -40,8 +40,8 @@ export default function CrmSection() {
             const Icon = c.icon
             return (
               <div key={c.title} style={{
-                background: '#0A1E38',
-                border: '1px solid rgba(255,255,255,0.07)',
+                background: '#FFFFFF',
+                border: '1px solid rgba(27,36,51,0.08)',
                 borderRadius: 16, padding: 28,
                 position: 'relative', overflow: 'hidden',
               }}>
@@ -49,8 +49,8 @@ export default function CrmSection() {
                 <div style={{ width: 44, height: 44, background: 'rgba(74,159,232,0.12)', borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18 }}>
                   <Icon size={22} color="#4A9FE8" />
                 </div>
-                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'white', marginBottom: 10, letterSpacing: '-0.3px' }}>{c.title}</h3>
-                <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.55)', lineHeight: 1.6 }}>{c.body}</p>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink)', marginBottom: 10, letterSpacing: '-0.3px' }}>{c.title}</h3>
+                <p style={{ fontSize: 14, color: 'rgba(27,36,51,0.73)', lineHeight: 1.6 }}>{c.body}</p>
               </div>
             )
           })}
