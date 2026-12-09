@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react'
 import AvatarImage from '@/components/AvatarImage'
 import ReceptionistChat from '@/components/ReceptionistChat'
 import { RECEPTIONISTS, getReceptionist } from '@/lib/receptionists'
+import { pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return RECEPTIONISTS.map(r => ({ slug: r.slug }))
@@ -12,10 +13,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const r = getReceptionist(params.slug)
   if (!r) return { title: 'Receptionist · TalkMate' }
-  return {
-    title: `${r.name}, your ${r.industry} receptionist · TalkMate`,
-    description: r.tagline,
-  }
+  return pageMeta(`/receptionist/${r.slug}`, `${r.name}, your ${r.industry} receptionist · TalkMate`, r.tagline)
 }
 
 export default function ReceptionistPage({ params }: { params: { slug: string } }) {

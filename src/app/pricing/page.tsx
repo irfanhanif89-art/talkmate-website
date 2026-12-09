@@ -1,7 +1,7 @@
 import PageHero from '@/components/PageHero'
 import PricingCards from '@/components/PricingCards'
 import PricingComparison from '@/components/PricingComparison'
-import FinalCTA from '@/components/FinalCTA'
+import PricingTrialForm from '@/components/PricingTrialForm'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta('/pricing', 'Pricing: plans from $99 a month · TalkMate', 'Simple monthly plans for the TalkMate AI receptionist. Starter $99 and Growth $149 a month, GST included. No setup fee, no lock-in and a free 7-day trial.')
@@ -58,7 +58,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <FinalCTA />
+      <PricingTrialForm />
     </>
   )
 }

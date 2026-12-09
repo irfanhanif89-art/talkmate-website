@@ -2,40 +2,18 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { captureAttribution, readAttribution } from '@/lib/attribution'
-import { track, trackAdsConversion, ADS_TRIAL_CONVERSION } from '@/lib/track'
+import { captureAttribution } from '@/lib/attribution'
+import { track } from '@/lib/track'
+import { TRIAL_INDUSTRIES as INDUSTRIES, calendlySrc as buildCalendlySrc, submitTrialRequest, type TrialDone } from '@/lib/trial'
 
 // Free 7-day trial request. TalkMate sets every agent up by hand, so this is a
 // short qualifying form, then the visitor books a 20-minute setup call in
 // Irfan's Calendly. The form goes to /api/trial, which forwards it to the
 // portal (saved + alerted to Irfan).
 
-const CALENDLY_URL = 'https://calendly.com/hello-talkmate/talkmate-free-trial-setup-call'
-
 // The live demo line: a TalkMate agent answers it 24/7.
 const DEMO_LINE_TEL = '+61480892284'
 const DEMO_LINE_DISPLAY = '0480 892 284'
-
-const INDUSTRIES = [
-  'Plumbing',
-  'Electrical',
-  'Air conditioning',
-  'Water, storm or fire restoration',
-  'Property management',
-  'Other trade or home service',
-  'Other',
-]
-
-// Calendly pre-fills the "we call you" phone field from ?location=, but it
-// needs international format. Turns "0412 345 678" into "+61412345678".
-function toE164AU(raw: string): string {
-  const d = raw.replace(/[^\d+]/g, '')
-  if (!d) return ''
-  if (d.startsWith('+')) return d
-  if (d.startsWith('61')) return '+' + d
-  if (d.startsWith('0')) return '+61' + d.slice(1)
-  return ''
-}
 
 const STEPS = [
   ['30 seconds', 'Tell us about your business below.'],
@@ -48,7 +26,7 @@ export default function TrialPage() {
   const [plan, setPlan] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [done, setDone] = useState<{ name: string; email: string; phone: string } | null>(null)
+  const [done, setDone] = useState<TrialDone | null>(null)
 
   useEffect(() => {
     captureAttribution()
@@ -60,19 +38,8 @@ export default function TrialPage() {
     e.preventDefault()
     setSubmitting(true)
     setError(null)
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>
-    if (plan) data.notes = [plan === 'pro' ? 'Interested in the Pro plan (needs a quote).' : `Interested in the ${plan} plan.`, data.notes].filter(Boolean).join(' ')
     try {
-      const res = await fetch('/api/trial', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, attribution: readAttribution() }),
-      })
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
-      if (!res.ok || out.ok === false) throw new Error(out.error || 'Something went wrong. Please try again.')
-      track('generate_lead', { lead_type: 'trial', industry: data.industry, team_size: data.team_size })
-      trackAdsConversion(ADS_TRIAL_CONVERSION)
-      setDone({ name: data.full_name ?? '', email: data.email ?? '', phone: data.phone ?? '' })
+      setDone(await submitTrialRequest(e.currentTarget, { plan, page: 'trial' }))
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setError((err as Error).message)
@@ -81,9 +48,7 @@ export default function TrialPage() {
     }
   }
 
-  const calendlySrc = done
-    ? `${CALENDLY_URL}?embed_domain=talkmate.com.au&embed_type=Inline&hide_gdpr_banner=1&primary_color=e8622a&name=${encodeURIComponent(done.name)}&email=${encodeURIComponent(done.email)}${toE164AU(done.phone) ? `&location=${encodeURIComponent(toE164AU(done.phone))}` : ''}`
-    : ''
+  const calendlySrc = done ? buildCalendlySrc(done) : ''
 
   return (
     <div className="trial-page">
