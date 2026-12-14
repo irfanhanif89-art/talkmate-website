@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Logo from '@/components/Logo'
 
 interface Service {
   name: string
@@ -86,7 +85,6 @@ export default function StatusPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '120px 24px 80px' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
-          <Logo />
           <span style={{ marginLeft: 'auto', fontSize: 12, color: 'rgba(27,36,51,0.67)' }}>Public status</span>
         </div>
 
