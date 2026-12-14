@@ -3,6 +3,20 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { TRIAL_INDUSTRIES, calendlySrc, submitTrialRequest, type TrialDone } from '@/lib/trial'
+import { SELECTION_KEY, selectionSummary, type AddonKey, type BillingCycle } from '@/lib/pricing'
+
+// What the visitor ticked in the pricing builder above, if anything.
+function readSelection(): string | null {
+  try {
+    const raw = sessionStorage.getItem(SELECTION_KEY)
+    if (!raw) return null
+    const v = JSON.parse(raw) as { addons?: AddonKey[]; cycle?: BillingCycle }
+    if (!Array.isArray(v.addons) || v.addons.length === 0) return null
+    return selectionSummary(v.addons, v.cycle === 'annual' ? 'annual' : 'monthly')
+  } catch {
+    return null
+  }
+}
 
 // The free-trial form, placed on /pricing so visitors who come here to check
 // the price can start their trial without going back to /trial. Same fields,
@@ -17,7 +31,7 @@ export default function PricingTrialForm() {
     setSubmitting(true)
     setError(null)
     try {
-      setDone(await submitTrialRequest(e.currentTarget, { page: 'pricing' }))
+      setDone(await submitTrialRequest(e.currentTarget, { page: 'pricing', interest: readSelection() }))
       document.getElementById('start-trial')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (err) {
       setError((err as Error).message)
@@ -45,7 +59,7 @@ export default function PricingTrialForm() {
             <ul className="ptf-trust">
               <li>No card needed to start</li>
               <li>No setup fee, no lock-in</li>
-              <li>From $99 a month after the trial, or walk away</li>
+              <li>From $97 a month after the trial, or walk away</li>
             </ul>
           </div>
           <form className="ptf-form" onSubmit={submit}>

@@ -63,7 +63,7 @@ export default function CostComparison() {
             maxWidth: 700, margin: '0 auto',
           }}>
             The average Australian receptionist costs over $80,000 per year when you include super, leave, and on-costs.
-            TalkMate costs $99 a month. Here&apos;s the full breakdown.
+            TalkMate starts at $97 a month. Here&apos;s the full breakdown.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ export default function CostComparison() {
               fontSize: 16, padding: '15px 28px',
             }}
           >
-            Get your receptionist for $99/mo <ArrowRight size={16} />
+            Get your receptionist for $97/mo <ArrowRight size={16} />
           </Link>
         </div>
       </div>

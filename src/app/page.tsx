@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { EofyWas, EofyBadge } from '@/components/EofySale'
+import { ADDONS } from '@/lib/pricing'
 import './talkmate-home.css'
 
 const VAPI_PUBLIC_KEY = '829a1868-99e0-4365-a86d-528752f4bbaa'
@@ -289,7 +289,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            <p className="hero-price-line">Free for 7 days, then from $99 a month. No card needed, no lock-in.</p>
+            <p className="hero-price-line">Free for 7 days, then from $97 a month. No card needed, no lock-in.</p>
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
@@ -515,68 +515,47 @@ export default function HomePage() {
         <section className="section section--pricing" id="pricing" data-screen-label="10b Pricing">
           <div className="wrap">
             <p className="section-eyebrow">Pricing</p>
-            <div style={{ marginBottom: 12 }}><EofyBadge /></div>
-            <h2 className="section-title">Simple, monthly. <span className="accent">No lock-in.</span></h2>
-            <p className="section-sub">Try Starter or Growth free for 7 days. We set it up for you. Change plans anytime.</p>
+            <h2 className="section-title">$97 a month. <span className="accent">Add only what you need.</span></h2>
+            <p className="section-sub">Try it free for 7 days. We set it up for you. Add or remove extras anytime.</p>
 
             <div className="price-trust-row">
-              <span><span className="tk">✓</span> Setup included</span>
+              <span><span className="tk">✓</span> No setup fee</span>
               <span><span className="tk">✓</span> Free 7-day trial</span>
               <span><span className="tk">✓</span> No lock-in contracts</span>
               <span><span className="tk">✓</span> Cancel anytime</span>
             </div>
 
-            <div className="price-grid">
-              <div className="price-card">
-                <p className="price-name">Starter</p>
-                <div className="price-amount"><EofyWas net={99} /><strong>$99</strong><span>/month</span></div>
+            <div className="price-grid price-grid--two">
+              <div className="price-card popular">
+                <span className="price-popular-pill">Everyone gets this</span>
+                <p className="price-name">TalkMate AI Receptionist</p>
+                <div className="price-amount"><strong>$97</strong><span>/month</span></div>
                 <p className="price-setup">No setup fee. That&apos;s about $3 a day.</p>
-                <p className="price-desc">For a business with one location that wants every call answered and no job missed.</p>
                 <ul className="price-bullets">
-                  <li><strong>1 location</strong></li>
                   <li>Answers your calls 24/7, set up for you</li>
                   <li>Takes job details and answers common questions</li>
-                  <li>Urgent calls put straight through to you</li>
                   <li>Every call recorded, with a short summary, in the app</li>
-                  <li>Email support</li>
+                  <li>Texts people back if you miss their call</li>
+                  <li>Chat assistant for your website</li>
+                  <li>Asks happy customers for a Google review</li>
                 </ul>
-                <a className="price-cta" href="/trial?plan=starter">Start free trial</a>
-              </div>
-
-              <div className="price-card popular">
-                <span className="price-popular-pill">Most popular</span>
-                <p className="price-name">Growth</p>
-                <div className="price-amount"><EofyWas net={149} /><strong>$149</strong><span>/month</span></div>
-                <p className="price-setup">No setup fee</p>
-                <p className="price-desc">For busy teams. Jobs booked around when your crew is free, all from the TalkMate app.</p>
-                <ul className="price-bullets">
-                  <li><strong>Everything in Starter</strong></li>
-                  <li>Books jobs around your team&apos;s availability</li>
-                  <li>200 booking confirmation and reminder texts</li>
-                  <li>Quotes your call-out fee by distance, during the call</li>
-                  <li>Ask the app about your calls in plain English</li>
-                </ul>
-                <a className="price-cta" href="/trial?plan=growth">Start free trial</a>
+                <a className="price-cta" href="/trial">Start free trial</a>
               </div>
 
               <div className="price-card">
-                <p className="price-name">Pro</p>
-                <div className="price-amount"><strong>Let&apos;s talk</strong></div>
-                <p className="price-setup">Priced to fit your business. We&apos;ll quote it on a quick call.</p>
-                <p className="price-desc">For businesses with more than one location, or a lot of calls.</p>
-                <ul className="price-bullets">
-                  <li><strong>Everything in Growth</strong></li>
-                  <li>Multiple locations</li>
-                  <li>Handles lots of calls at once</li>
-                  <li>500 booking confirmation and reminder texts</li>
-                  <li>Your own setup contact</li>
-                  <li>Priority phone support</li>
+                <p className="price-name">Optional add-ons</p>
+                <p className="price-desc">Switch on only what your business needs.</p>
+                <ul className="price-addons">
+                  {ADDONS.map(a => (
+                    <li key={a.key}><span>{a.name}</span><strong>+${a.monthly}/mo</strong></li>
+                  ))}
                 </ul>
-                <a className="price-cta" href="/trial?plan=pro">Get a quote</a>
+                <p className="price-setup">Take every add-on and DM Setter is included free.</p>
+                <a className="price-cta" href="/pricing">Build your price</a>
               </div>
             </div>
 
-            <p className="price-footnote">Every plan is set up for you, usually within 48 hours. Annual plans save two months: $990 a year for Starter, $1,490 for Growth. Prices include GST.</p>
+            <p className="price-footnote">Set up for you, usually within 48 hours. Pay yearly and get 2 months free. Prices include GST.</p>
           </div>
         </section>
 

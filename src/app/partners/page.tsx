@@ -20,11 +20,11 @@ const TIERS = [
 ]
 
 const EARNINGS = [
-  { count: 1, monthly: 22, annual: 268 },
-  { count: 3, monthly: 89, annual: 1073 },
-  { count: 5, monthly: 149, annual: 1788 },
-  { count: 10, monthly: 373, annual: 4470 },
-  { count: 20, monthly: 745, annual: 8940 },
+  { count: 1, monthly: 15, annual: 175 },
+  { count: 3, monthly: 58, annual: 698 },
+  { count: 5, monthly: 97, annual: 1164 },
+  { count: 10, monthly: 243, annual: 2910 },
+  { count: 20, monthly: 485, annual: 5820 },
 ]
 
 export default function PartnersPage() {
@@ -84,7 +84,7 @@ export default function PartnersPage() {
           <div style={{ marginTop: 48, background: 'white', border: '1px solid var(--edge)', borderRadius: 16, overflow: 'hidden' }}>
             <div style={{ padding: '18px 24px', borderBottom: '1px solid var(--edge)' }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--navy)' }}>Estimated earnings, by referral count</h3>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>Based on Growth plan referrals at $149/mo. Pro referrals earn more.</p>
+              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>Based on referrals at the $97 base price. Customers with add-ons earn you more.</p>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' as const }}>
               <thead>
@@ -106,7 +106,7 @@ export default function PartnersPage() {
             </table>
           </div>
           <p style={{ marginTop: 14, fontSize: 12, color: 'var(--muted)', textAlign: 'center' }}>
-            Numbers reflect Growth plan referrals at your tier rate (15%, 20% or 25%). Pro referrals pay more.
+            Numbers reflect $97 a month referrals at your tier rate (15%, 20% or 25%). Customers with add-ons pay you more.
           </p>
         </div>
       </section>

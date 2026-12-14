@@ -39,11 +39,12 @@ export function calendlySrc(done: TrialDone): string {
 // details Calendly needs. Throws with a readable message on failure.
 export async function submitTrialRequest(
   form: HTMLFormElement,
-  opts: { plan?: string | null; page: 'trial' | 'pricing' },
+  opts: { plan?: string | null; interest?: string | null; page: 'trial' | 'pricing' },
 ): Promise<TrialDone> {
   const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>
   const extra: string[] = []
-  if (opts.plan) extra.push(opts.plan === 'pro' ? 'Interested in the Pro plan (needs a quote).' : `Interested in the ${opts.plan} plan.`)
+  if (opts.plan) extra.push(`Interested in the ${opts.plan} plan.`)
+  if (opts.interest) extra.push(`Picked on the pricing page: ${opts.interest}.`)
   if (opts.page === 'pricing') extra.push('Sent from the pricing page.')
   if (extra.length) data.notes = [...extra, data.notes].filter(Boolean).join(' ')
 
