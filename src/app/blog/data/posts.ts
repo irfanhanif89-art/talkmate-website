@@ -42,7 +42,7 @@ export const posts: BlogPost[] = [
 <p><strong>1. Book a free trial</strong> at talkmate.com.au/trial, no commitment required. It starts with a 20-minute call to understand your restaurant's needs.</p>
 <p><strong>2. Go live, usually within 48 hours.</strong> TalkMate teaches your AI receptionist your menu, trading hours and the questions customers usually ask. There is nothing to install and no hardware to buy.</p>
 <p><strong>3. Start answering every call</strong>, your calls are answered from day one, around the clock, with instant order logging.</p>
-<p>TalkMate starts from $97 per month. There are no lock-in contracts, and you can try it free for 7 days, set up for you, so there is no risk in trying it.</p>
+<p>TalkMate starts from $97 per month. There are no lock-in contracts, and you can try it free for 14 days, set up for you, so there is no risk in trying it.</p>
 <h2>Frequently Asked Questions</h2>
 <p><strong>Does AI phone answering work with Australian accents?</strong><br/>Yes. TalkMate is built specifically for the Australian market and trained across a wide range of Australian accents, regional expressions, and informal speech patterns.</p>
 <p><strong>How much does an AI phone answering service cost in Australia?</strong><br/>TalkMate starts from $97 per month, significantly less than the ongoing revenue lost to missed calls, and a fraction of the cost of a part-time receptionist.</p>
@@ -93,8 +93,8 @@ export const posts: BlogPost[] = [
 <h2>The Bottom Line</h2>
 <p>Hiring a receptionist is not the wrong decision. It is just an expensive, limited solution to a 24/7 problem.</p>
 <p>If your business is losing calls, and most Australian businesses are, the most cost-effective way to fix it is an AI phone agent. At \$97 per month, TalkMate pays for itself the first time it captures a booking you would otherwise have missed.</p>
-<p>There are no lock-in contracts. You can try it free for 7 days, and we set it up for you.</p>
-<p>Book a free 7-day trial at talkmate.com.au/trial and we will set it up for your business.</p>`
+<p>There are no lock-in contracts. You can try it free for 14 days, and we set it up for you.</p>
+<p>Book a free 14-day trial at talkmate.com.au/trial and we will set it up for your business.</p>`
   },
   {
     slug: 'how-ai-phone-agents-work-australia',

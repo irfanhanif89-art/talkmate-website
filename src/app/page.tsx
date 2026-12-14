@@ -282,19 +282,19 @@ export default function HomePage() {
 
             <div className="cta-row">
               <a className="btn btn-primary" href="/trial">
-                <span>Book your free 7-day trial →</span>
+                <span>Book your free 14-day trial →</span>
               </a>
               <button type="button" className="btn btn-secondary" onClick={handleDemoClick} disabled={vapiState === 'connecting'}>
                 {vapiState === 'active' ? 'End the demo call' : vapiState === 'connecting' ? 'Connecting…' : 'Hear it answer a call'}
               </button>
             </div>
 
-            <p className="hero-price-line">Free for 7 days, then from $97 a month. No card needed, no lock-in.</p>
+            <p className="hero-price-line">Free for 14 days, then from $97 a month. No card needed, no lock-in.</p>
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
               <span><span className="tick">✓</span> Ready in 48 hours</span>
-              <span><span className="tick">✓</span> Free 7-day trial</span>
+              <span><span className="tick">✓</span> Free 14-day trial</span>
               <span><span className="tick">✓</span> Cancel anytime</span>
             </div>
 
@@ -427,7 +427,7 @@ export default function HomePage() {
               <div className="how-card">
                 <p className="how-step">Step 03</p>
                 <h3>Switch your calls over</h3>
-                <p>Send your calls to TalkMate when you&apos;re busy or after hours. You&apos;ll see every call and job in the TalkMate app. After 7 days, keep it or walk away.</p>
+                <p>Send your calls to TalkMate when you&apos;re busy or after hours. You&apos;ll see every call and job in the TalkMate app. After 14 days, keep it or walk away.</p>
               </div>
             </div>
           </div>
@@ -497,7 +497,7 @@ export default function HomePage() {
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t lock you into a contract.</h4>
-                  <p>Pay month to month. Try it free for 7 days first, then cancel anytime in the app. No awkward phone call needed.</p>
+                  <p>Pay month to month. Try it free for 14 days first, then cancel anytime in the app. No awkward phone call needed.</p>
                 </div>
               </div>
               <div className="trust-row-item">
@@ -516,11 +516,11 @@ export default function HomePage() {
           <div className="wrap">
             <p className="section-eyebrow">Pricing</p>
             <h2 className="section-title">$97 a month. <span className="accent">Add only what you need.</span></h2>
-            <p className="section-sub">Try it free for 7 days. We set it up for you. Add or remove extras anytime.</p>
+            <p className="section-sub">Try it free for 14 days. We set it up for you. Add or remove extras anytime.</p>
 
             <div className="price-trust-row">
               <span><span className="tk">✓</span> No setup fee</span>
-              <span><span className="tk">✓</span> Free 7-day trial</span>
+              <span><span className="tk">✓</span> Free 14-day trial</span>
               <span><span className="tk">✓</span> No lock-in contracts</span>
               <span><span className="tk">✓</span> Cancel anytime</span>
             </div>
@@ -564,12 +564,12 @@ export default function HomePage() {
           <span id="contact" aria-hidden="true" />
           <div className="wrap">
             <h2 className="section-title">Every missed call is <span className="accent">a job for someone else.</span></h2>
-            <p className="section-sub">Book a 20-minute setup call. We set it up for you, then you try it free for 7 days.</p>
+            <p className="section-sub">Book a 20-minute setup call. We set it up for you, then you try it free for 14 days.</p>
             <div className="final-cta-row">
-              <a className="btn btn-primary" href="/trial">Book your free 7-day trial →</a>
+              <a className="btn btn-primary" href="/trial">Book your free 14-day trial →</a>
               <a className="btn btn-secondary" href="#hero" onClick={handleAnchor}>Hear it answer a call</a>
             </div>
-            <p className="final-fineprint">Set up for you · Free for 7 days · No card needed</p>
+            <p className="final-fineprint">Set up for you · Free for 14 days · No card needed</p>
           </div>
         </section>
       </main>
@@ -619,7 +619,7 @@ export default function HomePage() {
       {/* STICKY CTA */}
       {!stickyDismissed && (
         <div className={`sticky-cta${stickyShow ? ' show' : ''}`}>
-          <p><span className="accent">Every missed call</span> is a job for someone else. Try TalkMate free for 7 days.</p>
+          <p><span className="accent">Every missed call</span> is a job for someone else. Try TalkMate free for 14 days.</p>
           <div className="sticky-right">
             <a className="btn-pill" href="#pricing" onClick={handleAnchor}>Pricing</a>
             <a className="btn-pill btn-pill-primary" href="/trial">Free trial →</a>

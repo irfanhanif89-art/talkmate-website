@@ -181,7 +181,7 @@ export default function BlogPostPage() {
               fontFamily: 'var(--font-outfit-var), Outfit, sans-serif',
             }}
           >
-            Book your free 7-day trial →
+            Book your free 14-day trial →
           </Link>
         </div>
       </div>

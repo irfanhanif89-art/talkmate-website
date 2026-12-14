@@ -8,7 +8,7 @@ export const metadata = pageMeta('/pricing', 'Pricing: from $97 a month · TalkM
 const FAQS = [
   { q: 'Is there a limit on how many calls I get?', a: 'TalkMate comfortably covers the calls a normal small business gets. It answers 2 calls at once, or up to 8 with Busy Line Boost. If you expect very high call volumes, tell us on your setup call. No surprise bills.' },
   { q: 'Is there a setup fee?', a: 'No. There is no setup fee. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
-  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
+  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
   { q: 'Can I add or remove add-ons later?', a: 'Yes, anytime, in the TalkMate app. The change happens straight away and you only pay for what you use.' },
   { q: 'What is included for $97?', a: 'The full AI receptionist: it answers every call 24/7, takes job details, answers common questions, texts people back if you miss their call, chats on your website, replies to customer emails and asks happy customers for a Google review. Add-ons are only for extra jobs like booking into your calendar, putting calls through to your team or sending invoices.' },
 ]
@@ -19,7 +19,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title={<>$97 a month. <span style={{ color: 'var(--orange)' }}>Add only what you need.</span></>}
-        sub="Try it free for 7 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
+        sub="Try it free for 14 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
       />
 
       <PricingCards />

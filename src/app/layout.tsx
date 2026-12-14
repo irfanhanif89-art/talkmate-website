@@ -10,10 +10,10 @@ import { GOOGLE_ADS_ID } from '@/lib/track'
 export const metadata: Metadata = {
   metadataBase: new URL('https://talkmate.com.au'),
   title: "TalkMate, Australia's AI Receptionist for Small Business",
-  description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 7-day trial.',
+  description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
   openGraph: {
     title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 7-day trial.',
+    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
     url: 'https://talkmate.com.au',
     siteName: 'TalkMate',
     locale: 'en_AU',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 7-day trial.',
+    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
     images: ['/og-image.png'],
   },
 }
