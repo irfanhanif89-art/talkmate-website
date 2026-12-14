@@ -11,7 +11,7 @@ export async function forwardLead(
   req: Request,
   kind: LeadKind,
   fields: Record<string, unknown>,
-): Promise<{ ok: boolean; status: number; error?: string }> {
+): Promise<{ ok: boolean; status: number; error?: string; id?: string | null }> {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null
   try {
     const res = await fetch(`${PORTAL_URL}/api/public/trial-request`, {
@@ -20,8 +20,8 @@ export async function forwardLead(
       body: JSON.stringify({ ...fields, kind, ip }),
       cache: 'no-store',
     })
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
-    return { ok: res.ok && data.ok !== false, status: res.status, error: data.error }
+    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; id?: string | null }
+    return { ok: res.ok && data.ok !== false, status: res.status, error: data.error, id: data.id ?? null }
   } catch (e) {
     console.error('[lead-forward] portal unreachable', e)
     return { ok: false, status: 502, error: 'We could not send your details. Please call us instead.' }
