@@ -60,6 +60,16 @@ const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
   },
 ]
 
+const APP_STORE_URL = 'https://apps.apple.com/au/app/talkmate/id6776078640'
+
+// Only features that are live in the app on every plan.
+const APP_POINTS = [
+  'Get an alert the moment TalkMate takes a call',
+  'Read every call summary and see who called and what they need',
+  'Check your bookings and the callbacks you owe',
+  'Keep all your customer contacts in one place',
+]
+
 export default function HomePage() {
   // ----- Vapi live demo -----
   const vapiRef = useRef<{ start: (id: string) => Promise<unknown>; stop: () => void; on: (evt: string, fn: (...args: unknown[]) => void) => void } | null>(null)
@@ -418,6 +428,37 @@ export default function HomePage() {
                 <p className="how-step">Step 03</p>
                 <h3>Switch your calls over</h3>
                 <p>Send your calls to TalkMate when you&apos;re busy or after hours. You&apos;ll see every call and job in the TalkMate app. After 7 days, keep it or walk away.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 04b THE TALKMATE APP */}
+        <section className="section section--light" id="app" data-screen-label="04b iPhone app">
+          <div className="wrap">
+            <p className="section-eyebrow">The TalkMate app</p>
+            <h2 className="section-title">Your calls, <span className="accent">in your pocket.</span></h2>
+            <p className="section-sub">Download the free TalkMate app for iPhone and sign in with your TalkMate login. Everything your receptionist does shows up on your phone.</p>
+
+            <div className="app-card">
+              <img src="/app-icon.png" alt="TalkMate app icon" className="app-icon" width={96} height={96} />
+              <ul className="app-points">
+                {APP_POINTS.map(p => (
+                  <li key={p}><span className="wid-check" aria-hidden="true">✓</span><span>{p}</span></li>
+                ))}
+              </ul>
+              <div className="app-actions">
+                <a
+                  className="app-store-btn"
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download TalkMate on the App Store"
+                >
+                  <svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                  <span><small>Download on the</small>App Store</span>
+                </a>
+                <p className="app-note">iPhone only for now. On Android, use app.talkmate.com.au in your phone&apos;s browser.</p>
               </div>
             </div>
           </div>
