@@ -58,3 +58,48 @@ export async function submitTrialRequest(
   trackAdsConversion(ADS_TRIAL_CONVERSION)
   return { name: data.full_name ?? '', email: data.email ?? '', phone: data.phone ?? '' }
 }
+
+// ---- 3-step /trial form (Dec 2026) --------------------------------------
+// Step 1 saves name + phone straight away (so a half-finished form is still
+// a lead we can call) and returns the saved row's id. Step 2 sends the rest
+// with that id, which completes the same row. The Google Ads conversion only
+// fires when step 2 completes.
+
+async function postTrial(payload: Record<string, unknown>): Promise<string | null> {
+  const res = await fetch('/api/trial', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, attribution: readAttribution() }),
+  })
+  const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; id?: string | null }
+  if (!res.ok || out.ok === false) throw new Error(out.error || 'Something went wrong. Please try again.')
+  return out.id ?? null
+}
+
+export async function startTrialRequest(full_name: string, phone: string, honeypot: string): Promise<string | null> {
+  const id = await postTrial({ stage: 'start', full_name, phone, company_website: honeypot })
+  track('trial_step1', { form_location: 'trial' })
+  return id
+}
+
+export async function completeTrialRequest(f: {
+  request_id: string | null
+  full_name: string
+  phone: string
+  business_name: string
+  email: string
+  honeypot: string
+}): Promise<TrialDone> {
+  await postTrial({
+    stage: 'full',
+    request_id: f.request_id,
+    full_name: f.full_name,
+    phone: f.phone,
+    business_name: f.business_name,
+    email: f.email,
+    company_website: f.honeypot,
+  })
+  track('generate_lead', { lead_type: 'trial', form_location: 'trial' })
+  trackAdsConversion(ADS_TRIAL_CONVERSION)
+  return { name: f.full_name, email: f.email, phone: f.phone }
+}
