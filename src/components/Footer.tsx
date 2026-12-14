@@ -25,6 +25,7 @@ export default function Footer() {
           { href: '/features', label: 'Features' },
           { href: '/pricing', label: 'Pricing' },
           { href: '/industries', label: 'Industries' },
+          { href: '/#app', label: 'iPhone app' },
         ]} />
 
         <FooterCol heading="Company" links={[

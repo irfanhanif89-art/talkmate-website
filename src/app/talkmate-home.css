@@ -1042,3 +1042,19 @@
   .tm-home .wid-group li { font-size: 17px; gap: 10px; }
   .tm-home .wid-check { font-size: 19px; }
 }
+
+/* 04b The TalkMate app */
+.tm-home .app-card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid rgba(11, 18, 38, 0.06); border-radius: 22px; box-shadow: 0 16px 40px -28px rgba(11, 18, 38, 0.22); padding: 36px; display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: start; color: var(--ink); }
+.tm-home .app-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 24px -12px rgba(11, 18, 38, 0.45); }
+.tm-home .app-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tm-home .app-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.tm-home .app-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; border-top: 1px solid rgba(11, 18, 38, 0.08); padding-top: 24px; }
+.tm-home .app-store-btn { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; border-radius: 12px; padding: 10px 20px 10px 16px; text-decoration: none; font-size: 20px; font-weight: 600; line-height: 1.1; min-height: 52px; }
+.tm-home .app-store-btn small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .02em; }
+.tm-home .app-store-btn:hover { background: #1b1b1b; }
+.tm-home .app-note { margin: 0; font-size: 14px; color: #4A5168; flex: 1 1 220px; }
+@media (max-width: 640px) {
+  .tm-home .app-card { grid-template-columns: 1fr; padding: 26px 22px; gap: 20px; }
+  .tm-home .app-icon { width: 72px; height: 72px; border-radius: 17px; }
+  .tm-home .app-store-btn { width: 100%; justify-content: center; }
+}
