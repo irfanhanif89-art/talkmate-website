@@ -1,346 +1,195 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Check, Sparkles } from 'lucide-react'
-import { EofyWas, EofyBadge } from '@/components/EofySale'
-
-export type BillingCycle = 'monthly' | 'annual'
-
-export interface Plan {
-  key: 'starter' | 'growth' | 'pro'
-  name: string
-  monthly: number
-  annual: number          // 10× monthly — 2 months free
-  annual_savings: number  // (monthly × 12) − annual
-  setup_fee: number       // one-off
-  quote?: boolean         // no list price: priced on a call
-  pitch: string
-  features: string[]
-  popular?: boolean
-  cta: string
-  ctaHref: string
-}
-
-export const PLANS: Plan[] = [
-  {
-    key: 'starter',
-    name: 'Starter',
-    monthly: 99,
-    annual: 990,
-    annual_savings: 198,
-    setup_fee: 0,
-    pitch: 'For a business with one location that wants every call answered and no job missed.',
-    features: [
-      '1 location',
-      'Answers your calls 24/7, set up for you',
-      'Takes job details and answers common questions',
-      'Urgent calls put straight through to you',
-      'Every call recorded, with a short summary, in the app',
-      'Jobs sent straight into ServiceM8',
-      'Texts people back if you miss their call',
-      'Asks happy customers for a Google review',
-      'Email support',
-    ],
-    cta: 'Start free trial',
-    ctaHref: '/trial?plan=starter',
-  },
-  {
-    key: 'growth',
-    name: 'Growth',
-    monthly: 149,
-    annual: 1490,
-    annual_savings: 298,
-    setup_fee: 0,
-    popular: true,
-    pitch: 'For busy teams. Jobs booked around when your crew is free, all from the TalkMate app.',
-    features: [
-      'Everything in Starter',
-      "Books jobs around your team's availability",
-      '200 booking confirmation and reminder texts a month',
-      'Quotes your call-out fee by distance, during the call',
-      'Ask the app about your calls in plain English',
-      'Replies to your customer emails for you',
-      'Detailed reports on your calls and jobs',
-      'Priority support',
-    ],
-    cta: 'Start free trial',
-    ctaHref: '/trial?plan=growth',
-  },
-  {
-    key: 'pro',
-    name: 'Pro',
-    monthly: 0,
-    annual: 0,
-    annual_savings: 0,
-    setup_fee: 0,
-    quote: true,
-    pitch: 'For businesses with more than one location, or a lot of calls. Priced to fit, quoted on a quick call.',
-    features: [
-      'Everything in Growth',
-      'Multiple locations',
-      'Handles lots of calls at once',
-      '500 booking confirmation and reminder texts a month',
-      'Your own setup contact',
-      'Priority phone support',
-    ],
-    cta: 'Get a quote',
-    ctaHref: '/trial?plan=pro',
-  },
-]
+import { useEffect, useState } from 'react'
+import { Check, Plus, Sparkles } from 'lucide-react'
+import {
+  ADDONS, ALL_ADDONS_MONTHLY, BASE_FEATURES, BASE_MONTHLY, SELECTION_KEY,
+  formatAud, price, totalMonthly, type AddonKey, type BillingCycle,
+} from '@/lib/pricing'
 
 const GUARANTEES = [
-  'Setup included',
-  'Free 7-day trial, set up for you',
+  'No setup fee',
+  'Set up for you',
   'No lock-in contracts',
   'Cancel anytime',
 ]
 
-function formatAud(n: number): string {
-  return n.toLocaleString('en-AU')
-}
-
-export default function PricingCards({ background = 'light' }: { background?: 'light' | 'dark' }) {
-  // Light theme (Dec 2026): always use the light treatment.
-  const isDark = background === 'dark' && false
+// Value ladder (Dec 2026): one base price plus tick-box add-ons, with a live
+// total. Replaces the old Starter / Growth / Pro cards.
+export default function PricingCards() {
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
+  const [picked, setPicked] = useState<AddonKey[]>([])
   const isAnnual = cycle === 'annual'
-  const router = useRouter()
+  const per = isAnnual ? '/year' : '/month'
+  const monthlyTotal = totalMonthly(picked)
+  const total = price(monthlyTotal, cycle)
+  const allPicked = picked.length === ADDONS.length
+
+  useEffect(() => {
+    try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify({ addons: picked, cycle })) } catch { /* private mode */ }
+  }, [picked, cycle])
+
+  function toggle(k: AddonKey) {
+    setPicked(p => (p.includes(k) ? p.filter(x => x !== k) : [...p, k]))
+  }
 
   return (
-    <section style={{ background: isDark ? 'var(--navy)' : 'var(--light)', color: isDark ? 'white' : 'var(--navy)' }}>
-      <div className="section-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <div style={{ marginBottom: 14 }}><EofyBadge /></div>
-          <h2 className={isDark ? 'section-h' : 'section-h dark'}>
-            One subscription. <span style={{ color: 'var(--orange)' }}>Pay yearly, get 2 months free.</span>
+    <section className="pc" style={{ background: 'var(--light)', color: 'var(--navy)' }}>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="section-pad" style={{ maxWidth: 1180, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 22 }}>
+          <h2 className="section-h dark">
+            Build your price. <span style={{ color: 'var(--orange)' }}>See the total as you go.</span>
           </h2>
-          <p className={isDark ? 'section-p' : 'section-p dark'} style={{ margin: '12px auto 0' }}>
-            Pay monthly or yearly. Cancel anytime. One extra job a month can cover the cost.
+          <p className="section-p dark" style={{ margin: '12px auto 0' }}>
+            Every business gets the AI receptionist for ${BASE_MONTHLY} a month. Tick any extras below and see your total straight away.
           </p>
         </div>
 
-        {/* Trust signal strip */}
-        <div style={{
-          background: isDark ? 'rgba(255,255,255,0.03)' : 'white',
-          border: `1px solid ${isDark ? 'rgba(27,36,51,0.07)' : 'var(--edge)'}`,
-          borderRadius: 100,
-          padding: '10px 18px',
-          display: 'flex', flexWrap: 'wrap', gap: 16,
-          margin: '0 auto 24px',
-          fontSize: 12,
-          color: isDark ? 'rgba(255,255,255,0.6)' : 'var(--muted)',
-          alignItems: 'center', justifyContent: 'center',
-          width: 'fit-content', maxWidth: '100%',
-        }}>
-          {GUARANTEES.map((g, i) => (
-            <span key={g} style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
-              <Check size={13} color="var(--green)" />
-              {g}
-              {i < GUARANTEES.length - 1 && <span style={{ marginLeft: 8, opacity: 0.4 }}>·</span>}
-            </span>
+        <div className="pc-trust">
+          {GUARANTEES.map(g => (
+            <span key={g}><Check size={13} color="var(--green)" />{g}</span>
           ))}
         </div>
 
-        {/* Annual upsell pill — replaces the old "No setup fees" pill */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          gap: 10, marginBottom: 22,
-          padding: '10px 18px', borderRadius: 99,
-          background: isDark ? 'rgba(34,197,94,0.10)' : 'rgba(34,197,94,0.08)',
-          border: '1px solid rgba(34,197,94,0.35)',
-          width: 'fit-content', maxWidth: '100%',
-          marginLeft: 'auto', marginRight: 'auto',
-          color: '#15803D', fontSize: 14, fontWeight: 700,
-          fontFamily: 'Outfit, sans-serif', textAlign: 'center' as const,
-        }}>
-          <Sparkles size={16} color="#22C55E" />
-          <span>2 months free on annual plans</span>
-        </div>
-
-        {/* Monthly / Annual toggle */}
-        <div role="tablist" aria-label="Billing cycle" style={{
-          display: 'flex', justifyContent: 'center', marginBottom: 30,
-        }}>
-          <div style={{
-            display: 'inline-flex', gap: 4, padding: 4, borderRadius: 99,
-            background: 'var(--bg)',
-            border: '1px solid rgba(27,36,51,0.09)',
-          }}>
-            <ToggleButton
-              label="Monthly"
-              active={!isAnnual}
-              onClick={() => setCycle('monthly')}
-            />
-            <ToggleButton
-              label="Annual"
-              badge="2 MONTHS FREE"
-              active={isAnnual}
-              onClick={() => setCycle('annual')}
-            />
+        <div role="tablist" aria-label="Billing cycle" className="pc-toggle-wrap">
+          <div className="pc-toggle">
+            <button role="tab" aria-selected={!isAnnual} className={!isAnnual ? 'on' : ''} onClick={() => setCycle('monthly')}>Monthly</button>
+            <button role="tab" aria-selected={isAnnual} className={isAnnual ? 'on' : ''} onClick={() => setCycle('annual')}>
+              Yearly <span className="pc-badge">2 MONTHS FREE</span>
+            </button>
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-          {PLANS.map(p => {
-            const popular = p.popular
-            const price = isAnnual ? p.annual : p.monthly
-            const cardCta = isAnnual && !p.quote
-              ? `Get started, save $${formatAud(p.annual_savings)}`
-              : p.cta
-            const cardHref = p.quote
-              ? p.ctaHref
-              : isAnnual
-              ? `${p.ctaHref}&billing=annual`
-              : `${p.ctaHref}&billing=monthly`
-
-            return (
-              // Whole card opens the trial form for this plan: Clarity showed a
-              // visitor clicking the price itself repeatedly with no effect.
-              <div key={p.name} onClick={() => router.push(cardHref)} style={{
-                position: 'relative',
-                cursor: 'pointer',
-                background: isDark ? (popular ? 'linear-gradient(135deg, rgba(232,98,42,0.08), rgba(74,159,232,0.04))' : 'rgba(255,255,255,0.03)') : 'white',
-                border: `${popular ? 2 : 1}px solid ${popular ? 'var(--orange)' : isDark ? 'rgba(27,36,51,0.08)' : 'var(--edge)'}`,
-                borderRadius: 18,
-                padding: 30,
-                display: 'flex', flexDirection: 'column',
-                boxShadow: popular && !isDark ? '0 12px 32px rgba(232,98,42,0.12)' : 'none',
-                transform: isAnnual ? 'scale(1.015)' : 'scale(1)',
-                transition: 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-              }}>
-                {popular && (
-                  <span style={{
-                    position: 'absolute', top: -12, right: 24,
-                    background: 'var(--orange)', color: 'white',
-                    fontSize: 10, fontWeight: 800, letterSpacing: '0.12em',
-                    padding: '5px 12px', borderRadius: 99,
-                  }}>MOST POPULAR</span>
-                )}
-
-                {popular && isAnnual && (
-                  <span style={{
-                    position: 'absolute', top: -12, left: 24,
-                    background: 'var(--green)', color: 'white',
-                    fontSize: 10, fontWeight: 800, letterSpacing: '0.12em',
-                    padding: '5px 12px', borderRadius: 99,
-                  }}>BEST VALUE</span>
-                )}
-
-                <div style={{ fontSize: 15, fontWeight: 700, color: isDark ? 'white' : 'var(--navy)', marginBottom: 8 }}>{p.name}</div>
-
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
-                  {isAnnual && !p.quote && (
-                    <Sparkles size={20} color="var(--orange)" style={{ marginRight: 2, marginBottom: -2 }} />
-                  )}
-                  {!p.quote && <EofyWas net={price} style={{ fontSize: 22 }} />}
-                  <span style={{ fontSize: 44, fontWeight: 800, color: isDark ? 'white' : 'var(--navy)', letterSpacing: '-1px' }}>
-                    {p.quote ? "Let's talk" : `$${formatAud(price)}`}
-                  </span>
-                  {!p.quote && (
-                    <span style={{ fontSize: 14, color: isDark ? 'rgba(255,255,255,0.5)' : 'var(--muted)' }}>
-                      {isAnnual ? '/year' : '/month'}
-                    </span>
-                  )}
+        <div className="pc-grid">
+          <div className="pc-left">
+            <div className="pc-base">
+              <div className="pc-base-head">
+                <div>
+                  <p className="pc-kicker">Included for everyone</p>
+                  <h3>TalkMate AI Receptionist</h3>
                 </div>
-
-                {isAnnual && !p.quote ? (
-                  <div style={{ fontSize: 12, color: isDark ? 'rgba(255,255,255,0.5)' : 'var(--muted)', marginBottom: 6 }}>
-                    Billed annually
-                  </div>
-                ) : null}
-
-                <div style={{
-                  fontSize: 12, color: isDark ? 'rgba(255,255,255,0.45)' : 'var(--muted)',
-                  marginBottom: 12,
-                }}>
-                  {p.quote ? 'Custom quote, no setup fee' : `No setup fee${!isAnnual && p.key === 'starter' ? ". That's about $3 a day." : ''}`}
+                <div className="pc-price">
+                  <strong>${formatAud(price(BASE_MONTHLY, cycle))}</strong><span>{per}</span>
                 </div>
-
-                {isAnnual && !p.quote && (
-                  <div style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    alignSelf: 'flex-start',
-                    padding: '4px 11px', borderRadius: 99,
-                    background: 'rgba(34,197,94,0.12)',
-                    border: '1px solid rgba(34,197,94,0.35)',
-                    color: '#15803D', fontSize: 12, fontWeight: 800,
-                    marginBottom: 16,
-                    animation: 'pricingSavingsPop 280ms ease-out',
-                  }}>
-                    Save ${formatAud(p.annual_savings)}
-                  </div>
-                )}
-
-                <p style={{ fontSize: 14, color: isDark ? 'rgba(255,255,255,0.55)' : 'var(--muted)', lineHeight: 1.55, marginBottom: 22 }}>{p.pitch}</p>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1, marginBottom: 22 }}>
-                  {p.features.map(f => (
-                    <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, color: isDark ? 'rgba(255,255,255,0.8)' : 'var(--navy)' }}>
-                      <Check size={15} color="var(--green)" style={{ flexShrink: 0, marginTop: 2 }} />
-                      <span>{f}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <Link href={cardHref} style={{
-                  display: 'block', width: '100%', textAlign: 'center',
-                  padding: '13px 18px',
-                  background: popular ? 'var(--orange)' : (isDark ? 'rgba(255,255,255,0.06)' : 'var(--navy)'),
-                  color: 'white', border: 'none', borderRadius: 11,
-                  fontFamily: 'Outfit, sans-serif',
-                  fontSize: 14, fontWeight: 700, cursor: 'pointer', textDecoration: 'none',
-                }}>
-                  {cardCta} →
-                </Link>
               </div>
-            )
-          })}
+              <ul className="pc-feats">
+                {BASE_FEATURES.map(f => (
+                  <li key={f}><Check size={15} color="var(--green)" />{f}</li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="pc-kicker" style={{ margin: '26px 0 12px' }}>Optional add-ons</p>
+            <div className="pc-addons">
+              {ADDONS.map(a => {
+                const on = picked.includes(a.key)
+                return (
+                  <button
+                    key={a.key}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={on}
+                    className={`pc-addon${on ? ' on' : ''}`}
+                    onClick={() => toggle(a.key)}
+                  >
+                    <span className="pc-box">{on ? <Check size={14} color="white" /> : <Plus size={14} />}</span>
+                    <span className="pc-addon-body">
+                      <span className="pc-addon-name">{a.name}</span>
+                      <span className="pc-addon-blurb">{a.blurb}</span>
+                    </span>
+                    <span className="pc-addon-price">+${formatAud(price(a.monthly, cycle))}<small>{per}</small></span>
+                  </button>
+                )
+              })}
+            </div>
+            <p className="pc-note">
+              <Sparkles size={14} color="var(--orange)" /> Take every add-on and DM Setter, which replies to your social media messages, is included free.
+            </p>
+          </div>
+
+          <aside className="pc-total" aria-live="polite">
+            <p className="pc-kicker">Your total</p>
+            <div className="pc-total-price">
+              <strong>${formatAud(total)}</strong><span>{per}</span>
+            </div>
+            {isAnnual ? (
+              <p className="pc-save">You save ${formatAud(monthlyTotal * 2)} a year</p>
+            ) : (
+              <p className="pc-sub">or ${formatAud(monthlyTotal * 10)} a year, 2 months free</p>
+            )}
+            <ul className="pc-lines">
+              <li><span>AI Receptionist</span><span>${formatAud(price(BASE_MONTHLY, cycle))}</span></li>
+              {ADDONS.filter(a => picked.includes(a.key)).map(a => (
+                <li key={a.key}><span>{a.name}</span><span>${formatAud(price(a.monthly, cycle))}</span></li>
+              ))}
+              {allPicked && <li><span>DM Setter</span><span className="pc-free">Free</span></li>}
+            </ul>
+            <a href="#start-trial" className="pc-cta">Try it free first →</a>
+            <p className="pc-fine">Prices include GST. No setup fee. Change add-ons anytime in the TalkMate app.</p>
+            {!allPicked && picked.length > 0 && (
+              <p className="pc-fine">Everything, with DM Setter free: ${formatAud(price(BASE_MONTHLY + ALL_ADDONS_MONTHLY, cycle))}{per}</p>
+            )}
+          </aside>
         </div>
-
       </div>
-
-      <style>{`
-        @keyframes pricingSavingsPop {
-          0%   { transform: scale(0.85); opacity: 0; }
-          60%  { transform: scale(1.06); opacity: 1; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-      `}</style>
     </section>
   )
 }
 
-function ToggleButton({
-  label, badge, active, onClick,
-}: { label: string; badge?: string; active: boolean; onClick: () => void }) {
-  return (
-    <button
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 8,
-        padding: '10px 18px', borderRadius: 99, border: 'none', cursor: 'pointer',
-        background: active ? 'var(--orange)' : 'transparent',
-        color: active ? 'white' : 'rgba(27,36,51,0.75)',
-        fontFamily: 'Outfit, sans-serif', fontSize: 14, fontWeight: 700,
-        transition: 'all 0.15s ease',
-      }}
-    >
-      {label}
-      {badge && (
-        <span style={{
-          fontSize: 9, fontWeight: 800, letterSpacing: '0.08em',
-          padding: '2px 7px', borderRadius: 99,
-          background: active ? 'rgba(255,255,255,0.18)' : 'rgba(34,197,94,0.18)',
-          color: active ? 'white' : '#15803D',
-          border: `1px solid ${active ? 'rgba(255,255,255,0.25)' : 'rgba(34,197,94,0.35)'}`,
-        }}>
-          {badge}
-        </span>
-      )}
-    </button>
-  )
+const CSS = `
+.pc-trust{background:white;border:1px solid var(--edge);border-radius:100px;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 auto 22px;font-size:12px;color:var(--muted);align-items:center;justify-content:center;width:fit-content;max-width:100%}
+.pc-trust span{display:flex;align-items:center;gap:6px;font-weight:500}
+.pc-toggle-wrap{display:flex;justify-content:center;margin-bottom:28px}
+.pc-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--bg);border:1px solid rgba(27,36,51,0.09)}
+.pc-toggle button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:none;cursor:pointer;background:transparent;color:rgba(27,36,51,0.75);font-family:Outfit,sans-serif;font-size:14px;font-weight:700}
+.pc-toggle button.on{background:var(--orange);color:white}
+.pc-badge{font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:rgba(34,197,94,0.18);color:#15803D;border:1px solid rgba(34,197,94,0.35)}
+.pc-toggle button.on .pc-badge{background:rgba(255,255,255,0.18);color:white;border-color:rgba(255,255,255,0.25)}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.pc-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:0}
+.pc-base{background:white;border:2px solid var(--orange);border-radius:18px;padding:26px;box-shadow:0 12px 32px rgba(232,98,42,0.10)}
+.pc-base-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pc-base h3{font-size:20px;font-weight:800;color:var(--navy);margin:4px 0 0}
+.pc-price strong{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--navy)}
+.pc-price span{font-size:14px;color:var(--muted);margin-left:4px}
+.pc-feats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.pc-feats li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--navy);line-height:1.4}
+.pc-feats li svg{flex-shrink:0;margin-top:2px}
+.pc-addons{display:flex;flex-direction:column;gap:10px}
+.pc-addon{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:white;border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.pc-addon:hover{border-color:rgba(232,98,42,0.5)}
+.pc-addon.on{border-color:var(--orange);background:rgba(232,98,42,0.05)}
+.pc-box{flex-shrink:0;width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(27,36,51,0.25);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.pc-addon.on .pc-box{background:var(--orange);border-color:var(--orange)}
+.pc-addon-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pc-addon-name{font-size:15px;font-weight:700;color:var(--navy)}
+.pc-addon-blurb{font-size:13px;color:var(--muted);line-height:1.45}
+.pc-addon-price{flex-shrink:0;font-size:16px;font-weight:800;color:var(--navy);white-space:nowrap}
+.pc-addon-price small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.pc-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--navy);margin:14px 0 0;font-weight:600}
+.pc-total{position:sticky;top:96px;background:var(--navy);color:white;border-radius:18px;padding:26px}
+.pc-total .pc-kicker{color:#F5A47E}
+.pc-total-price{margin:8px 0 2px}
+.pc-total-price strong{font-size:46px;font-weight:800;letter-spacing:-1px}
+.pc-total-price span{font-size:15px;opacity:.7;margin-left:4px}
+.pc-save{display:inline-block;margin:6px 0 0;padding:4px 11px;border-radius:99px;background:rgba(34,197,94,0.18);color:#86EFAC;font-size:12px;font-weight:800}
+.pc-sub{margin:4px 0 0;font-size:13px;opacity:.7}
+.pc-lines{list-style:none;padding:16px 0 0;margin:16px 0 0;border-top:1px solid rgba(255,255,255,0.15);display:flex;flex-direction:column;gap:8px}
+.pc-lines li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.pc-lines li span:first-child{opacity:.8}
+.pc-free{color:#86EFAC;font-weight:700}
+.pc-cta{display:block;text-align:center;margin:20px 0 12px;padding:14px 18px;border-radius:11px;background:var(--orange);color:white;font-family:Outfit,sans-serif;font-size:15px;font-weight:700;text-decoration:none}
+.pc-fine{font-size:12px;opacity:.65;line-height:1.5;margin:6px 0 0}
+@media (max-width:900px){
+  .pc-grid{grid-template-columns:1fr}
+  .pc-total{position:static}
+  .pc-feats{grid-template-columns:1fr}
 }
+@media (max-width:480px){
+  .pc-addon{padding:14px;gap:12px;flex-wrap:wrap}
+  .pc-addon-body{flex-basis:calc(100% - 40px)}
+  .pc-addon-price{margin-left:38px}
+  .pc-price strong{font-size:34px}
+}
+`

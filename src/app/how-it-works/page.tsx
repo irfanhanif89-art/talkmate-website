@@ -7,7 +7,7 @@ import DemoCard from '@/components/DemoCard'
 import { CheckCircle2, MessageSquare, Phone, Sparkles, ListChecks, ArrowRight } from 'lucide-react'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta('/how-it-works', 'How it works · TalkMate AI Receptionist', 'We set up your AI receptionist with you, test it together, then you try it free on your real calls for 7 days.')
+export const metadata = pageMeta('/how-it-works', 'How it works · TalkMate AI Receptionist', 'We set up your AI receptionist with you, test it together, then you try it free on your real calls for 14 days.')
 
 const CALL_FLOW = [
   { icon: Phone, title: 'Answers in under 2 seconds', body: 'No matter the time of day. No hold music, no voicemail loops.' },
@@ -25,7 +25,7 @@ export default function HowItWorksPage() {
         eyebrow="How it works"
         title={<>From a ringing phone to <span style={{ color: 'var(--orange)' }}>a booked job</span>, without you lifting a finger.</>}
         sub="TalkMate answers the call, takes the details, sends the customer a text and saves it all for you. Here&apos;s exactly what happens when your phone rings."
-        primary={{ label: 'Book your free 7-day trial', href: '/trial' }}
+        primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
       <FinalCTA
         heading={<>Book a 20-minute setup call and TalkMate can be <span className="orange">answering your phone within 48 hours</span>.</>}
         sub="No salesperson reading from a script. A real person who listens to how your business works, then sets it all up for you."
-        primary="Book your free 7-day trial"
+        primary="Book your free 14-day trial"
         primaryHref="/trial"
       />
     </>

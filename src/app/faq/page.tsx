@@ -32,7 +32,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
       { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
       { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
       { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime in the TalkMate app. It keeps working until the end of the period you\'ve paid for.' },
-      { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
+      { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
     ],
   },
 ]

@@ -36,7 +36,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
         eyebrow={ind.hero.eyebrow}
         title={<><span>{ind.emoji}</span> {ind.hero.title}</>}
         sub={ind.hero.sub}
-        primary={{ label: 'Book your free 7-day trial', href: '/trial' }}
+        primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
@@ -150,8 +150,8 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
 
       <FinalCTA
         heading={<>{ind.name}, ready to <span className="orange">stop missing calls</span>?</>}
-        sub={`Book a 20-minute setup call. We'll show you exactly how TalkMate handles ${ind.name.toLowerCase()} calls, then you try it free for 7 days.`}
-        primary="Book your free 7-day trial"
+        sub={`Book a 20-minute setup call. We'll show you exactly how TalkMate handles ${ind.name.toLowerCase()} calls, then you try it free for 14 days.`}
+        primary="Book your free 14-day trial"
         primaryHref="/trial"
       />
     </>

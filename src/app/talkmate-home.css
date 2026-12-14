@@ -872,6 +872,9 @@
 .tm-home .price-amount span { font-size: 14px; color: var(--muted); }
 .tm-home .price-setup { margin: 0 0 22px; font-size: 12.5px; color: var(--vmuted); }
 .tm-home .price-desc { margin: 0 0 22px; color: #3F4A5C; font-size: 14px; line-height: 1.55; min-height: 54px; }
+.tm-home .price-grid--two { grid-template-columns: repeat(2, 1fr); max-width: 900px; }
+.tm-home .price-addons { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tm-home .price-addons li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(27,36,51,0.08); }
 .tm-home .price-bullets { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .tm-home .price-bullets li { position: relative; padding-left: 22px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
 .tm-home .price-bullets li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 700; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }

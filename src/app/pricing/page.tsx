@@ -1,16 +1,16 @@
 import PageHero from '@/components/PageHero'
 import PricingCards from '@/components/PricingCards'
-import PricingComparison from '@/components/PricingComparison'
 import PricingTrialForm from '@/components/PricingTrialForm'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta('/pricing', 'Pricing: plans from $99 a month · TalkMate', 'Simple monthly plans for the TalkMate AI receptionist. Starter $99 and Growth $149 a month, GST included. No setup fee, no lock-in and a free 7-day trial.')
+export const metadata = pageMeta('/pricing', 'Pricing: from $97 a month · TalkMate', 'The TalkMate AI receptionist is $97 a month, GST included. Add only the extras you need, like booking, call routing or invoicing. No setup fee and no lock-in.')
 
 const FAQS = [
-  { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
-  { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
-  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 7 days. No card needed. At the end, keep it on the plan that suits you, or walk away and pay nothing.' },
-  { q: 'Can I change plans?', a: 'Yes, anytime, in the TalkMate app. The change happens straight away and you only pay for what you use.' },
+  { q: 'Is there a limit on how many calls I get?', a: 'TalkMate comfortably covers the calls a normal small business gets. It answers 2 calls at once, or up to 8 with Busy Line Boost. If you expect very high call volumes, tell us on your setup call. No surprise bills.' },
+  { q: 'Is there a setup fee?', a: 'No. There is no setup fee. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
+  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
+  { q: 'Can I add or remove add-ons later?', a: 'Yes, anytime, in the TalkMate app. The change happens straight away and you only pay for what you use.' },
+  { q: 'What is included for $97?', a: 'The full AI receptionist: it answers every call 24/7, takes job details, answers common questions, texts people back if you miss their call, chats on your website, replies to customer emails and asks happy customers for a Google review. Add-ons are only for extra jobs like booking into your calendar, putting calls through to your team or sending invoices.' },
 ]
 
 export default function PricingPage() {
@@ -18,19 +18,17 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title={<>Simple, honest pricing. <span style={{ color: 'var(--orange)' }}>2 months free when you pay yearly.</span></>}
-        sub="Try Starter or Growth free for 7 days. We set it up for you. Cancel anytime. Prices include GST."
+        title={<>$97 a month. <span style={{ color: 'var(--orange)' }}>Add only what you need.</span></>}
+        sub="Try it free for 14 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
       />
 
       <PricingCards />
-
-      <PricingComparison />
 
       <section style={{ background: 'var(--bg)' }}>
         <div className="section-pad" style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
           <h3 style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)', marginBottom: 10 }}>Need more than 3 locations?</h3>
           <p style={{ fontSize: 16, color: 'rgba(27,36,51,0.73)', marginBottom: 22, lineHeight: 1.65 }}>
-            Talk to us about a plan for franchises and bigger businesses. We work with businesses across Australia that have several sites.
+            Talk to us about pricing for franchises and bigger businesses. We work with businesses across Australia that have several sites.
           </p>
           <a href="mailto:hello@talkmate.com.au?subject=Enterprise%20enquiry" className="btn-orange">Talk to us →</a>
         </div>

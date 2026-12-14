@@ -39,7 +39,7 @@ export default function StickyBottomBar() {
             padding: '9px 20px', fontSize: 13, fontWeight: 700,
             color: 'white', background: 'var(--orange)',
             border: 'none', borderRadius: 8, textDecoration: 'none',
-          }}>Free 7-day trial →</a>
+          }}>Free 14-day trial →</a>
           <button onClick={() => setClosed(true)} aria-label="Dismiss" style={{ background: 'transparent', border: 'none', color: 'rgba(27,36,51,0.64)', cursor: 'pointer', padding: 4, marginLeft: 4 }}>
             <X size={16} />
           </button>
