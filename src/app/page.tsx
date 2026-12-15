@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ADDONS } from '@/lib/pricing'
 import './talkmate-home.css'
 
 const VAPI_PUBLIC_KEY = '829a1868-99e0-4365-a86d-528752f4bbaa'
@@ -515,7 +514,7 @@ export default function HomePage() {
         <section className="section section--pricing" id="pricing" data-screen-label="10b Pricing">
           <div className="wrap">
             <p className="section-eyebrow">Pricing</p>
-            <h2 className="section-title">$97 a month. <span className="accent">Add only what you need.</span></h2>
+            <h2 className="section-title">From $97 a month. <span className="accent">Add only what you need.</span></h2>
             <p className="section-sub">Try it free for 14 days. We set it up for you. Add or remove extras anytime.</p>
 
             <div className="price-trust-row">
@@ -525,37 +524,12 @@ export default function HomePage() {
               <span><span className="tk">✓</span> Cancel anytime</span>
             </div>
 
-            <div className="price-grid price-grid--two">
-              <div className="price-card popular">
-                <span className="price-popular-pill">Everyone gets this</span>
-                <p className="price-name">TalkMate AI Receptionist</p>
-                <div className="price-amount"><strong>$97</strong><span>/month</span></div>
-                <p className="price-setup">No setup fee. That&apos;s about $3 a day.</p>
-                <ul className="price-bullets">
-                  <li>Answers your calls 24/7, set up for you</li>
-                  <li>Takes job details and answers common questions</li>
-                  <li>Every call recorded, with a short summary, in the app</li>
-                  <li>Texts people back if you miss their call</li>
-                  <li>Chat assistant for your website</li>
-                  <li>Asks happy customers for a Google review</li>
-                </ul>
-                <a className="price-cta" href="/trial">Start free trial</a>
-              </div>
-
-              <div className="price-card">
-                <p className="price-name">Optional add-ons</p>
-                <p className="price-desc">Switch on only what your business needs.</p>
-                <ul className="price-addons">
-                  {ADDONS.map(a => (
-                    <li key={a.key}><span>{a.name}</span><strong>+${a.monthly}/mo</strong></li>
-                  ))}
-                </ul>
-                <p className="price-setup">Take every add-on and DM Setter is included free.</p>
-                <a className="price-cta" href="/pricing">Build your price</a>
-              </div>
+            <div className="price-simple-ctas">
+              <a className="btn btn-primary" href="/pricing"><span>See pricing and add-ons →</span></a>
+              <a className="btn btn-secondary" href="/trial">Book your free 14-day trial</a>
             </div>
 
-            <p className="price-footnote">Set up for you, usually within 48 hours. Pay yearly and get 2 months free. Prices include GST.</p>
+            <p className="price-footnote">Set up for you, usually within 48 hours. Prices include GST.</p>
           </div>
         </section>
 
@@ -621,7 +595,7 @@ export default function HomePage() {
         <div className={`sticky-cta${stickyShow ? ' show' : ''}`}>
           <p><span className="accent">Every missed call</span> is a job for someone else. Try TalkMate free for 14 days.</p>
           <div className="sticky-right">
-            <a className="btn-pill" href="#pricing" onClick={handleAnchor}>Pricing</a>
+            <a className="btn-pill" href="/pricing">Pricing</a>
             <a className="btn-pill btn-pill-primary" href="/trial">Free trial →</a>
             <button className="sticky-close" aria-label="Dismiss" onClick={dismissSticky}>×</button>
           </div>

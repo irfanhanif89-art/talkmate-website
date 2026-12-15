@@ -1061,3 +1061,5 @@
   .tm-home .app-icon { width: 72px; height: 72px; border-radius: 17px; }
   .tm-home .app-store-btn { width: 100%; justify-content: center; }
 }
+.tm-home .price-simple-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px auto 0; }
+@media (max-width: 560px) { .tm-home .price-simple-ctas .btn { width: 100%; justify-content: center; } }

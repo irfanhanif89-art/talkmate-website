@@ -18,8 +18,9 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title={<>$97 a month. <span style={{ color: 'var(--orange)' }}>Add only what you need.</span></>}
+        title={<>From $97 a month. <span style={{ color: 'var(--orange)' }}>Add only what you need.</span></>}
         sub="Try it free for 14 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
+        primary={{ label: 'Book your free 14-day trial', href: '#start-trial' }}
       />
 
       <PricingCards />
