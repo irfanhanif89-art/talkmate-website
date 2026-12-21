@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import IntroVideo from '@/components/IntroVideo'
 import { captureAttribution } from '@/lib/attribution'
 import { track } from '@/lib/track'
 import { calendlySrc as buildCalendlySrc, startTrialRequest, completeTrialRequest, type TrialDone } from '@/lib/trial'
@@ -135,6 +136,14 @@ export default function TrialPage() {
           <section className="trial-intro">
             <p className="trial-eyebrow">Every missed call is a job for someone else</p>
             <h1>Never miss another job. <span>We set it up, you try it free for 14 days.</span></h1>
+          </section>
+
+          <section className="trial-video">
+            <IntroVideo location="trial" />
+            <a className="trial-jump" href="#trial-form">Start my free trial</a>
+          </section>
+
+          <section className="trial-leadwrap">
             <p className="trial-lead">
               TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We build it for your business and test it with you, then you try it on your real calls.
             </p>
@@ -171,7 +180,7 @@ export default function TrialPage() {
             <p className="trial-more">Want the details first? <Link href="/how-it-works" target="_blank">See how it works</Link></p>
           </section>
 
-          <div className="trial-form">
+          <div className="trial-form" id="trial-form">
             <div className="trial-formhead">
               <span className="trial-steplabel">Step {step} of 3</span>
               <span className="trial-steptag">{step === 1 ? 'Takes 30 seconds' : 'Almost there'}</span>
@@ -265,9 +274,13 @@ function fireConfetti() {
 const CSS = `
 .trial-page { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: inherit; }
 .trial-main { max-width: 1080px; margin: 0 auto; padding: 116px 16px 64px; }
-.trial-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,460px); grid-template-areas: 'intro form' 'call form' 'how form'; column-gap: 48px; row-gap: 0; align-items: start; }
+.trial-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,460px); grid-template-areas: 'intro form' 'video form' 'lead form' 'call form' 'how form'; column-gap: 48px; row-gap: 0; align-items: start; }
 .trial-intro { grid-area: intro; }
+.trial-video { grid-area: video; margin: 4px 0 26px; }
+@media (min-width: 901px) { .trial-video .intro-video { max-width: 420px; } }
+.trial-leadwrap { grid-area: lead; }
 .trial-callwrap { grid-area: call; }
+.trial-jump { display: none; }
 .trial-how { grid-area: how; }
 .trial-form { grid-area: form; }
 .trial-eyebrow { color: var(--orange); text-transform: uppercase; letter-spacing: .16em; font-size: 13px; font-weight: 700; margin: 0 0 14px; }
@@ -333,8 +346,13 @@ const CSS = `
   .trial-progress span { transition: none; }
 }
 @media (max-width: 900px) {
-  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'form' 'call' 'how'; row-gap: 24px; }
-  .trial-intro .trial-lead { margin-bottom: 0; }
+  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'video' 'lead' 'form' 'call' 'how'; row-gap: 24px; }
+  .trial-intro h1 { margin-bottom: 0; }
+  .trial-leadwrap .trial-lead { margin-bottom: 0; }
+  .trial-video { margin: 0; }
+  .trial-video .intro-video { margin: 0 auto; }
+  .trial-jump { display: block; max-width: 520px; margin: 16px auto 0; padding: 15px 18px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 17px; font-weight: 800; text-align: center; text-decoration: none; }
+  .trial-form { scroll-margin-top: 84px; }
   .trial-call { margin-bottom: 0; }
 }
 @media (max-width: 520px) {

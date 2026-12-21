@@ -151,3 +151,13 @@ h1, h2, .section-h { font-weight: 800; }
 .marquee-outer:hover .marquee-track {
   animation-play-state: paused;
 }
+/* "What is TalkMate" video, shared by the homepage and /trial */
+.intro-video { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: #061322; box-shadow: 0 24px 60px -30px rgba(27, 36, 51, 0.45); }
+.intro-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.intro-video video::cue { font-size: 0.85em; }
+.intro-video-play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 16px 22px; border: 0; background: linear-gradient(to top, rgba(6, 19, 34, 0.55), rgba(6, 19, 34, 0) 45%); cursor: pointer; }
+.intro-video-pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 20px; border-radius: 999px; background: #E8622A; color: #fff; font-size: 18px; font-weight: 800; line-height: 1.15; text-align: left; box-shadow: 0 12px 30px -8px rgba(6, 19, 34, 0.6); transition: transform .15s; }
+.intro-video-pill small { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; opacity: .95; }
+.intro-video-play:hover .intro-video-pill { transform: scale(1.04); }
+.intro-video-play:focus-visible { outline: 3px solid #1565C0; outline-offset: -3px; border-radius: 20px; }
+@media (prefers-reduced-motion: reduce) { .intro-video-pill { transition: none; } }
