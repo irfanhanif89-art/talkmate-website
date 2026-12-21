@@ -1030,6 +1030,11 @@
 
 /* What is TalkMate: Expert Secrets style list. One narrow column, pale blue
    heading strips, big check-mark lines with bold lead words. No boxes. */
+.tm-home .wid-video { display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 28px auto 44px; }
+.tm-home .hero-watch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-size: 16px; font-weight: 700; text-decoration: none; color: inherit; }
+.tm-home .hero-watch svg { color: var(--orange); flex-shrink: 0; }
+.tm-home .hero-watch span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(232, 98, 42, 0.6); }
+.tm-home .hero-watch small { font-size: 13px; font-weight: 500; opacity: .75; }
 .tm-home .wid-list { max-width: 840px; margin: 0 auto; text-align: left; }
 .tm-home .wid-group + .wid-group { margin-top: 44px; }
 .tm-home .wid-band { background: rgba(72, 117, 185, 0.1); padding: 12px 18px; margin: 0 0 22px; text-align: center; font-family: 'Montserrat', 'Inter', system-ui, sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.25; color: var(--ink); letter-spacing: -.01em; }

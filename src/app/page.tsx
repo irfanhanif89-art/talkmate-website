@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import './talkmate-home.css'
+import IntroVideo, { INTRO_VIDEO_LENGTH } from '@/components/IntroVideo'
 
 const VAPI_PUBLIC_KEY = '829a1868-99e0-4365-a86d-528752f4bbaa'
 const VAPI_ASSISTANTS: Record<string, string> = {
@@ -288,6 +289,11 @@ export default function HomePage() {
               </button>
             </div>
 
+            <a className="hero-watch" href="#what-is-talkmate" onClick={handleAnchor}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11.2-6.9a1 1 0 0 0 0-1.72L9.5 4.24A1 1 0 0 0 8 5.1z" /></svg>
+              <span>Watch: What is TalkMate? <small>{INTRO_VIDEO_LENGTH}</small></span>
+            </a>
+
             <p className="hero-price-line">Free for 14 days, then from $97 a month. No card needed, no lock-in.</p>
 
             <div className="trust-row">
@@ -388,6 +394,10 @@ export default function HomePage() {
         <section className="section section--light" id="what-is-talkmate" data-screen-label="03b What is TalkMate">
           <div className="wrap">
             <h2 className="section-title">What is <span className="accent">TalkMate?</span></h2>
+            <div className="wid-video">
+              <IntroVideo location="home" />
+              <a className="btn btn-primary" href="/trial"><span>Book your free 14-day trial →</span></a>
+            </div>
             <p className="section-sub">TalkMate is an Aussie AI personal assistant that answers your phone calls for you. It also does:</p>
 
             <div className="wid-list">
