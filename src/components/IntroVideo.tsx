@@ -6,7 +6,7 @@ import { track } from '@/lib/track'
 // The "What is TalkMate" video: Irfan explains it in about two minutes.
 // Nothing downloads until someone taps play, so it never slows the page down.
 const SRC = '/video/what-is-talkmate.mp4'
-const POSTER = '/video/what-is-talkmate.jpg'
+const POSTER = '/video/what-is-talkmate-cover.jpg'
 const CAPTIONS = '/video/what-is-talkmate.vtt'
 export const INTRO_VIDEO_LENGTH = '2 min'
 
