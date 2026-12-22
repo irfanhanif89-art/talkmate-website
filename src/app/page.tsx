@@ -250,7 +250,7 @@ export default function HomePage() {
 
             <a className="hero-watch" href="#what-is-talkmate" onClick={handleAnchor}>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11.2-6.9a1 1 0 0 0 0-1.72L9.5 4.24A1 1 0 0 0 8 5.1z" /></svg>
-              <span>Watch: What is TalkMate? <small>{INTRO_VIDEO_LENGTH}</small></span>
+              <span>Watch: Why I built TalkMate <small>{INTRO_VIDEO_LENGTH}</small></span>
             </a>
 
             <p className="hero-price-line">Free for 14 days, then from $97 a month. No card needed, no lock-in.</p>
@@ -343,12 +343,13 @@ export default function HomePage() {
         {/* 03b WHAT IS TALKMATE */}
         <section className="section section--light" id="what-is-talkmate" data-screen-label="03b What is TalkMate">
           <div className="wrap">
-            <h2 className="section-title">What is <span className="accent">TalkMate?</span></h2>
+            <h2 className="section-title">Why I built TalkMate, <span className="accent">and what it does for you.</span></h2>
+            <p className="section-sub wid-video-intro">I&apos;m Irfan, the founder. In 2 minutes: a bit about me, then how TalkMate takes the calls, the bookings and the paperwork off your plate.</p>
             <div className="wid-video">
               <IntroVideo location="home" />
               <a className="btn btn-primary" href="/trial"><span>Book your free 14-day trial →</span></a>
             </div>
-            <p className="section-sub">TalkMate answers your phone for you. Here&apos;s what it does, and what that means for you.</p>
+            <p className="section-sub"><b>The full list.</b> Every job TalkMate takes off your hands, and what that means for your business.</p>
 
             <div className="wid-list">
               {WHAT_IT_DOES.map((item) => (

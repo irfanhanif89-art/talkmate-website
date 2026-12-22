@@ -1046,6 +1046,7 @@
 /* What is TalkMate: Expert Secrets style list. One narrow column, pale blue
    heading strips, big check-mark lines with bold lead words. No boxes. */
 .tm-home .wid-video { display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 28px auto 44px; }
+.tm-home .wid-video-intro { margin-bottom: 0; }
 .tm-home .hero-watch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-size: 16px; font-weight: 700; text-decoration: none; color: inherit; }
 .tm-home .hero-watch svg { color: var(--orange); flex-shrink: 0; }
 .tm-home .hero-watch span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(232, 98, 42, 0.6); }
