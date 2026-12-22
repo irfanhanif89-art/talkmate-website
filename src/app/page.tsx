@@ -5,6 +5,15 @@ import './talkmate-home.css'
 import IntroVideo, { INTRO_VIDEO_LENGTH } from '@/components/IntroVideo'
 import { WHAT_IT_DOES } from '@/lib/what-it-does'
 
+const HERO_DOES = [
+  'Answers every call, day or night',
+  'Books jobs straight into your calendar',
+  'Texts customers to confirm and reminds them before the job',
+  'Puts urgent calls straight through to you',
+  'Sends the invoice and gets you paid',
+  'Sends you a summary of every call',
+]
+
 const VAPI_PUBLIC_KEY = '829a1868-99e0-4365-a86d-528752f4bbaa'
 const VAPI_ASSISTANTS: Record<string, string> = {
   receptionist: 'ca0752a1-b87b-49eb-93d7-b83ea864494c',
@@ -220,9 +229,15 @@ export default function HomePage() {
               TalkMate takes your calls. <span className="accent">You take care of the business.</span>
             </h1>
 
-            <p className="subhead">
-              It answers the way you would, books the job and texts the customer. So you can be on the tools, quoting or with the family, and nothing falls apart.
+            <p className="subhead hero-lead">
+              <strong>It&apos;s like having a second you.</strong> TalkMate takes care of all the jobs that eat up your day:
             </p>
+            <ul className="hero-does">
+              {HERO_DOES.map((line) => (
+                <li key={line}><span className="tick" aria-hidden="true">✓</span><span>{line}</span></li>
+              ))}
+            </ul>
+            <p className="hero-payoff">More jobs booked. Fewer no-shows. Happier customers. And your evenings back.</p>
 
             <div className="cta-row">
               <a className="btn btn-primary" href="/trial">

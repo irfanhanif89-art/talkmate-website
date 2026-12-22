@@ -144,6 +144,16 @@
   font-weight: 400;
   margin: 0 0 36px;
 }
+.tm-home .hero-lead { margin-bottom: 16px; }
+.tm-home .hero-lead strong { color: var(--ink); font-weight: 700; }
+.tm-home .hero-does {
+  list-style: none; padding: 0; margin: 0 0 18px; max-width: 600px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;
+  font-size: 15.5px; line-height: 1.4; color: var(--ink); font-weight: 500;
+}
+.tm-home .hero-does li { display: flex; align-items: flex-start; gap: 9px; }
+.tm-home .hero-does .tick { flex-shrink: 0; margin-top: 1px; }
+.tm-home .hero-payoff { margin: 0 0 32px; max-width: 580px; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.45; }
 .tm-home .role-rotator {
   display: inline-block; position: relative;
   color: var(--ink); font-weight: 600;
@@ -514,6 +524,9 @@
   }
   .tm-home h1.headline { font-size: clamp(40px, 11vw, 48px); letter-spacing: -0.03em; margin: 18px 0; }
   .tm-home .subhead { font-size: 17px; margin-bottom: 28px; }
+  .tm-home .subhead.hero-lead { margin-bottom: 14px; }
+  .tm-home .hero-does { grid-template-columns: 1fr; gap: 8px; font-size: 15px; }
+  .tm-home .hero-payoff { font-size: 16px; margin-bottom: 24px; }
 
   .tm-home .hero-right { order: 2; height: auto; margin: 0 auto; }
   .tm-home .hero-left { order: 3; }
