@@ -1039,6 +1039,9 @@
 .tm-home .wid-group + .wid-group { margin-top: 44px; }
 .tm-home .wid-band { background: rgba(72, 117, 185, 0.1); padding: 12px 18px; margin: 0 0 22px; text-align: center; font-family: 'Montserrat', 'Inter', system-ui, sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.25; color: var(--ink); letter-spacing: -.01em; }
 .tm-home .wid-band b { font-weight: 800; }
+.tm-home .wid-band { font-weight: 800; }
+.tm-home .wid-group li b { display: block; }
+.tm-home .wid-means { display: block; color: var(--muted); font-size: 0.9em; margin-top: 2px; }
 .tm-home .wid-group ul { list-style: none; margin: 0; padding: 0 0 0 6px; display: flex; flex-direction: column; gap: 14px; }
 .tm-home .wid-group li { display: flex; gap: 14px; align-items: flex-start; font-family: 'Montserrat', 'Inter', system-ui, sans-serif; font-size: 20px; line-height: 1.45; color: #2F2F2F; }
 .tm-home .wid-group li b { font-weight: 700; color: var(--ink); }
