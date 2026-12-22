@@ -273,11 +273,11 @@ export default function HomePage() {
         <section className="wrap hero" id="hero" data-screen-label="01 Hero">
           <section className="hero-left">
             <h1 className="headline">
-              Every call answered. <span className="accent">Every job booked.</span> Day or night.
+              TalkMate takes your calls. <span className="accent">You take care of the business.</span>
             </h1>
 
             <p className="subhead">
-              TalkMate answers your phone when you can&apos;t. It picks up every call, takes the customer&apos;s details, books the job and puts urgent calls straight through to you. Made for plumbers, sparkies, air con techs and property managers who can&apos;t always get to the phone.
+              It answers the way you would, books the job and texts the customer. So you can be on the tools, quoting or with the family, and nothing falls apart.
             </p>
 
             <div className="cta-row">
