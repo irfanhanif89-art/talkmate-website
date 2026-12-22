@@ -13,49 +13,47 @@ const VAPI_ASSISTANTS: Record<string, string> = {
 type VapiState = 'idle' | 'connecting' | 'active' | 'error'
 
 // Each point is [bold lead words, rest of the line]
+// Each line: what TalkMate does (bold), then what that means for the owner.
 const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
   {
-    title: 'Answers calls',
+    title: 'Answers your calls',
     points: [
-      ['Takes down', " the customer's details"],
-      ['Saves them', ' in your customer list'],
-      ['Sends you a notification', ' about everyone who called'],
-      ['Answers questions', ' about your prices, hours and services, day or night'],
+      ['Picks up every call, day or night.', 'You never lose a job because you missed a call.'],
+      ['Talks like you would, and knows your prices, hours and services.', 'Customers get answers on the spot, not your voicemail.'],
+      ['Writes down who called and what they need.', 'No more notes on the back of a receipt.'],
+      ['Puts the caller through to you if they want a real person.', 'Nobody feels stuck.'],
     ],
   },
   {
-    title: 'Scheduling',
+    title: 'Books the jobs',
     points: [
-      ['Puts bookings', ' straight into your calendar'],
-      ['Sends you a notification', ' for every new booking'],
-      ['Sends customers reminders', ' by text or email'],
+      ['Puts the job straight in your calendar.', 'Works with Google Calendar, Outlook and ServiceM8. Your week fills up while you work.'],
+      ['Texts the customer to say they’re booked.', 'They know it’s locked in.'],
+      ['Sends a reminder before the job.', 'Fewer no-shows and wasted trips.'],
+      ['Gives a price on the call, call-out fee and all.', 'They say yes before they ring the next bloke.'],
     ],
   },
   {
-    title: 'Quoting',
+    title: 'Gets you paid',
     points: [
-      ['Knows your prices,', ' call-out fees and public holiday rates'],
-      ['Gives the customer a price', ' while they are on the phone'],
-      ['Works out call-out fees', ' by distance during the call'],
+      ['Takes a deposit by card before the job.', 'No more no-shows or chasing money.'],
+      ['Sends the invoice when the job’s done.', 'Works with Xero and MYOB. You get paid faster, with no paperwork at night.'],
     ],
   },
   {
-    title: 'Dispatch',
+    title: 'Runs your team',
     points: [
-      ['Handles emergency', ' call-outs'],
-      ['Tracks your team', ' on Google Maps for live updates'],
-      ['Works out which tradie is closest', ' and sends the customer their booking details and live updates'],
-      ['Books same-day', ' jobs'],
-      ['Sends the job details', " straight to your tradie's phone"],
+      ['Sends urgent calls straight to you or whoever’s on call.', 'You only get pulled away when it really matters.'],
+      ['Sends each call to the right person: bookings, quotes or accounts.', 'Nobody gets the wrong call.'],
+      ['Picks your closest worker and sends them the job.', 'No more ringing around.'],
+      ['Texts the customer live updates on the way.', 'They stop ringing to ask “where are you?”'],
     ],
   },
   {
-    title: 'Call routing',
+    title: 'Keeps you in the loop',
     points: [
-      ['Puts urgent calls', ' straight through to you or whoever is on call'],
-      ['Sends each call to the right person,', ' like bookings, quotes or accounts'],
-      ['Takes a message', ' when nobody can get to the phone'],
-      ['Hands over to a real person', ' whenever a caller asks'],
+      ['Pings your phone after every call with a short summary.', 'You know what’s going on without picking up.'],
+      ['Saves every caller in your customer list.', 'You never lose a number again.'],
     ],
   },
 ]
@@ -398,15 +396,15 @@ export default function HomePage() {
               <IntroVideo location="home" />
               <a className="btn btn-primary" href="/trial"><span>Book your free 14-day trial →</span></a>
             </div>
-            <p className="section-sub">TalkMate is an Aussie AI personal assistant that answers your phone calls for you. It also does:</p>
+            <p className="section-sub">TalkMate answers your phone for you. Here&apos;s what it does, and what that means for you.</p>
 
             <div className="wid-list">
-              {WHAT_IT_DOES.map((item, i) => (
+              {WHAT_IT_DOES.map((item) => (
                 <div className="wid-group" key={item.title}>
-                  <h3 className="wid-band"><b>Job #{i + 1}:</b> {item.title}</h3>
+                  <h3 className="wid-band">{item.title}</h3>
                   <ul>
                     {item.points.map(([lead, rest]) => (
-                      <li key={lead}><span className="wid-check" aria-hidden="true">✓</span><span><b>{lead}</b>{rest}</span></li>
+                      <li key={lead}><span className="wid-check" aria-hidden="true">✓</span><span><b>{lead}</b> <span className="wid-means">{rest}</span></span></li>
                     ))}
                   </ul>
                 </div>
