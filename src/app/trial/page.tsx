@@ -146,7 +146,7 @@ export default function TrialPage() {
 
           <section className="trial-leadwrap">
             <p className="trial-lead">
-              TalkMate answers every call, day or night, takes the job details and puts emergencies straight through to you. We build it for your business and test it with you, then you try it on your real calls.
+              <strong>It&apos;s like having a second you.</strong> TalkMate answers every call, books the job into your calendar, texts the customer, sends the invoice and gets you paid. More jobs booked, fewer no-shows, and your evenings back.
             </p>
           </section>
 
