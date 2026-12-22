@@ -25,7 +25,7 @@ const CORE = [
   { icon: BarChart, title: 'Your calls at a glance', body: 'See your calls as they happen, the jobs and money they brought in, and your busiest times of day.', accent: '#06B6D4' },
   { icon: Sparkles, title: 'Offers the extras', body: 'Suggests the garlic bread, the extras or the upgrade, on every call. Never pushy.', accent: '#E8622A' },
   { icon: Upload, title: 'Copies your menu for you', body: 'Give us your website, Menulog or Uber Eats link and we fill in your menu in seconds.', accent: '#1565C0' },
-  { icon: Zap, title: 'Set up for you', body: 'We set it up for your business and test it with you, usually within 48 hours. Nothing technical for you to do.', accent: '#22C55E' },
+  { icon: Zap, title: 'Set up for you', body: 'We set it up for your business and test it with you, usually within 24 hours. Nothing technical for you to do.', accent: '#22C55E' },
 ]
 
 const CRM = [

@@ -21,7 +21,7 @@ const DEMO_LINE_DISPLAY = '0480 892 284'
 const STEPS = [
   ['30 seconds', 'Tell us who you are and what your business is called.'],
   ['20 minutes', 'A setup call. We ask about your services, hours and how you take jobs.'],
-  ['Within 48 hours', 'We build your agent and test it. You hear it before any customer does.'],
+  ['Within 24 hours', 'We build your agent and test it. You hear it before any customer does.'],
   ['14 days free', 'Send it your real calls. No card needed, no lock-in.'],
 ]
 

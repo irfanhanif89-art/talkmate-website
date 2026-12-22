@@ -15,7 +15,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'australian-restaurants-losing-money-missed-calls',
     title: 'How Australian Restaurants Are Losing $8,000 a Month to Missed Calls',
-    excerpt: "Australian restaurants are missing hundreds of calls a week, each one a lost order. Here's the real cost and how an AI receptionist can fix it within 48 hours.",
+    excerpt: "Australian restaurants are missing hundreds of calls a week, each one a lost order. Here's the real cost and how an AI receptionist can fix it within 24 hours.",
     category: 'Restaurants',
     readTime: '6 min read',
     publishedAt: '2026-04-22',
@@ -37,17 +37,17 @@ export const posts: BlogPost[] = [
 <p><strong>1.</strong> A customer calls your restaurant's existing phone number.</p>
 <p><strong>2.</strong> TalkMate answers in under 2 seconds, greets them in a natural Australian voice, and handles the conversation, whether that is placing an order, checking trading hours, asking about allergens, or enquiring about a booking.</p>
 <p><strong>3.</strong> The order is saved for you and you get an alert on your phone straight away. Nothing falls through the cracks.</p>
-<p>TalkMate is not a phone menu or a rigid chatbot. It is an AI receptionist trained on your specific restaurant, your menu, your trading hours, your upsells, and your policies. It handles real, natural conversation, including Australian accents and colloquial expressions. It is up and running within 48 hours of your setup call, works with your existing phone number, and operates on a no lock-in contract basis from $97 per month.</p>
+<p>TalkMate is not a phone menu or a rigid chatbot. It is an AI receptionist trained on your specific restaurant, your menu, your trading hours, your upsells, and your policies. It handles real, natural conversation, including Australian accents and colloquial expressions. It is up and running within 24 hours of your setup call, works with your existing phone number, and operates on a no lock-in contract basis from $97 per month.</p>
 <h2>How to Get Started</h2>
 <p><strong>1. Book a free trial</strong> at talkmate.com.au/trial, no commitment required. It starts with a 20-minute call to understand your restaurant's needs.</p>
-<p><strong>2. Go live, usually within 48 hours.</strong> TalkMate teaches your AI receptionist your menu, trading hours and the questions customers usually ask. There is nothing to install and no hardware to buy.</p>
+<p><strong>2. Go live, usually within 24 hours.</strong> TalkMate teaches your AI receptionist your menu, trading hours and the questions customers usually ask. There is nothing to install and no hardware to buy.</p>
 <p><strong>3. Start answering every call</strong>, your calls are answered from day one, around the clock, with instant order logging.</p>
 <p>TalkMate starts from $97 per month. There are no lock-in contracts, and you can try it free for 14 days, set up for you, so there is no risk in trying it.</p>
 <h2>Frequently Asked Questions</h2>
 <p><strong>Does AI phone answering work with Australian accents?</strong><br/>Yes. TalkMate is built specifically for the Australian market and trained across a wide range of Australian accents, regional expressions, and informal speech patterns.</p>
 <p><strong>How much does an AI phone answering service cost in Australia?</strong><br/>TalkMate starts from $97 per month, significantly less than the ongoing revenue lost to missed calls, and a fraction of the cost of a part-time receptionist.</p>
 <p><strong>Can TalkMate work with my existing restaurant phone number?</strong><br/>Yes. TalkMate connects directly to your current phone number with no hardware changes. Customers call the same number they always have.</p>
-<p><strong>How quickly can TalkMate be set up for my restaurant?</strong><br/>TalkMate is usually live within 48 hours of your setup call. Visit talkmate.com.au to book your free demo and get started today.</p>`
+<p><strong>How quickly can TalkMate be set up for my restaurant?</strong><br/>TalkMate is usually live within 24 hours of your setup call. Visit talkmate.com.au to book your free demo and get started today.</p>`
   }
 ,
   {
@@ -145,6 +145,6 @@ export const posts: BlogPost[] = [
 <p>A typical Gold Coast restaurant receiving 180 calls per week will see approximately 60 to 70 arrive outside fully-staffed windows. At an average order value of \$75, assuming half represent genuine order intent, that is \$2,250 to \$2,625 in weekly revenue sitting in unanswered voicemails.</p>
 <p>Annualised: over \$100,000 in recoverable revenue that walked out the door because nobody picked up. And 85 per cent of those callers will not call back.</p>
 <h2>Getting Started</h2>
-<p>TalkMate is set up for you and usually live within 48 hours. No hardware, no lock-in. From \$97 per month with no setup fee. Typically recovered within the first few days of captured after-hours orders. Visit talkmate.com.au to hear a live demo in 30 seconds.</p>`
+<p>TalkMate is set up for you and usually live within 24 hours. No hardware, no lock-in. From \$97 per month with no setup fee. Typically recovered within the first few days of captured after-hours orders. Visit talkmate.com.au to hear a live demo in 30 seconds.</p>`
   }
 ];

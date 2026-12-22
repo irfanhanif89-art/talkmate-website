@@ -21,7 +21,7 @@ export default function FinalCTA({ heading, sub, primary = 'Book your free 14-da
           {heading ?? <>Every missed call is <span className="orange">a job for someone else</span>.</>}
         </h2>
         <p className="section-p" style={{ margin: '12px auto 32px' }}>
-          {sub ?? 'We set it up for you, usually within 48 hours, then you try it free on your real calls for 14 days.'}
+          {sub ?? 'We set it up for you, usually within 24 hours, then you try it free on your real calls for 14 days.'}
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 18 }}>
           {primaryIsExternal ? (

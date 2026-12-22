@@ -242,7 +242,7 @@ export default function HomePage() {
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
-              <span><span className="tick">✓</span> Ready in 48 hours</span>
+              <span><span className="tick">✓</span> Ready in 24 hours</span>
               <span><span className="tick">✓</span> Free 14-day trial</span>
               <span><span className="tick">✓</span> Cancel anytime</span>
             </div>
@@ -479,7 +479,7 @@ export default function HomePage() {
               <a className="btn btn-secondary" href="/trial">Book your free 14-day trial</a>
             </div>
 
-            <p className="price-footnote">Set up for you, usually within 48 hours. Prices include GST.</p>
+            <p className="price-footnote">Set up for you, usually within 24 hours. Prices include GST.</p>
           </div>
         </section>
 
