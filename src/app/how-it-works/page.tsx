@@ -56,7 +56,7 @@ export default function HowItWorksPage() {
       <OnboardingSteps />
 
       <FinalCTA
-        heading={<>Book a 20-minute setup call and TalkMate can be <span className="orange">answering your phone within 48 hours</span>.</>}
+        heading={<>Book a 20-minute setup call and TalkMate can be <span className="orange">answering your phone within 24 hours</span>.</>}
         sub="No salesperson reading from a script. A real person who listens to how your business works, then sets it all up for you."
         primary="Book your free 14-day trial"
         primaryHref="/trial"

@@ -4,7 +4,7 @@
 const STEPS = [
   { num: '01', time: '20 minutes',     title: 'Tell us about your business on a quick call' },
   { num: '02', time: 'Next day or two',      title: 'We set it all up and test it with you' },
-  { num: '03', time: 'Within 48 hours', title: "TalkMate is answering your calls" },
+  { num: '03', time: 'Within 24 hours', title: "TalkMate is answering your calls" },
 ]
 
 export default function OnboardingSteps() {
@@ -12,12 +12,12 @@ export default function OnboardingSteps() {
     <section style={{ background: 'var(--light)' }}>
       <div className="section-pad" style={{ maxWidth: 1080, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div className="section-eyebrow">Ready in 48 hours</div>
+          <div className="section-eyebrow">Ready in 24 hours</div>
           <h2 className="section-h dark">
             Three steps. <span style={{ color: 'var(--orange)' }}>We do the work.</span>
           </h2>
           <p className="section-p dark" style={{ margin: '12px auto 0' }}>
-            No long setup and no tech for you to learn. Most businesses are up and running within 48 hours.
+            No long setup and no tech for you to learn. Most businesses are up and running within 24 hours.
           </p>
         </div>
 

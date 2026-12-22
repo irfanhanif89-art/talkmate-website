@@ -19,7 +19,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
   {
     heading: 'Getting set up',
     faqs: [
-      { q: 'How long does setup take?', a: 'Usually within 48 hours. We do it for you: a 20-minute setup call, then we teach it about your business, test it with you and help you send your calls to it.' },
+      { q: 'How long does setup take?', a: 'Usually within 24 hours. We do it for you: a 20-minute setup call, then we teach it about your business, test it with you and help you send your calls to it.' },
       { q: 'Do I need to change my phone number?', a: 'No. You keep your number and send your calls to a TalkMate number we give you. Customers keep ringing the same number they always have.' },
       { q: 'What if my menu or services change?', a: 'Change them in the TalkMate app. Your receptionist knows about it within seconds.' },
       { q: 'Is there a TalkMate app?', a: 'Yes. The free TalkMate app for iPhone is on the App Store. Sign in with your TalkMate login and you get an alert the moment a call comes in, plus every call summary, your bookings, callbacks and customer contacts. There is no Android app yet, so on Android just use app.talkmate.com.au in your phone\'s browser.' },

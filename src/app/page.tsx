@@ -134,8 +134,6 @@ export default function HomePage() {
   const [callerName, setCallerName] = useState('Unknown caller')
   const [callerSub, setCallerSub] = useState('Mobile · +61 4XX XXX XXX')
   const [callStatus, setCallStatus] = useState('TalkMate is answering')
-  const [chip1Visible, setChip1Visible] = useState(false)
-  const [chip2Visible, setChip2Visible] = useState(false)
   const [swapLabel, setSwapLabel] = useState(false)
   const [swapName, setSwapName] = useState(false)
   const [swapSub, setSwapSub] = useState(false)
@@ -170,8 +168,6 @@ export default function HomePage() {
       swap(setSwapName, setCallerName, 'Unknown caller')
       swap(setSwapSub, setCallerSub, 'Mobile · +61 4XX XXX XXX')
       swap(setSwapStatus, setCallStatus, 'TalkMate is answering')
-      setChip1Visible(false)
-      setChip2Visible(false)
 
       schedule(() => {
         swap(setSwapLabel, setCallerLabel, 'active call')
@@ -180,14 +176,8 @@ export default function HomePage() {
         swap(setSwapStatus, setCallStatus, 'Booking job · Tues 2:30pm')
       }, 1600)
 
-      schedule(() => setChip1Visible(true), 2600)
       schedule(() => swap(setSwapStatus, setCallStatus, 'Texting the customer…'), 3800)
-      schedule(() => setChip2Visible(true), 4400)
       schedule(() => swap(setSwapStatus, setCallStatus, 'Call complete · 47s'), 6000)
-      schedule(() => {
-        setChip1Visible(false)
-        setChip2Visible(false)
-      }, 8200)
       schedule(runCycle, 9000)
     }
 
@@ -252,7 +242,7 @@ export default function HomePage() {
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
-              <span><span className="tick">✓</span> Ready in 48 hours</span>
+              <span><span className="tick">✓</span> Ready in 24 hours</span>
               <span><span className="tick">✓</span> Free 14-day trial</span>
               <span><span className="tick">✓</span> Cancel anytime</span>
             </div>
@@ -274,15 +264,6 @@ export default function HomePage() {
               ) : (
                 <>Try it now: tap the green button <span className="try-it-arrow" aria-hidden="true">↓</span></>
               )}
-            </div>
-
-            <div className={`chip-float chip-1${chip1Visible ? ' visible' : ''}`}>
-              <span className="chip-dot-orange"></span>
-              Job booked · Tues 2:30pm
-            </div>
-            <div className={`chip-float chip-2${chip2Visible ? ' visible' : ''}`}>
-              <span className="chip-dot-blue"></span>
-              Text sent to customer
             </div>
 
             <div className={`phone phone-demo-${vapiState}`} role="group" aria-label="Live demo: tap the green button to talk to TalkMate">
@@ -373,25 +354,29 @@ export default function HomePage() {
         <section className="section" id="how" data-screen-label="04 How it works">
           <div className="wrap">
             <p className="section-eyebrow">How it works</p>
-            <h2 className="section-title">Three steps. <span className="accent">We do the setup.</span></h2>
-            <p className="section-sub">You get on with the job. We get it all working for you.</p>
+            <h2 className="section-title">You make one call. <span className="accent">We do the rest.</span></h2>
+            <p className="section-sub">No tech skills needed. Your customers ring the same number they always have.</p>
 
             <div className="how-grid">
               <div className="how-card">
-                <p className="how-step">Step 01</p>
-                <h3>Book your free trial</h3>
-                <p>Tell us about your business and pick a time for a 20-minute setup call. No card needed.</p>
+                <p className="how-step">Step 1 · 30 seconds</p>
+                <h3>Tell us about your business.</h3>
+                <p>Fill in a short form and pick a time for a 20 minute call. No card needed.</p>
               </div>
               <div className="how-card">
-                <p className="how-step">Step 02</p>
-                <h3>We set it up for you</h3>
-                <p>We teach it your services, prices, opening hours and how you like things done, then test it with you. Usually ready within 48 hours.</p>
+                <p className="how-step">Step 2 · Within 24 hours</p>
+                <h3>We build it and test it.</h3>
+                <p>We teach it your services, prices, hours and how you like jobs booked. You hear it answer before any customer does.</p>
               </div>
               <div className="how-card">
-                <p className="how-step">Step 03</p>
-                <h3>Switch your calls over</h3>
-                <p>Send your calls to TalkMate when you&apos;re busy or after hours. You&apos;ll see every call and job in the TalkMate app. After 14 days, keep it or walk away.</p>
+                <p className="how-step">Step 3 · 14 days free</p>
+                <h3>Turn it on.</h3>
+                <p>Send it every call, or just the ones you miss. We show you how and check it&apos;s working with you. After 14 days, keep it or walk away.</p>
               </div>
+            </div>
+
+            <div className="how-cta">
+              <a className="btn btn-primary" href="/trial"><span>Start my free trial</span></a>
             </div>
           </div>
         </section>
@@ -476,6 +461,7 @@ export default function HomePage() {
 
         {/* 10b PRICING */}
         <section className="section section--pricing" id="pricing" data-screen-label="10b Pricing">
+          <span id="contact" aria-hidden="true" />
           <div className="wrap">
             <p className="section-eyebrow">Pricing</p>
             <h2 className="section-title">From $97 a month. <span className="accent">Add only what you need.</span></h2>
@@ -493,23 +479,10 @@ export default function HomePage() {
               <a className="btn btn-secondary" href="/trial">Book your free 14-day trial</a>
             </div>
 
-            <p className="price-footnote">Set up for you, usually within 48 hours. Prices include GST.</p>
+            <p className="price-footnote">Set up for you, usually within 24 hours. Prices include GST.</p>
           </div>
         </section>
 
-        {/* 11 FINAL CTA */}
-        <section className="section section--final" id="final" data-screen-label="11 Final CTA">
-          <span id="contact" aria-hidden="true" />
-          <div className="wrap">
-            <h2 className="section-title">Every missed call is <span className="accent">a job for someone else.</span></h2>
-            <p className="section-sub">Book a 20-minute setup call. We set it up for you, then you try it free for 14 days.</p>
-            <div className="final-cta-row">
-              <a className="btn btn-primary" href="/trial">Book your free 14-day trial →</a>
-              <a className="btn btn-secondary" href="#hero" onClick={handleAnchor}>Hear it answer a call</a>
-            </div>
-            <p className="final-fineprint">Set up for you · Free for 14 days · No card needed</p>
-          </div>
-        </section>
       </main>
 
       {/* FOOTER */}

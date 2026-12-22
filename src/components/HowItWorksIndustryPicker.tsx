@@ -30,7 +30,7 @@ const GENERIC_STEPS: [Step, Step, Step] = [
   },
   {
     title: 'Your number goes live',
-    body: 'Within 48 hours. Your receptionist starts answering every call, and you can see every call and what happened in the TalkMate app.',
+    body: 'Within 24 hours. Your receptionist starts answering every call, and you can see every call and what happened in the TalkMate app.',
   },
 ]
 
@@ -41,7 +41,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your menu and hours', body: 'Your menu, prices, delivery areas and opening hours.' },
       { title: 'We train Bella on your business', body: 'Your receptionist learns your full menu, the extras to offer, dietary options and how you take orders.' },
-      { title: 'Bella answers every order call', body: 'Within 48 hours. Orders taken, extras offered, confirmation texts sent. You focus on cooking.' },
+      { title: 'Bella answers every order call', body: 'Within 24 hours. Orders taken, extras offered, confirmation texts sent. You focus on cooking.' },
     ],
   },
   {
@@ -50,7 +50,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your services and coverage', body: 'Your job types, the area you cover, your rates and how you send out trucks.' },
       { title: 'We train Troy on your business', body: 'Troy learns every type of job you do, the right questions to ask and the details to take down.' },
-      { title: 'Troy takes every job call', body: 'Within 48 hours. Jobs taken down, arrival times given and a confirmation text sent to every caller.' },
+      { title: 'Troy takes every job call', body: 'Within 24 hours. Jobs taken down, arrival times given and a confirmation text sent to every caller.' },
     ],
   },
   {
@@ -59,7 +59,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your agency and listings', body: 'Your agency, the areas you cover and how you handle enquiries.' },
       { title: 'We train Charlotte on your business', body: 'Charlotte learns the questions to ask buyers, how to book inspections and how to handle after-hours calls.' },
-      { title: 'Charlotte answers every property enquiry', body: "Within 48 hours. Buyers sorted, inspections booked and new leads coming in while you're at open homes." },
+      { title: 'Charlotte answers every property enquiry', body: "Within 24 hours. Buyers sorted, inspections booked and new leads coming in while you're at open homes." },
     ],
   },
   {
@@ -68,7 +68,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your trade and service area', body: 'What you do, where you work and how you book jobs.' },
       { title: 'We train Jake on your business', body: "Jake learns your job types, how to tell what's urgent and how to book call-backs properly." },
-      { title: 'Jake answers every job enquiry', body: "Within 48 hours. Emergencies flagged, jobs booked, and no enquiry falls through the cracks while you're on the tools." },
+      { title: 'Jake answers every job enquiry', body: "Within 24 hours. Emergencies flagged, jobs booked, and no enquiry falls through the cracks while you're on the tools." },
     ],
   },
   {
@@ -77,7 +77,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your clinic and practitioners', body: 'Your services, practitioners and how appointments are booked.' },
       { title: 'We train Grace on your clinic', body: 'Grace learns your appointment types, how billing works and when a call needs to go straight to your team.' },
-      { title: 'Grace manages every patient call', body: 'Within 48 hours. Appointments booked, urgent patients put through, and your front desk phone finally quiet.' },
+      { title: 'Grace manages every patient call', body: 'Within 24 hours. Appointments booked, urgent patients put through, and your front desk phone finally quiet.' },
     ],
   },
   {
@@ -86,7 +86,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your services and participants', body: 'The supports you offer, the areas you cover and how you take on new participants.' },
       { title: 'We train Sophie on your business', body: 'Sophie learns your services, funding types and how to look after participant and coordinator calls with care.' },
-      { title: 'Sophie answers every enquiry', body: 'Within 48 hours. Participants and coordinators looked after warmly and professionally, every time.' },
+      { title: 'Sophie answers every enquiry', body: 'Within 24 hours. Participants and coordinators looked after warmly and professionally, every time.' },
     ],
   },
   {
@@ -95,7 +95,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your store and products', body: 'Your products, opening hours, location and the questions customers usually ask.' },
       { title: 'We train Mia on your business', body: 'Mia learns your stock, your policies and how to handle every kind of customer question.' },
-      { title: 'Mia answers every customer call', body: 'Within 48 hours. Stock questions answered, orders taken, and your team free for the customers in store.' },
+      { title: 'Mia answers every customer call', body: 'Within 24 hours. Stock questions answered, orders taken, and your team free for the customers in store.' },
     ],
   },
   {
@@ -104,7 +104,7 @@ const INDUSTRY_FLOWS: IndustryFlow[] = [
     steps: [
       { title: 'Tell us about your firm and services', body: 'What you do, your team and how you handle new client enquiries.' },
       { title: 'We train James on your business', body: 'James learns which questions to ask new enquiries, how to book consultations and how to handle calls from existing clients.' },
-      { title: 'James manages every incoming call', body: 'Within 48 hours. New enquiries sorted, consultations booked and your time protected.' },
+      { title: 'James manages every incoming call', body: 'Within 24 hours. New enquiries sorted, consultations booked and your time protected.' },
     ],
   },
 ]
