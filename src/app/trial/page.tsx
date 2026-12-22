@@ -135,8 +135,8 @@ export default function TrialPage() {
       <main className="trial-main">
         <div className="trial-grid">
           <section className="trial-intro">
-            <p className="trial-eyebrow">Every missed call is a job for someone else</p>
-            <h1>Never miss another job. <span>We set it up, you try it free for 14 days.</span></h1>
+            <h1>TalkMate takes your calls. <span>You take care of the business.</span></h1>
+            <p className="trial-offer">We set it up for you. Try it free for 14 days, no card needed.</p>
           </section>
 
           <section className="trial-video">
@@ -316,6 +316,7 @@ const CSS = `
 .trial-eyebrow { color: var(--orange); text-transform: uppercase; letter-spacing: .16em; font-size: 13px; font-weight: 700; margin: 0 0 14px; }
 .trial-intro h1, .trial-done h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -1px; font-weight: 800; margin: 0 0 16px; }
 .trial-intro h1 span, .trial-done h1 span { color: var(--orange); }
+.trial-offer { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: #4A5168; }
 .trial-lead { color: rgba(27,36,51,0.82); font-size: 16px; line-height: 1.65; margin: 0 0 28px; }
 .trial-steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
 .trial-steps li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid rgba(27,36,51,0.088); border-radius: 12px; background: rgba(27,36,51,0.033); font-size: 15px; line-height: 1.5; }
@@ -377,7 +378,8 @@ const CSS = `
 }
 @media (max-width: 900px) {
   .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'video' 'lead' 'form' 'call' 'how' 'list'; row-gap: 24px; }
-  .trial-intro h1 { margin-bottom: 0; }
+  .trial-intro h1 { margin-bottom: 12px; }
+  .trial-offer { font-size: 16px; }
   .trial-leadwrap .trial-lead { margin-bottom: 0; }
   .trial-video { margin: 0; }
   .trial-video .intro-video { margin: 0 auto; }
