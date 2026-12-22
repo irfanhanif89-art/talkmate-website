@@ -30,7 +30,7 @@ const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
       ['Puts the job straight in your calendar.', 'Works with Google Calendar, Outlook and ServiceM8. Your week fills up while you work.'],
       ['Texts the customer to say they’re booked.', 'They know it’s locked in.'],
       ['Sends a reminder before the job.', 'Fewer no-shows and wasted trips.'],
-      ['Gives a price on the call, but only if you want it to.', 'Simple jobs get a price straight away. Bigger jobs get a quote by text. Turn it on or off anytime.'],
+      ['Gives a price on the call, but only if you want it to.', 'Or leave the quotes to you: it takes the details and you call them back. Turn it on or off anytime.'],
     ],
   },
   {
