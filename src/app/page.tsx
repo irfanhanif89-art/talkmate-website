@@ -18,9 +18,9 @@ const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
   {
     title: 'Answers your calls',
     points: [
-      ['Picks up every call, day or night.', 'You never lose a job because you missed a call.'],
-      ['Talks like you would, and knows your prices, hours and services.', 'Customers get answers on the spot, not your voicemail.'],
-      ['Writes down who called and what they need.', 'No more notes on the back of a receipt.'],
+      ['Answers every call, or only the ones you miss. Your choice.', 'Run it full time, or just as your backup instead of voicemail. No more jobs lost to voicemail.'],
+      ['Talks like you would, and knows your prices, hours and services.', 'Customers get answers on the spot.'],
+      ['Saves who called and what they need into your CRM.', 'No more notes on the back of a receipt.'],
       ['Puts the caller through to you if they want a real person.', 'Nobody feels stuck.'],
     ],
   },
@@ -30,14 +30,14 @@ const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
       ['Puts the job straight in your calendar.', 'Works with Google Calendar, Outlook and ServiceM8. Your week fills up while you work.'],
       ['Texts the customer to say they’re booked.', 'They know it’s locked in.'],
       ['Sends a reminder before the job.', 'Fewer no-shows and wasted trips.'],
-      ['Gives a price on the call, call-out fee and all.', 'They say yes before they ring the next bloke.'],
+      ['Gives a price on the call, but only if you want it to.', 'Simple jobs get a price straight away. Bigger jobs get a quote by text. Turn it on or off anytime.'],
     ],
   },
   {
     title: 'Gets you paid',
     points: [
-      ['Takes a deposit by card before the job.', 'No more no-shows or chasing money.'],
-      ['Sends the invoice when the job’s done.', 'Works with Xero and MYOB. You get paid faster, with no paperwork at night.'],
+      ['Texts the customer a secure link to pay a deposit.', 'They pay on their own phone before the job. TalkMate never takes card details over the phone.'],
+      ['Sends the invoice when the job’s done.', 'Works with Xero, MYOB and QuickBooks. You get paid faster, with no paperwork at night.'],
     ],
   },
   {
@@ -52,8 +52,8 @@ const WHAT_IT_DOES: { title: string; points: [string, string][] }[] = [
   {
     title: 'Keeps you in the loop',
     points: [
-      ['Pings your phone after every call with a short summary.', 'You know what’s going on without picking up.'],
-      ['Saves every caller in your customer list.', 'You never lose a number again.'],
+      ['Pings you in the TalkMate app after every call, with a short summary.', 'You know what’s going on without picking up.'],
+      ['Shows every call, booking and customer in one place.', 'You never lose a number or a job again.'],
     ],
   },
 ]
