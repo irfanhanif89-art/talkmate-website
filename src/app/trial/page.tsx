@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import IntroVideo from '@/components/IntroVideo'
+import { WHAT_IT_DOES } from '@/lib/what-it-does'
 import { captureAttribution } from '@/lib/attribution'
 import { track } from '@/lib/track'
 import { calendlySrc as buildCalendlySrc, startTrialRequest, completeTrialRequest, type TrialDone } from '@/lib/trial'
@@ -179,6 +180,22 @@ export default function TrialPage() {
             </ul>
             <p className="trial-more">Want the details first? <Link href="/how-it-works" target="_blank">See how it works</Link></p>
           </section>
+          <section className="trial-list" aria-labelledby="trial-list-title">
+            <h2 id="trial-list-title">What TalkMate does, <span>and what that means for you</span></h2>
+            <div className="trial-list-groups">
+              {WHAT_IT_DOES.map((item) => (
+                <div className="trial-list-group" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <ul>
+                    {item.points.map(([lead, rest]) => (
+                      <li key={lead}><span className="trial-list-check" aria-hidden="true">✓</span><span><b>{lead}</b><span className="trial-list-means">{rest}</span></span></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <a className="trial-list-cta" href="#trial-form">Start my free trial</a>
+          </section>
 
           <div className="trial-form" id="trial-form">
             <div className="trial-formhead">
@@ -274,7 +291,7 @@ function fireConfetti() {
 const CSS = `
 .trial-page { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: inherit; }
 .trial-main { max-width: 1080px; margin: 0 auto; padding: 116px 16px 64px; }
-.trial-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,460px); grid-template-areas: 'intro form' 'video form' 'lead form' 'call form' 'how form'; column-gap: 48px; row-gap: 0; align-items: start; }
+.trial-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,460px); grid-template-areas: 'intro form' 'video form' 'lead form' 'call form' 'how form' 'list list'; column-gap: 48px; row-gap: 0; align-items: start; }
 .trial-intro { grid-area: intro; }
 .trial-video { grid-area: video; margin: 4px 0 26px; }
 @media (min-width: 901px) { .trial-video .intro-video { max-width: 420px; } }
@@ -283,6 +300,19 @@ const CSS = `
 .trial-jump { display: none; }
 .trial-how { grid-area: how; }
 .trial-form { grid-area: form; }
+.trial-list { grid-area: list; margin-top: 56px; padding-top: 48px; border-top: 1px solid rgba(27,36,51,0.1); }
+.trial-list h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -0.5px; font-weight: 800; margin: 0 0 28px; text-align: center; }
+.trial-list h2 span { color: var(--orange); }
+.trial-list-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 40px; }
+.trial-list-group h3 { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: rgba(72,117,185,0.1); font-size: 19px; font-weight: 800; }
+.trial-list-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.trial-list-group li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45; }
+.trial-list-check { color: var(--green, #22C55E); font-weight: 800; }
+.trial-list-group b { display: block; color: var(--ink); }
+.trial-list-means { display: block; color: rgba(27,36,51,0.7); font-size: 15px; margin-top: 2px; }
+.trial-list-cta { display: block; width: fit-content; margin: 36px auto 0; padding: 15px 28px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; }
+@media (max-width: 900px) { .trial-list { margin-top: 16px; padding-top: 32px; } .trial-list-groups { grid-template-columns: 1fr; } .trial-list-cta { width: 100%; max-width: 520px; text-align: center; } }
+
 .trial-eyebrow { color: var(--orange); text-transform: uppercase; letter-spacing: .16em; font-size: 13px; font-weight: 700; margin: 0 0 14px; }
 .trial-intro h1, .trial-done h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -1px; font-weight: 800; margin: 0 0 16px; }
 .trial-intro h1 span, .trial-done h1 span { color: var(--orange); }
@@ -346,7 +376,7 @@ const CSS = `
   .trial-progress span { transition: none; }
 }
 @media (max-width: 900px) {
-  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'video' 'lead' 'form' 'call' 'how'; row-gap: 24px; }
+  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'video' 'lead' 'form' 'call' 'how' 'list'; row-gap: 24px; }
   .trial-intro h1 { margin-bottom: 0; }
   .trial-leadwrap .trial-lead { margin-bottom: 0; }
   .trial-video { margin: 0; }
