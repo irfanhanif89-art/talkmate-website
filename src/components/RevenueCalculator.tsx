@@ -66,7 +66,7 @@ export default function RevenueCalculator() {
             />
             <Output
               label="Pays for itself in"
-              value={result.paybackDays === Infinity ? '—' : `${result.paybackDays} day${result.paybackDays === 1 ? '' : 's'}`}
+              value={result.paybackDays === Infinity ? 'Not yet' : `${result.paybackDays} day${result.paybackDays === 1 ? '' : 's'}`}
               hint="At $97/mo"
               accent="var(--green)"
             />

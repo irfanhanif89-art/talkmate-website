@@ -35,7 +35,7 @@ export default function TalkButton() {
       vapi.on('call-end', () => setState('idle'))
       vapi.on('error', (e: any) => {
         console.error('Vapi error', e)
-        setErrMsg('Could not connect — check mic permissions and try again.')
+        setErrMsg('Could not connect. Check mic permissions and try again.')
         setState('error')
         setTimeout(() => { setState('idle'); setErrMsg('') }, 4000)
       })
@@ -61,7 +61,7 @@ export default function TalkButton() {
       await vapiRef.current.start(ASSISTANT_ID)
     } catch (e) {
       console.error(e)
-      setErrMsg('Could not connect — check mic permissions and try again.')
+      setErrMsg('Could not connect. Check mic permissions and try again.')
       setState('error')
       setTimeout(() => { setState('idle'); setErrMsg('') }, 4000)
     }

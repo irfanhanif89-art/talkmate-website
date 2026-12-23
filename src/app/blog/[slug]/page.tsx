@@ -2,8 +2,6 @@
 import { notFound } from 'next/navigation';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
 import { posts } from '../data/posts';
 
 export default function BlogPostPage() {
@@ -57,7 +55,6 @@ export default function BlogPostPage() {
         }
       `}</style>
 
-      <Nav />
 
       {/* Hero */}
       <div className="post-hero">
@@ -186,7 +183,6 @@ export default function BlogPostPage() {
         </div>
       </div>
 
-      <Footer />
     </>
   );
 }
