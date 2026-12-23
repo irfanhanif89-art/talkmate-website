@@ -126,7 +126,7 @@ export default function PricingCards() {
               {allPicked && <li><span>DM Setter</span><span className="pc-free">Free</span></li>}
             </ul>
             <a href="#start-trial" className="pc-cta">Try it free first →</a>
-            <p className="pc-fine">Prices include GST. No setup fee. Change add-ons anytime in the TalkMate app.</p>
+            <p className="pc-fine">Prices include GST. No setup fee. Change add-ons anytime in your TalkMate portal.</p>
             {!allPicked && picked.length > 0 && (
               <p className="pc-fine">Everything, with DM Setter free: ${formatAud(price(BASE_MONTHLY + ALL_ADDONS_MONTHLY, cycle))}{per}</p>
             )}

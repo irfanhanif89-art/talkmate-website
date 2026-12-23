@@ -21,7 +21,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
     faqs: [
       { q: 'How long does setup take?', a: 'Usually within 24 hours. We do it for you: a 20-minute setup call, then we teach it about your business, test it with you and help you send your calls to it.' },
       { q: 'Do I need to change my phone number?', a: 'No. You keep your number and send your calls to a TalkMate number we give you. Customers keep ringing the same number they always have.' },
-      { q: 'What if my menu or services change?', a: 'Change them in the TalkMate app. Your receptionist knows about it within seconds.' },
+      { q: 'What if my menu or services change?', a: 'Change them in your TalkMate portal. Your receptionist knows about it within seconds.' },
       { q: 'Is there a TalkMate app?', a: 'Yes. The free TalkMate app for iPhone is on the App Store. Sign in with your TalkMate login and you get an alert the moment a call comes in, plus every call summary, your bookings, callbacks and customer contacts. There is no Android app yet, so on Android just use app.talkmate.com.au in your phone\'s browser.' },
       { q: 'Can I review what TalkMate sounds like before going live?', a: 'Yes. Once it\'s set up, you ring a test number and hear it for yourself. Your customers don\'t hear it until you\'re happy.' },
     ],
@@ -31,7 +31,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
     faqs: [
       { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
       { q: 'Is there a limit on how many calls I get?', a: 'Every plan comfortably covers the calls a normal small business gets. If you expect very high call volumes, tell us on your setup call and we will make sure you are on the right plan. No surprise bills.' },
-      { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime in the TalkMate app. It keeps working until the end of the period you\'ve paid for.' },
+      { q: 'Can I cancel anytime?', a: 'Yes. Cancel anytime in your TalkMate portal. It keeps working until the end of the period you\'ve paid for.' },
       { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
     ],
   },

@@ -14,7 +14,7 @@ export interface BlogPost {
 export const posts: BlogPost[] = [
   {
     slug: 'australian-restaurants-losing-money-missed-calls',
-    title: 'How Australian Restaurants Are Losing $8,000 a Month to Missed Calls',
+    title: 'How Australian Restaurants Are Losing Thousands a Month to Missed Calls',
     excerpt: "Australian restaurants are missing hundreds of calls a week, each one a lost order. Here's the real cost and how an AI receptionist can fix it within 24 hours.",
     category: 'Restaurants',
     readTime: '6 min read',
@@ -25,11 +25,11 @@ export const posts: BlogPost[] = [
     content: `<h2>The Missed Call Epidemic Hitting Australian Restaurants</h2>
 <p>The phone rings during the Friday night dinner rush. Your chef is plating up, your floor staff are juggling six tables, and nobody gets to it in time. That call, and the order that came with it, is gone.</p>
 <p>For most Australian restaurants, this is not a rare slip. It happens every single service.</p>
-<p>Research from BroadConnect shows that 62% of calls to Australian small businesses go unanswered. For restaurants operating at peak capacity, that figure is almost certainly higher. And with 85% of customers unwilling to call back after a failed first attempt, every missed call is a confirmed lost sale.</p>
+<p>A lot of calls to busy small businesses simply go unanswered, and restaurants at peak time are among the worst hit. Most people who cannot get through do not try again, so a missed call is usually a lost sale.</p>
 <h2>How Much Is It Actually Costing You?</h2>
 <p>Australian restaurants typically receive 150 to 200 calls per week. During peak periods, Friday evenings, Sunday brunches, public holidays, those volumes spike sharply, at precisely the moment every team member is flat out.</p>
-<p>If your business misses just 20 calls per week, a conservative estimate for any restaurant that gets busy, and the average order value on those calls is $80, you are losing around $1,600 per week. That is more than <strong>$8,000 a month</strong>. Every month. Silently.</p>
-<p>Most of those callers do not leave a voicemail. They do not email. Research published in 2025 found that 80% of callers will not leave a message, and 85% will not attempt a second call. They simply order from somewhere else.</p>
+<p>If your business misses just 20 calls per week, a conservative estimate for any restaurant that gets busy, and the average order value on those calls is $80, you are losing around $1,600 per week. That is close to <strong>$7,000 a month</strong>. Every month. Silently.</p>
+<p>Most of those callers do not leave a voicemail. They do not email. Most will not try a second time either. They simply order from somewhere else.</p>
 <p>For independent restaurants already navigating thin margins, rising food costs, and ongoing staffing pressure, this is not a minor inconvenience. It is a structural revenue problem.</p>
 <h2>How TalkMate Fixes It</h2>
 <p>TalkMate is an AI receptionist built specifically for Australian businesses. It answers every call in under two seconds, takes orders, answers common questions, offers extras and keeps a record of everything, 24 hours a day, seven days a week, with no equipment to buy.</p>
@@ -70,10 +70,10 @@ export const posts: BlogPost[] = [
 <p>The average annual salary for a receptionist in Australia in 2026 is approximately \$55,000 to \$65,000. Add 11% superannuation, annual leave entitlements, sick leave, and the hidden cost of recruitment and onboarding, and the true cost of a single full-time receptionist is closer to <strong>\$70,000 to \$80,000 per year</strong>.</p>
 <p>For that investment, you get:<br/>- Coverage from roughly 9am to 5pm, Monday to Friday<br/>- Zero coverage on weekends and public holidays<br/>- No coverage when they're sick, on leave, or on their lunch break<br/>- Human error on messages, bookings, and customer details<br/>- A single point of failure when call volumes spike</p>
 <p>And critically: <strong>no coverage during the exact windows when most customers are trying to reach you.</strong></p>
-<p>Research consistently shows that the peak call periods for Australian small businesses are 7–9am (before many staff arrive), 12–2pm (when people are on lunch and making personal calls), and 6–10pm (after work, when customers are relaxed and ready to book or enquire). A receptionist covers none of these.</p>
+<p>For most Australian small businesses the busiest call times are 7 to 9am (before many staff arrive), 12 to 2pm (when people are on lunch and making personal calls), and 6 to 10pm (after work, when customers are relaxed and ready to book or enquire). A receptionist covers none of these.</p>
 <h2>What an AI Phone Agent Costs</h2>
 <p>TalkMate starts at \$97 per month, which is \$1,164 per year.</p>
-<p>For that, you get:<br/>- 100% of calls answered in under 2 seconds<br/>- Coverage 24 hours a day, 7 days a week, 365 days a year<br/>- No sick days, no leave, no super, no recruitment costs<br/>- Consistent, trained responses to every caller every time<br/>- A record of every call, enquiry and booking<br/>- Puts the call through to a real person when needed</p>
+<p>For that, you get:<br/>- Every call answered straight away<br/>- Coverage 24 hours a day, 7 days a week, 365 days a year<br/>- No sick days, no leave, no super, no recruitment costs<br/>- Consistent, trained responses to every caller every time<br/>- A record of every call, enquiry and booking<br/>- Puts the call through to a real person when needed</p>
 <p>The difference is not subtle. It is <strong>\$68,000 to \$78,000 per year</strong>, and that is before you account for the revenue recovered from calls that would otherwise go unanswered.</p>
 <h2>The After-Hours Revenue Argument</h2>
 <p>Here is what most business owners miss when they run this comparison.</p>

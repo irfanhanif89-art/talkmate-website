@@ -25,13 +25,22 @@ const STATUS_LABEL: Record<Service['status'], { bg: string; color: string; label
 // Fallback uses an empty timestamp so server-rendered HTML matches the
 // initial client render (any new Date() at module load would differ
 // between server and client and trip a hydration mismatch).
+// The portal reports 'outage'; this page calls it 'down'. Unknown values
+// used to fall through to 'operational', so an outage never showed.
+function toStatus(v: unknown): Service['status'] {
+  if (v === 'outage' || v === 'down') return 'down'
+  if (v === 'degraded') return 'degraded'
+  if (v === 'operational') return 'operational'
+  return 'degraded'
+}
+
 const FALLBACK: StatusPayload = {
   overall: 'operational',
   updatedAt: '',
   services: [
     { name: 'AI Receptionist', description: 'Inbound AI receptionist answering and call handling', status: 'operational', lastCheck: '' },
-    { name: 'Client Portal', description: 'app.talkmate.com.au — dashboard, settings, billing', status: 'operational', lastCheck: '' },
-    { name: 'Billing (Stripe)', description: 'Subscriptions, payments, partner payouts', status: 'operational', lastCheck: '' },
+    { name: 'Client Portal', description: 'app.talkmate.com.au: dashboard, settings, billing', status: 'operational', lastCheck: '' },
+    { name: 'Billing', description: 'Subscriptions, payments, partner payouts', status: 'operational', lastCheck: '' },
   ],
   incidents: [],
 }
@@ -53,24 +62,24 @@ export default function StatusPage() {
         const checkNames: Record<string, string> = {
           database: 'Database',
           voice_agent: 'AI Receptionist',
-          billing: 'Billing (Stripe)',
+          billing: 'Billing',
           portal: 'Client Portal',
         }
         const services: Service[] = Object.entries(json.checks ?? {}).map(([key, val]: [string, unknown]) => ({
           name: checkNames[key] ?? key,
           description: '',
-          status: (['operational','degraded','down'].includes((val as Record<string,string>).status)
-            ? (val as Record<string,string>).status
-            : 'operational') as Service['status'],
+          status: toStatus((val as Record<string,string>).status),
           lastCheck: json.timestamp ?? now,
         }))
-        const overall = (['operational','degraded','down'].includes(json.status) ? json.status : 'operational') as Service['status']
+        const overall = toStatus(json.status)
         if (mounted) setData({ overall, services, incidents: [], updatedAt: json.timestamp ?? now })
       } catch {
+        // Could not reach the status check: never claim all is well.
         if (mounted) setData({
           ...FALLBACK,
+          overall: 'degraded',
           updatedAt: now,
-          services: FALLBACK.services.map(s => ({ ...s, lastCheck: now })),
+          services: FALLBACK.services.map(s => ({ ...s, status: 'degraded', description: 'Status check unavailable right now', lastCheck: now })),
         })
       }
     }

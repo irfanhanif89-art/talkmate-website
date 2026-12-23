@@ -53,7 +53,7 @@ export default function PortalPreview() {
               {[
                 ['+61 412 ••• 234', 'Order Taken', '$54.50', '#22C55E'],
                 ['+61 433 ••• 891', 'Booking Made', '$120', '#22C55E'],
-                ['+61 401 ••• 008', 'FAQ Answered', '—', '#4A9FE8'],
+                ['+61 401 ••• 008', 'FAQ Answered', 'Answered', '#4A9FE8'],
               ].map(([phone, outcome, value, color], i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderTop: i > 0 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
                   <div style={{ width: 30, height: 30, borderRadius: 8, background: 'rgba(34,197,94,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

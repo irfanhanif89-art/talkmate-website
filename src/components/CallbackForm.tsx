@@ -62,7 +62,7 @@ export default function CallbackForm() {
                 <Check size={24} color="var(--green)" />
               </div>
               <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink)', marginBottom: 6 }}>Calling you now</div>
-              <div style={{ fontSize: 13, color: 'rgba(27,36,51,0.76)' }}>Watch your phone — TalkMate dials in about 30 seconds.</div>
+              <div style={{ fontSize: 13, color: 'rgba(27,36,51,0.76)' }}>Watch your phone. TalkMate dials in about 30 seconds.</div>
             </div>
           ) : (
             <form onSubmit={submit} style={{

@@ -461,7 +461,7 @@ export default function HomePage() {
                 <div className="trust-x" aria-hidden="true">✕</div>
                 <div>
                   <h4>We won&apos;t lock you into a contract.</h4>
-                  <p>Pay month to month. Try it free for 14 days first, then cancel anytime in the app. No awkward phone call needed.</p>
+                  <p>Pay month to month. Try it free for 14 days first, then cancel anytime in your portal. No awkward phone call needed.</p>
                 </div>
               </div>
               <div className="trust-row-item">
