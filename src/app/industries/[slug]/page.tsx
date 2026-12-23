@@ -34,7 +34,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
     <>
       <PageHero
         eyebrow={ind.hero.eyebrow}
-        title={<><span>{ind.emoji}</span> {ind.hero.title}</>}
+        title={<>{ind.hero.title} <span style={{ color: 'var(--orange)' }}>{ind.hero.accent}</span></>}
         sub={ind.hero.sub}
         primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
@@ -73,15 +73,15 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(280px, 480px)', gap: 40, alignItems: 'flex-start' }} className="ind-grid">
             <style>{`@media (max-width: 900px) { .ind-grid { grid-template-columns: 1fr !important; } }`}</style>
             <div>
-              <div className="section-eyebrow">What TalkMate handles</div>
+              <div className="section-eyebrow">What it does for you</div>
               <h2 style={{ fontSize: 32, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 22 }}>
-                Specifically for <span style={{ color: 'var(--orange)' }}>{ind.name.toLowerCase()}</span>.
+                Everything it takes <span style={{ color: 'var(--orange)' }}>off your plate</span>.
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {ind.handles.map(h => (
-                  <div key={h} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 14, color: 'rgba(27,36,51,0.88)', lineHeight: 1.5 }}>
-                    <Check size={16} color="var(--green)" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span>{h}</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {ind.handles.map(([lead, rest]) => (
+                  <div key={lead} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.55 }}>
+                    <Check size={17} color="var(--green)" style={{ flexShrink: 0, marginTop: 3 }} />
+                    <span><b style={{ color: 'var(--ink)' }}>{lead}</b> <span style={{ color: 'rgba(27,36,51,0.68)' }}>{rest}</span></span>
                   </div>
                 ))}
               </div>
@@ -149,8 +149,8 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       )}
 
       <FinalCTA
-        heading={<>{ind.name}, ready to <span className="orange">stop missing calls</span>?</>}
-        sub={`Book a 20-minute setup call. We'll show you exactly how TalkMate handles ${ind.name.toLowerCase()} calls, then you try it free for 14 days.`}
+        heading={<>Ready for <span className="orange">a second you</span>?</>}
+        sub={`We set TalkMate up for your ${ind.name.toLowerCase()} business within 24 hours. Then you try it free for 14 days, no card needed.`}
         primary="Book your free 14-day trial"
         primaryHref="/trial"
       />

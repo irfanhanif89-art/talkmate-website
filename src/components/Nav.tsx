@@ -13,14 +13,14 @@ interface NavLinkItem {
 }
 
 const INDUSTRY_LINKS: NavLinkItem[] = [
-  { href: '/industries/restaurants', label: 'Restaurants & Takeaway' },
+  { href: '/industries/trades', label: 'Trades & Services' },
   { href: '/industries/towing', label: 'Towing & Transport' },
   { href: '/industries/real-estate', label: 'Real Estate' },
-  { href: '/industries/trades', label: 'Trades & Services' },
   { href: '/industries/healthcare', label: 'Healthcare & Clinics' },
   { href: '/industries/ndis', label: 'NDIS Providers' },
-  { href: '/industries/retail', label: 'Retail' },
   { href: '/industries/professional-services', label: 'Professional Services' },
+  { href: '/industries/restaurants', label: 'Restaurants & Takeaway' },
+  { href: '/industries/retail', label: 'Retail' },
   { href: '/industries', label: 'View all industries' },
 ]
 

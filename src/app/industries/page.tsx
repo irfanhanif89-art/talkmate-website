@@ -13,7 +13,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title={<>Built for the businesses <span style={{ color: 'var(--orange)' }}>Australians ring every day</span>.</>}
-        sub="Eight industries, each set up to know the words your customers use, how your jobs work and the curly questions that come up in your line of work."
+        sub="Every industry has its own words, its own jobs and its own curly questions. We set TalkMate up to know yours, so every caller feels like they've reached your business."
       />
 
       <section style={{ background: 'var(--light)' }}>
@@ -26,7 +26,6 @@ export default function IndustriesPage() {
                 transition: 'all 0.18s',
                 display: 'block',
               }} className="industry-card">
-                <div style={{ fontSize: 30, marginBottom: 12 }}>{i.emoji}</div>
                 <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>{i.name}</h3>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, marginBottom: 14 }}>{i.tagline}</p>
                 <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--orange)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -41,7 +40,7 @@ export default function IndustriesPage() {
 
       <FinalCTA
         heading={<>Don&apos;t see your industry? <span className="orange">We probably handle it anyway.</span></>}
-        sub="We teach TalkMate how your business works when we set it up. Book a 20-minute setup call and we'll show you exactly how it would work for you."
+        sub="We teach TalkMate how your business works when we set it up, usually within 24 hours. Then you try it free for 14 days, no card needed."
         primary="Book your free 14-day trial"
         primaryHref="/trial"
       />
