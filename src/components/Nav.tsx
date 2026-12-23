@@ -16,6 +16,7 @@ const INDUSTRY_LINKS: NavLinkItem[] = [
   { href: '/industries/trades', label: 'Trades & Services' },
   { href: '/industries/towing', label: 'Towing & Transport' },
   { href: '/industries/real-estate', label: 'Real Estate' },
+  { href: '/industries/property-management', label: 'Property Management' },
   { href: '/industries/healthcare', label: 'Healthcare & Clinics' },
   { href: '/industries/ndis', label: 'NDIS Providers' },
   { href: '/industries/professional-services', label: 'Professional Services' },

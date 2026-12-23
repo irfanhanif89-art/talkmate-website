@@ -58,6 +58,15 @@ export const INDUSTRY_CRM: Record<string, { intro: string; useCases: string[] }>
       "Each customer's address saved, so return visits are easy",
     ],
   },
+  property_management: {
+    intro: 'Every caller is saved as a tenant, an owner or a prospective renter, with their property address, so you always know who is ringing about what.',
+    useCases: [
+      'Every repair request saved against the property, so you can see what keeps breaking',
+      'Urgent repairs marked and put at the top of your list in the app',
+      'A list of everyone who asked about a rental, ready to follow up',
+      'Landlords asking about management saved as leads, so none slip through',
+    ],
+  },
   healthcare: {
     intro: "Every patient call is saved with what was booked and any follow-up needed. Patients who haven't been in for a while are flagged so you can reach out.",
     useCases: [
@@ -184,6 +193,34 @@ export const INDUSTRIES: IndustryDef[] = [
         { from: 'agent', text: "Of course. What's the address, and when are you hoping to sell?" },
         { from: 'caller', text: '14 Norfolk Avenue. Probably in the next three months.' },
         { from: 'agent', text: "You're booked in for an appraisal Thursday at 4pm. I'm texting you the details now.", orange: true },
+      ],
+    },
+  },
+  {
+    slug: 'property-management',
+    name: 'Property Management',
+    tagline: 'Repairs logged. Rental enquiries answered. Your phone stays quiet.',
+    hero: {
+      eyebrow: 'Property Management',
+      title: 'You look after the properties.',
+      accent: 'TalkMate handles the calls.',
+      sub: "Tenants ring about repairs, people ring about rentals and owners ring with questions, usually while you're at an inspection. TalkMate answers every one, writes down the details and sends you a summary, so nothing waits until you're back at your desk.",
+    },
+    handles: [
+      ['Takes repair requests from tenants.', 'The address, what is broken and how bad it is, written down for you. No more chasing tenants for the details.'],
+      ['Flags the urgent ones.', 'No hot water, a burst pipe or a door that will not lock goes to the top of your list, not the bottom of your voicemail.'],
+      ['Answers rental enquiries.', 'Tells people what is available and the inspection times, and takes their details so you can follow up.'],
+      ['Takes landlord enquiries.', 'Owners asking about management or switching agents are noted with their property and number, ready for you to call back.'],
+      ['Passes on owner messages.', 'Questions about rent, statements or a repair are taken down properly, not lost on a sticky note.'],
+      ["Answers when you can't.", 'During inspections, at the routine check you are halfway through and after hours. No tenant or owner ends up on voicemail.'],
+    ],
+    demo: {
+      business: 'Example: property management office',
+      bubbles: [
+        { from: 'caller', text: "Hi, I rent 3/18 Beach Road. The hot water stopped working this morning." },
+        { from: 'agent', text: "Sorry to hear that. Is there no hot water at all, or is it just lukewarm?" },
+        { from: 'caller', text: 'None at all. The heater is making a clicking noise.' },
+        { from: 'agent', text: "Thanks. I've marked this as urgent and passed it to your property manager. They'll be in touch about getting someone out.", orange: true },
       ],
     },
   },

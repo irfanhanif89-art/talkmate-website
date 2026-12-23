@@ -517,6 +517,11 @@ export function getReceptionist(slug: string): Receptionist | undefined {
 
 // Map an industry slug (as used in /industries/[slug]) to the matching
 // receptionist. Used by the avatar card injected onto each industry page.
+// Industries that share another industry's receptionist. Charlotte already
+// handles rental enquiries, so she covers property management too.
+const RECEPTIONIST_ALIASES: Record<string, string> = { 'property-management': 'real-estate' }
+
 export function receptionistForIndustry(industrySlug: string): Receptionist | undefined {
-  return RECEPTIONISTS.find(r => r.industrySlug === industrySlug)
+  const slug = RECEPTIONIST_ALIASES[industrySlug] ?? industrySlug
+  return RECEPTIONISTS.find(r => r.industrySlug === slug)
 }
