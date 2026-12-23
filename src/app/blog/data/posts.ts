@@ -35,7 +35,7 @@ export const posts: BlogPost[] = [
 <p>TalkMate is an AI receptionist built specifically for Australian businesses. It answers every call in under two seconds, takes orders, answers common questions, offers extras and keeps a record of everything, 24 hours a day, seven days a week, with no equipment to buy.</p>
 <p><strong>The process works in three steps:</strong></p>
 <p><strong>1.</strong> A customer calls your restaurant's existing phone number.</p>
-<p><strong>2.</strong> TalkMate answers in under 2 seconds, greets them in a natural Australian voice, and handles the conversation, whether that is placing an order, checking trading hours, asking about allergens, or enquiring about a booking.</p>
+<p><strong>2.</strong> TalkMate answers straight away, greets them in a natural Australian voice, and handles the conversation, whether that is placing an order, checking trading hours, asking about allergens, or enquiring about a booking.</p>
 <p><strong>3.</strong> The order is saved for you and you get an alert on your phone straight away. Nothing falls through the cracks.</p>
 <p>TalkMate is not a phone menu or a rigid chatbot. It is an AI receptionist trained on your specific restaurant, your menu, your trading hours, your upsells, and your policies. It handles real, natural conversation, including Australian accents and colloquial expressions. It is up and running within 24 hours of your setup call, works with your existing phone number, and operates on a no lock-in contract basis from $97 per month.</p>
 <h2>How to Get Started</h2>
