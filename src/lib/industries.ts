@@ -1,32 +1,22 @@
-// Industry config — drives the overview page and every /industries/[slug] sub-page.
-// Each entry has the brief's required fields: hero copy, demo conversation,
-// "what TalkMate handles" bullets, Command examples, and a real testimonial
-// where one is available.
+// Industry config: drives the overview page and every /industries/[slug] page.
+// Copy follows the homepage style: the owner's outcome first, then each thing
+// TalkMate does (bold) with what it means for them (grey). No emojis.
 
 export interface IndustryDef {
   slug: string
   name: string
-  emoji: string
   tagline: string
-  hero: { eyebrow: string; title: string; sub: string }
-  handles: string[]      // 4-6 use cases
+  hero: { eyebrow: string; title: string; accent: string; sub: string }
+  handles: Array<[string, string]>   // [what it does, what that means for you]
   demo: {
     business: string
     bubbles: Array<{ from: 'caller' | 'agent'; text: string; orange?: boolean }>
-  }
-  command: {
-    intro: string
-    examples: string[]
   }
   testimonial?: {
     quote: string
     name: string
     location: string
     badge: string
-  }
-  crm?: {
-    intro: string
-    useCases: string[]
   }
 }
 
@@ -51,12 +41,12 @@ export const INDUSTRY_CRM: Record<string, { intro: string; useCases: string[] }>
     ],
   },
   real_estate: {
-    intro: "Every enquiry is saved with the buyer's budget, whether they're pre-approved and the suburbs they want. Follow every buyer from first call to settlement.",
+    intro: 'Every caller is saved with what they want: sellers with their address and timeline, buyers with their budget and pre-approval.',
     useCases: [
-      'Every enquiry call saved as a buyer, with their budget and pre-approval noted',
+      'Every appraisal request saved with the address and when they want to sell',
       'A list of pre-approved buyers, the ones to call back first',
-      'Once an inspection is booked, the buyer moves to "Inspection booked" for you',
-      'A list of buyers nobody has spoken to in 2 weeks, so no one slips through',
+      "Private inspection requests kept in one list until you have the owner's OK",
+      'A list of buyers and sellers nobody has spoken to in 2 weeks, so no one slips through',
     ],
   },
   trades: {
@@ -108,179 +98,115 @@ export const INDUSTRY_CRM: Record<string, { intro: string; useCases: string[] }>
 
 export const INDUSTRIES: IndustryDef[] = [
   {
-    slug: 'restaurants',
-    name: 'Restaurants & Takeaway',
-    emoji: '🍔',
-    tagline: 'Stop missing orders during the dinner rush.',
+    slug: 'trades',
+    name: 'Trades & Services',
+    tagline: "Jobs booked while you're on the tools.",
     hero: {
-      eyebrow: 'Restaurants & Takeaway',
-      title: 'Never miss another order. Even on Friday night.',
-      sub: 'TalkMate answers every call straight away, takes the order, offers the sides and texts a confirmation. Your kitchen just keeps cooking.',
+      eyebrow: 'Trades & Services',
+      title: 'You stay on the tools.',
+      accent: 'TalkMate books the jobs.',
+      sub: "It's like having a second you in the office. TalkMate answers every call, spots the emergencies, books the everyday jobs into your calendar and texts the customer, so you never have to down tools to pick up the phone.",
     },
     handles: [
-      'Takes orders with full menu knowledge',
-      'Offers garlic bread, drinks and sides on every call',
-      'Checks you deliver to them and tells them when to expect it',
-      'Texts them their order to confirm',
-      'Answers questions about hours, location and allergies',
-      'Transfers complaints or special requests immediately',
+      ['Answers every call, day or night.', 'No more missed calls from under a house or up a ladder. Every caller gets a real answer, not voicemail.'],
+      ['Spots the emergencies.', 'A burst pipe or no power gets put straight through to you. Everything else gets booked in.'],
+      ['Books jobs straight into your calendar.', "Takes the address, the problem and how urgent it is, then locks in a time you're free."],
+      ['Texts the customer to confirm.', 'They get the booking straight away and a reminder before you turn up. Fewer no-shows.'],
+      ['Sends the invoice and gets you paid.', 'Once the job is done, the invoice goes out with a link to pay.'],
+      ['Sends you a summary of every call.', 'Read it in ten seconds between jobs. Nothing gets lost.'],
     ],
     demo: {
-      business: '🐟 Example: fish & chip shop',
+      business: 'Example: plumbing business',
       bubbles: [
-        { from: 'caller', text: "G'day, can I get one large fish and chips?" },
-        { from: 'agent', text: "No worries. Would you like garlic bread for $4 to go with that?" },
-        { from: 'caller', text: 'Yeah throw it in.' },
-        { from: 'agent', text: "Is the number you're calling from the best one for your confirmation text?", orange: true },
-      ],
-    },
-    command: {
-      intro: 'Change the menu from your phone, no computer needed.',
-      examples: [
-        "Add tonight's special: Barramundi $28",
-        "How many orders today?",
-        "Pause TalkMate, we're closing early",
-        "Yesterday's revenue?",
+        { from: 'caller', text: "There's water leaking out of my hot water system, it's spreading." },
+        { from: 'agent', text: "Sounds urgent. I'll get someone out today. What's the address and best contact number?" },
+        { from: 'caller', text: '12 Banksia Drive, Mermaid Waters. 0412 999 100.' },
+        { from: 'agent', text: "You're booked in for 3pm today. The plumber will text you 30 minutes before arriving.", orange: true },
       ],
     },
   },
   {
     slug: 'towing',
     name: 'Towing & Transport',
-    emoji: '🚛',
     tagline: 'Never miss a breakdown call. Day or night.',
     hero: {
       eyebrow: 'Towing & Transport',
-      title: 'Every stranded driver. Every breakdown. Answered.',
-      sub: 'TalkMate takes down the location, the vehicle and how urgent it is, gives an honest arrival time and texts the job details before the driver hangs up.',
+      title: 'You drive the truck.',
+      accent: 'TalkMate takes the call.',
+      sub: "Breakdowns don't wait for you to pull over. TalkMate answers every call, takes the location, the vehicle and how urgent it is, and texts you the job before the caller hangs up.",
     },
     handles: [
-      "Takes down the location, the car's make and model, and how urgent it is",
-      'Gives an arrival time based on which drivers are free',
-      'Creates the job and texts the details straight away',
-      'Puts safety first: someone stuck on the motorway goes to the front of the queue',
-      'Books scheduled pickups for non-emergency tows',
-      'Puts the call through to you if it needs a person to decide',
+      ['Answers every call, day or night.', 'Including the 2am breakdowns. The caller gets a calm answer, not voicemail.'],
+      ['Takes the details that matter.', 'Exact location, make and model, and whether the car can still be driven.'],
+      ['Puts safety first.', 'Someone stuck on the motorway is told to stay safe and goes to the front of the queue.'],
+      ['Texts you the job straight away.', 'Everything your driver needs, before the caller has hung up.'],
+      ['Books scheduled tows.', 'Non-urgent pickups go straight into your calendar.'],
+      ['Puts the tricky ones through to you.', 'If a call needs a person to decide, it comes straight to your phone.'],
     ],
     demo: {
-      business: '🚛 Hume Towing',
+      business: 'Example: towing company',
       bubbles: [
         { from: 'caller', text: "I've broken down on the M1 northbound, just past Robina." },
-        { from: 'agent', text: "Got it. Are you safe? I'll send a tow now. Can I confirm your name and contact number?" },
-        { from: 'caller', text: "Adam, 0412 555 234." },
-        { from: 'agent', text: 'All booked in. The truck will be there in about 28 minutes, and the driver will text you when he is 5 minutes away.', orange: true },
-      ],
-    },
-    command: {
-      intro: 'Run your jobs from your phone.',
-      examples: [
-        "How many jobs in progress?",
-        "Read me the last 5 calls",
-        "What's tonight's roster?",
-        "Pause TalkMate for 30 minutes",
+        { from: 'agent', text: "Got it. Are you somewhere safe? I'll get a truck to you. Can I confirm your name and number?" },
+        { from: 'caller', text: 'Adam, 0412 555 234.' },
+        { from: 'agent', text: "All booked in, Adam. The driver will text you when they're 5 minutes away.", orange: true },
       ],
     },
     testimonial: {
-      quote: "I was driving at 11pm when a breakdown came in. TalkMate took the whole job, wrote it all down and texted the customer. I just drove to the location.",
+      quote: 'I was driving at 11pm when a breakdown came in. TalkMate took the whole job, wrote it all down and texted the customer. I just drove to the location.',
       name: 'Ben, Hume Towing',
       location: 'Gold Coast',
-      badge: '+$8,100 month 1',
+      badge: 'TalkMate customer',
     },
   },
   {
     slug: 'real-estate',
     name: 'Real Estate',
-    emoji: '🏡',
-    tagline: 'Every buyer looked after. Every inspection booked.',
+    tagline: 'Appraisals booked. Buyers looked after. You just sell.',
     hero: {
       eyebrow: 'Real Estate',
-      title: 'Answers your calls during open homes. Books the inspections for you.',
-      sub: 'Every buyer gets the right questions, every inspection gets booked, and every enquiry is saved in your customer list with all the details.',
+      title: 'You sell the houses.',
+      accent: 'TalkMate handles the calls.',
+      sub: "TalkMate answers while you're at an open home or sitting with a vendor. It books appraisals into your calendar, tells buyers when the next open home is and sends the admin to your assistant, so you spend your day selling.",
     },
     handles: [
-      "Asks buyers their budget and if they're pre-approved",
-      'Books inspections directly into your calendar',
-      'Notes the suburbs they want and when they want to buy',
-      'Answers calls during open homes when you can\'t',
-      'Texts them the inspection details',
-      'Notes where they found you, how keen they are, and anything to follow up',
+      ['Books appraisals into your calendar.', 'Takes the address, when they want to sell and how ready they are. You turn up to a warm lead.'],
+      ['Tells buyers the open home times.', 'And texts them the details, so they actually turn up.'],
+      ['Takes private inspection requests.', "Never books them without you. You check with the owner first, then call the buyer back."],
+      ['Asks buyers the right questions.', 'Budget, pre-approval, suburbs and timeline, so you know who to call back first.'],
+      ['Sends the admin to your assistant.', 'Paperwork and contract questions go to the right person in your office, not your mobile.'],
+      ["Answers when you can't.", 'During open homes, auctions and after hours. No seller or buyer ends up on voicemail.'],
     ],
     demo: {
-      business: '🏡 Example: real estate agency',
+      business: 'Example: real estate agency',
       bubbles: [
-        { from: 'caller', text: 'Hi, I saw the listing on Norfolk Avenue, can I book an inspection?' },
-        { from: 'agent', text: 'Sure. Are you pre-approved, and what budget range?' },
-        { from: 'caller', text: 'Yes, pre-approved up to $1.2M.' },
-        { from: 'agent', text: "You're booked in for Saturday at 11am. I'm texting you the details now.", orange: true },
-      ],
-    },
-    command: {
-      intro: 'Ask about your buyers without opening a computer.',
-      examples: [
-        'How many buyer enquiries this week?',
-        'Read me Saturday\'s inspections',
-        'Send Norfolk Ave details to the last caller',
-        'Where are most of my enquiries coming from this month?',
-      ],
-    },
-  },
-  {
-    slug: 'trades',
-    name: 'Trades & Services',
-    emoji: '🔧',
-    tagline: 'Same-day jobs booked while you\'re on the tools.',
-    hero: {
-      eyebrow: 'Trades & Services',
-      title: 'Spots the emergencies. Puts them straight through to you.',
-      sub: 'TalkMate works out how urgent the call is, books the everyday jobs, takes the address and locks in a callback before the customer hangs up.',
-    },
-    handles: [
-      "Works out if it's an emergency, a booking or a quote",
-      "Books same-day jobs when you're free",
-      'Takes down the address, the problem and how urgent it is',
-      'Texts them the callback or arrival time',
-      'Puts real emergencies (burst pipe, no power) straight through',
-      'Saves photos and notes when the customer texts them in',
-    ],
-    demo: {
-      business: '🔧 Example: plumbing business',
-      bubbles: [
-        { from: 'caller', text: "There's water leaking out of my hot water system, it's spreading." },
-        { from: 'agent', text: "Sounds urgent. I'll get someone out today. Address and best contact number?" },
-        { from: 'caller', text: '12 Banksia Drive, Mermaid Waters. 0412 999 100.' },
-        { from: 'agent', text: "You're booked in for 3pm today. The plumber will text you 30 minutes before he arrives.", orange: true },
-      ],
-    },
-    command: {
-      intro: 'Run jobs and quotes from your ute.',
-      examples: [
-        'How many emergency jobs today?',
-        'Send quote to Mike for $850',
-        "What's my Friday looking like?",
-        "Pause TalkMate, I'm on a job",
+        { from: 'caller', text: "Hi, we're thinking of selling our place. Can someone come and value it?" },
+        { from: 'agent', text: "Of course. What's the address, and when are you hoping to sell?" },
+        { from: 'caller', text: '14 Norfolk Avenue. Probably in the next three months.' },
+        { from: 'agent', text: "You're booked in for an appraisal Thursday at 4pm. I'm texting you the details now.", orange: true },
       ],
     },
   },
   {
     slug: 'healthcare',
     name: 'Healthcare & Clinics',
-    emoji: '🏥',
     tagline: 'Every patient call answered with care.',
     hero: {
       eyebrow: 'Healthcare & Clinics',
-      title: 'Books appointments. Answers questions. With care.',
-      sub: 'TalkMate books new appointments, answers common questions and takes script requests. Medical questions always go straight to your team.',
+      title: 'You look after the patients.',
+      accent: 'TalkMate looks after the phone.',
+      sub: 'Your front desk is flat out. TalkMate answers every call, books appointments when your practitioners are free, answers the common questions and texts reminders. Anything medical goes straight to your team.',
     },
     handles: [
-      'Books appointments when your practitioners are free',
-      'Answers questions about hours, parking and health funds',
-      "Takes down the patient's name, number and what they're coming in for",
-      'Puts medical questions straight through to your team',
-      'Texts appointment confirmations and reminders',
-      'Handles cancellations and reschedules respectfully',
+      ['Books appointments.', "Into the gaps in your practitioners' calendars, without putting anyone on hold."],
+      ['Answers the common questions.', 'Hours, parking, health funds and what to bring. Your team stops repeating themselves.'],
+      ['Texts confirmations and reminders.', 'Patients get a reminder before their appointment. Fewer no-shows, fewer empty chairs.'],
+      ['Handles cancellations and reschedules.', 'Politely, and frees up the slot for someone else.'],
+      ['Sends medical questions to your team.', 'TalkMate never gives medical advice. Those calls go straight to a person.'],
+      ['Gets new patients ready.', "Takes their name, number and what they're coming in for, before they walk in the door."],
     ],
     demo: {
-      business: '🏥 Example: medical clinic',
+      business: 'Example: medical clinic',
       bubbles: [
         { from: 'caller', text: "Hi, I'd like to book an appointment with Dr Patel." },
         { from: 'agent', text: 'Sure. Is this for a routine review or something specific?' },
@@ -288,124 +214,116 @@ export const INDUSTRIES: IndustryDef[] = [
         { from: 'agent', text: "You're booked in Tuesday at 2:30pm with Dr Patel. I'm texting you a confirmation now.", orange: true },
       ],
     },
-    command: {
-      intro: 'Manage the schedule without leaving reception.',
-      examples: [
-        "How many appointments today?",
-        'Send today\'s reminder list',
-        "What's tomorrow's first appointment?",
-        'Pause new bookings until 3pm',
-      ],
-    },
   },
   {
     slug: 'ndis',
     name: 'NDIS Providers',
-    emoji: '💚',
-    tagline: 'Caring call handling that follows the rules.',
+    tagline: 'Calm, caring call handling that follows the rules.',
     hero: {
       eyebrow: 'NDIS Providers',
-      title: 'Caring. By the book. Always there.',
-      sub: 'Participants and support coordinators get a calm, professional answer on every call, with a full record of every conversation.',
+      title: 'You support participants.',
+      accent: 'TalkMate handles the calls.',
+      sub: 'Participants and support coordinators get a calm, caring answer on every call, and you get a full record of every conversation. Anything sensitive goes straight to a coordinator.',
     },
     handles: [
-      'Takes new participant enquiries with care',
-      'Support coordinator scheduling and follow-ups',
-      'Notes their plan goals and the supports they want',
-      'Asks before recording any call',
-      'Confirmation texts written in plain, simple language',
-      'Transfers any complex or sensitive matter to a coordinator',
+      ['Takes new participant enquiries with care.', "Notes their plan type, their goals and the supports they're after."],
+      ['Looks after support coordinators.', 'Takes their requests and books follow-ups, so they keep referring to you.'],
+      ['Asks before recording.', 'Every caller is asked first, to keep you on the right side of the rules.'],
+      ['Texts in plain, simple language.', 'Easy-to-read confirmations that everyone can understand.'],
+      ['Sends sensitive calls to a person.', 'Anything complex or sensitive goes straight to a coordinator.'],
+      ['Keeps a record of every call.', "Each participant's history stays together in one place."],
     ],
     demo: {
-      business: '💚 Example: NDIS provider',
+      business: 'Example: NDIS provider',
       bubbles: [
         { from: 'caller', text: "Hi, I'd like to ask about getting some support hours for my son." },
-        { from: 'agent', text: 'Of course. I\'ll arrange a coordinator to call you back. Can I take your name and best contact number?' },
-        { from: 'caller', text: 'Sarah, 0412 444 022. He\'s on a self-managed plan.' },
+        { from: 'agent', text: "Of course. I'll arrange for a coordinator to call you back. Can I take your name and best contact number?" },
+        { from: 'caller', text: "Sarah, 0412 444 022. He's on a self-managed plan." },
         { from: 'agent', text: "Thanks Sarah. A coordinator will call you within 24 hours. I'm texting you a confirmation now.", orange: true },
-      ],
-    },
-    command: {
-      intro: 'Stay on top of every participant interaction.',
-      examples: [
-        "Read me today's intake calls",
-        'How many follow-ups overdue?',
-        'Send the welcome pack to Sarah',
-        "What's our roster gap this week?",
-      ],
-    },
-  },
-  {
-    slug: 'retail',
-    name: 'Retail',
-    emoji: '🛍️',
-    tagline: 'Stock checks, holds and laybys, all handled for you.',
-    hero: {
-      eyebrow: 'Retail',
-      title: 'Stock enquiries answered in seconds.',
-      sub: "TalkMate checks what's in stock, puts items on hold and sorts out layby payments, without pulling your staff off the shop floor.",
-    },
-    handles: [
-      "Checks your stock list while they're on the phone",
-      'Holds items at the counter for 24 hours',
-      'Sets up laybys, sends payment reminders and answers how much is left to pay',
-      'Answers questions about opening hours, location and parking',
-      'Texts them a confirmation of the hold',
-      'Puts price-match and special-order requests through to you',
-    ],
-    demo: {
-      business: '🛍️ Example: retail store',
-      bubbles: [
-        { from: 'caller', text: 'Do you have the linen blazer in size 12?' },
-        { from: 'agent', text: "Yes, we've got two in stock. Want me to put one on hold for you?" },
-        { from: 'caller', text: 'Please. I can come in this afternoon.' },
-        { from: 'agent', text: "It's on hold under your name till 5pm. I'm texting you the details now.", orange: true },
-      ],
-    },
-    command: {
-      intro: 'Quick answers between customers.',
-      examples: [
-        "What's on hold today?",
-        'Send today\'s sales total',
-        'Pause TalkMate during stocktake',
-        'What\'s our top seller this week?',
       ],
     },
   },
   {
     slug: 'professional-services',
     name: 'Professional Services',
-    emoji: '⚖️',
-    tagline: 'Sorts out new enquiries before they reach you.',
+    tagline: 'New enquiries sorted before they reach you.',
     hero: {
       eyebrow: 'Professional Services',
-      title: 'Sorts out new clients before they reach you.',
-      sub: 'TalkMate takes down what they need, how urgent it is and their budget, books a consult in your calendar and sends a confirmation. You stay focused on your existing clients.',
+      title: 'You do the billable work.',
+      accent: 'TalkMate handles the enquiries.',
+      sub: 'TalkMate finds out what each new caller needs, how urgent it is and their budget, books a consult into your calendar and texts them the details. Existing clients get put straight through.',
     },
     handles: [
-      'Asks new clients what they need, how big the job is and how urgent',
-      'Books initial consultations directly into your calendar',
-      'Texts them what to bring and a form to fill in',
-      'Answers questions about fees using your standard rates',
-      'Transfers complex matters or existing-client calls immediately',
-      'Keeps a record of every enquiry for your files and follow-ups',
+      ['Finds out what they need.', 'Type of matter, how big it is and how urgent, before you spend a minute on it.'],
+      ['Books consults into your calendar.', 'First meetings locked in, with no back and forth.'],
+      ['Texts them the details.', 'The booking time and what to bring, so the first meeting starts on time.'],
+      ['Answers fee questions.', 'Using your standard rates, so the time wasters sort themselves out.'],
+      ['Puts existing clients straight through.', 'Your clients always reach you, or you get their message straight away.'],
+      ['Keeps a record of every enquiry.', 'Nothing slips through, and follow-ups are easy.'],
     ],
     demo: {
-      business: '⚖️ Example: law firm',
+      business: 'Example: law firm',
       bubbles: [
         { from: 'caller', text: "I'm looking at buying a property and need help with conveyancing." },
         { from: 'agent', text: 'Sure. Are you the buyer, and have you signed any contracts yet?' },
-        { from: 'caller', text: "Buyer, no contracts signed." },
-        { from: 'agent', text: "You're booked in with Olivia Thursday at 11am for 30 minutes. I'm texting you a short form to fill in.", orange: true },
+        { from: 'caller', text: 'Buyer, no contracts signed.' },
+        { from: 'agent', text: "You're booked in with Olivia on Thursday at 11am. I'm texting you the details and what to bring.", orange: true },
       ],
     },
-    command: {
-      intro: 'Run your practice from your phone between meetings.',
-      examples: [
-        "How many new matters this week?",
-        'Send invoice to Smith & Co for $2,450',
-        "What's tomorrow's diary?",
-        "Pause new bookings, I'm out of the office",
+  },
+  {
+    slug: 'restaurants',
+    name: 'Restaurants & Takeaway',
+    tagline: 'Stop missing orders during the dinner rush.',
+    hero: {
+      eyebrow: 'Restaurants & Takeaway',
+      title: 'You run the kitchen.',
+      accent: 'TalkMate takes the orders.',
+      sub: 'Friday night, the phone is ringing off the hook and nobody is free to grab it. TalkMate answers every call straight away, takes the order, offers the sides and texts a confirmation. Your kitchen just keeps cooking.',
+    },
+    handles: [
+      ['Takes orders off your menu.', 'Every item, every extra and every special, written down right.'],
+      ['Offers the extras.', 'Garlic bread, drinks and sides on every call. Bigger orders without anyone having to ask.'],
+      ['Checks delivery and pickup.', "Tells them if you deliver to their area and when it'll be ready."],
+      ['Texts the order to confirm.', 'Fewer wrong orders and fewer arguments at the counter.'],
+      ['Answers the common questions.', 'Hours, location and allergies, without pulling staff off the pass.'],
+      ['Puts complaints through to you.', 'Anything tricky goes straight to a person.'],
+    ],
+    demo: {
+      business: 'Example: fish and chip shop',
+      bubbles: [
+        { from: 'caller', text: "G'day, can I get one large fish and chips?" },
+        { from: 'agent', text: 'No worries. Would you like garlic bread for $4 to go with that?' },
+        { from: 'caller', text: 'Yeah, throw it in.' },
+        { from: 'agent', text: "Is the number you're calling from the best one for your confirmation text?", orange: true },
+      ],
+    },
+  },
+  {
+    slug: 'retail',
+    name: 'Retail',
+    tagline: 'Stock questions, holds and laybys, handled from the phone.',
+    hero: {
+      eyebrow: 'Retail',
+      title: 'You look after the shop floor.',
+      accent: 'TalkMate takes the calls.',
+      sub: 'TalkMate answers stock questions, puts items on hold and takes layby requests, so your staff never have to walk away from a paying customer to grab the phone.',
+    },
+    handles: [
+      ['Answers stock questions.', 'From the stock list you give us, or takes the details so you can call them back.'],
+      ['Puts items on hold.', 'Holds it under their name and texts them the details, so they come in.'],
+      ['Takes layby requests.', 'Notes what they want and how they want to pay, ready for you to set up.'],
+      ['Answers the common questions.', 'Opening hours, location and parking, without pulling staff off the floor.'],
+      ['Puts special requests through to you.', 'Price matches and special orders go straight to a person.'],
+      ['Sends you a summary of every call.', "You know who's coming in and what they're after."],
+    ],
+    demo: {
+      business: 'Example: clothing store',
+      bubbles: [
+        { from: 'caller', text: 'Do you have the linen blazer in size 12?' },
+        { from: 'agent', text: "We do. Would you like me to put one on hold for you?" },
+        { from: 'caller', text: 'Please. I can come in this afternoon.' },
+        { from: 'agent', text: "It's on hold under your name until 5pm. I'm texting you the details now.", orange: true },
       ],
     },
   },
