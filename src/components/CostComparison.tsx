@@ -18,7 +18,7 @@ const COST_ROWS: CostRow[] = [
   { label: 'Annual leave loading', human: '$2,500', talkmate: '$0' },
   { label: 'Sick days (avg 9/yr)', human: '$2,250', talkmate: '$0' },
   { label: 'Recruitment cost', human: '$3,000 to $8,000', talkmate: '$0' },
-  { label: 'Total real cost', human: '~$80,000+', talkmate: '$1,188/yr', isTotal: true },
+  { label: 'Total real cost', human: '~$80,000+', talkmate: '$2,970/yr', isTotal: true },
 ]
 
 interface FeatureRow {
@@ -56,14 +56,14 @@ export default function CostComparison() {
             letterSpacing: '-1.2px', lineHeight: 1.1,
             marginBottom: 18, maxWidth: 820, marginLeft: 'auto', marginRight: 'auto',
           }}>
-            Your receptionist costs $1,188 a year. <span style={{ color: 'var(--orange)' }}>Not $80,000.</span>
+            Your receptionist costs $2,970 a year. <span style={{ color: 'var(--orange)' }}>Not $80,000.</span>
           </h2>
           <p style={{
             fontSize: 17, color: '#475569', lineHeight: 1.6,
             maxWidth: 700, margin: '0 auto',
           }}>
             The average Australian receptionist costs over $80,000 per year when you include super, leave, and on-costs.
-            TalkMate starts at $97 a month. Here&apos;s the full breakdown.
+            TalkMate is $297 a month, or $2,970 a year. Here&apos;s the full breakdown.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ export default function CostComparison() {
               fontSize: 16, padding: '15px 28px',
             }}
           >
-            Get your receptionist for $97/mo <ArrowRight size={16} />
+            Get your receptionist for $297/mo <ArrowRight size={16} />
           </Link>
         </div>
       </div>

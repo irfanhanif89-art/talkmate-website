@@ -1,37 +1,30 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, Plus, Sparkles } from 'lucide-react'
+import { Check, Gift } from 'lucide-react'
 import {
-  ADDONS, ALL_ADDONS_MONTHLY, BASE_FEATURES, BASE_MONTHLY, SELECTION_KEY,
-  formatAud, price, totalMonthly, type AddonKey, type BillingCycle,
+  BASE_FEATURES, BASE_MONTHLY, BONUSES, BONUS_TOTAL, SELECTION_KEY,
+  formatAud, price, type BillingCycle,
 } from '@/lib/pricing'
 
 const GUARANTEES = [
   'No setup fee',
   'Set up for you',
   'No lock-in contracts',
-  'Cancel anytime',
+  '14 day money-back',
 ]
 
-// Value ladder (Dec 2026): one base price plus tick-box add-ons, with a live
-// total. Replaces the old Starter / Growth / Pro cards.
+// Offer v3 (30 Dec 2026): one price with the Business Overhaul bonuses
+// listed underneath at their stand-alone prices. No add-on picker: add-ons
+// are only offered once a customer has seen TalkMate work.
 export default function PricingCards() {
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
-  const [picked, setPicked] = useState<AddonKey[]>([])
   const isAnnual = cycle === 'annual'
   const per = isAnnual ? '/year' : '/month'
-  const monthlyTotal = totalMonthly(picked)
-  const total = price(monthlyTotal, cycle)
-  const allPicked = picked.length === ADDONS.length
 
   useEffect(() => {
-    try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify({ addons: picked, cycle })) } catch { /* private mode */ }
-  }, [picked, cycle])
-
-  function toggle(k: AddonKey) {
-    setPicked(p => (p.includes(k) ? p.filter(x => x !== k) : [...p, k]))
-  }
+    try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify({ addons: [], cycle })) } catch { /* private mode */ }
+  }, [cycle])
 
   return (
     <section className="pc" style={{ background: 'var(--light)', color: 'var(--navy)' }}>
@@ -39,10 +32,10 @@ export default function PricingCards() {
       <div className="section-pad" style={{ maxWidth: 1180, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 22 }}>
           <h2 className="section-h dark">
-            Build your price. <span style={{ color: 'var(--orange)' }}>See the total as you go.</span>
+            One price. <span style={{ color: 'var(--orange)' }}>Everything included.</span>
           </h2>
           <p className="section-p dark" style={{ margin: '12px auto 0' }}>
-            Every business gets the AI receptionist for ${BASE_MONTHLY} a month. Tick any extras below and see your total straight away.
+            Your AI receptionist for ${BASE_MONTHLY} a month, plus the Business Overhaul: eight things we do for your business in your first 30 days.
           </p>
         </div>
 
@@ -66,7 +59,7 @@ export default function PricingCards() {
             <div className="pc-base">
               <div className="pc-base-head">
                 <div>
-                  <p className="pc-kicker">Included for everyone</p>
+                  <p className="pc-kicker">Your receptionist</p>
                   <h3>TalkMate AI Receptionist</h3>
                 </div>
                 <div className="pc-price">
@@ -80,56 +73,39 @@ export default function PricingCards() {
               </ul>
             </div>
 
-            <p className="pc-kicker" style={{ margin: '26px 0 12px' }}>Optional add-ons</p>
+            <p className="pc-kicker" style={{ margin: '26px 0 4px' }}>Included: the Business Overhaul</p>
+            <p className="pc-intro">Done for you over your first 30 days. Each one is sold on its own at the price shown.</p>
             <div className="pc-addons">
-              {ADDONS.map(a => {
-                const on = picked.includes(a.key)
-                return (
-                  <button
-                    key={a.key}
-                    type="button"
-                    role="checkbox"
-                    aria-checked={on}
-                    className={`pc-addon${on ? ' on' : ''}`}
-                    onClick={() => toggle(a.key)}
-                  >
-                    <span className="pc-box">{on ? <Check size={14} color="white" /> : <Plus size={14} />}</span>
-                    <span className="pc-addon-body">
-                      <span className="pc-addon-name">{a.name}</span>
-                      <span className="pc-addon-blurb">{a.blurb}</span>
-                    </span>
-                    <span className="pc-addon-price">+${formatAud(price(a.monthly, cycle))}<small>{per}</small></span>
-                  </button>
-                )
-              })}
+              {BONUSES.map(b => (
+                <div key={b.name} className="pc-addon pc-bonus">
+                  <span className="pc-box on"><Gift size={14} color="white" /></span>
+                  <span className="pc-addon-body">
+                    <span className="pc-addon-name">{b.name}</span>
+                    <span className="pc-addon-blurb">{b.what}</span>
+                  </span>
+                  <span className="pc-addon-price">${formatAud(b.price)}</span>
+                </div>
+              ))}
             </div>
-            <p className="pc-note">
-              <Sparkles size={14} color="var(--orange)" /> Take every add-on and DM Setter, which replies to your social media messages, is included free.
-            </p>
           </div>
 
           <aside className="pc-total" aria-live="polite">
-            <p className="pc-kicker">Your total</p>
+            <p className="pc-kicker">What you get</p>
+            <ul className="pc-lines" style={{ borderTop: 'none', paddingTop: 0, marginTop: 10 }}>
+              <li><span>AI Receptionist</span><span>${formatAud(price(BASE_MONTHLY, cycle))}{isAnnual ? '/yr' : '/mo'}</span></li>
+              <li><span>The Business Overhaul (8 bonuses)</span><span>${formatAud(BONUS_TOTAL)}</span></li>
+            </ul>
+            <p className="pc-kicker" style={{ marginTop: 20 }}>You pay</p>
             <div className="pc-total-price">
-              <strong>${formatAud(total)}</strong><span>{per}</span>
+              <strong>${formatAud(price(BASE_MONTHLY, cycle))}</strong><span>{per}</span>
             </div>
             {isAnnual ? (
-              <p className="pc-save">You save ${formatAud(monthlyTotal * 2)} a year</p>
+              <p className="pc-save">You save ${formatAud(BASE_MONTHLY * 2)} a year</p>
             ) : (
-              <p className="pc-sub">or ${formatAud(monthlyTotal * 10)} a year, 2 months free</p>
+              <p className="pc-sub">or ${formatAud(BASE_MONTHLY * 10)} a year, 2 months free</p>
             )}
-            <ul className="pc-lines">
-              <li><span>AI Receptionist</span><span>${formatAud(price(BASE_MONTHLY, cycle))}</span></li>
-              {ADDONS.filter(a => picked.includes(a.key)).map(a => (
-                <li key={a.key}><span>{a.name}</span><span>${formatAud(price(a.monthly, cycle))}</span></li>
-              ))}
-              {allPicked && <li><span>DM Setter</span><span className="pc-free">Free</span></li>}
-            </ul>
             <a href="#start-trial" className="pc-cta">Try it free first →</a>
-            <p className="pc-fine">Prices include GST. No setup fee. Change add-ons anytime in your TalkMate portal.</p>
-            {!allPicked && picked.length > 0 && (
-              <p className="pc-fine">Everything, with DM Setter free: ${formatAud(price(BASE_MONTHLY + ALL_ADDONS_MONTHLY, cycle))}{per}</p>
-            )}
+            <p className="pc-fine">Prices include GST. No setup fee, no lock-in. If it is not for you, ask within 14 days of your first payment and we refund it.</p>
           </aside>
         </div>
       </div>
@@ -167,6 +143,10 @@ const CSS = `
 .pc-addon-blurb{font-size:13px;color:var(--muted);line-height:1.45}
 .pc-addon-price{flex-shrink:0;font-size:16px;font-weight:800;color:var(--navy);white-space:nowrap}
 .pc-addon-price small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.pc-intro{font-size:13px;color:var(--muted);margin:0 0 12px}
+.pc-bonus{cursor:default}
+.pc-bonus:hover{border-color:var(--edge)}
+.pc-box.on{background:var(--orange);border-color:var(--orange)}
 .pc-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--navy);margin:14px 0 0;font-weight:600}
 .pc-total{position:sticky;top:96px;background:var(--navy);color:white;border-radius:18px;padding:26px}
 .pc-total .pc-kicker{color:#F5A47E}

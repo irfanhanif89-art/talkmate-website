@@ -253,7 +253,7 @@ export default function HomePage() {
               <span>Watch: Why I built TalkMate <small>{INTRO_VIDEO_LENGTH}</small></span>
             </a>
 
-            <p className="hero-price-line">Free for 14 days, then from $97 a month. No card needed, no lock-in.</p>
+            <p className="hero-price-line">Free for 14 days, then $297 a month. No card needed, no lock-in.</p>
 
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
@@ -480,18 +480,18 @@ export default function HomePage() {
           <span id="contact" aria-hidden="true" />
           <div className="wrap">
             <p className="section-eyebrow">Pricing</p>
-            <h2 className="section-title">From $97 a month. <span className="accent">Add only what you need.</span></h2>
-            <p className="section-sub">Try it free for 14 days. We set it up for you. Add or remove extras anytime.</p>
+            <h2 className="section-title">$297 a month. <span className="accent">Plus $3,876 of work for your business, included.</span></h2>
+            <p className="section-sub">Your AI receptionist, plus the Business Overhaul: your Google profile, website, reviews and social media done for you in your first 30 days. Try it free for 14 days.</p>
 
             <div className="price-trust-row">
               <span><span className="tk">✓</span> No setup fee</span>
               <span><span className="tk">✓</span> Free 14-day trial</span>
               <span><span className="tk">✓</span> No lock-in contracts</span>
-              <span><span className="tk">✓</span> Cancel anytime</span>
+              <span><span className="tk">✓</span> 14 day money-back</span>
             </div>
 
             <div className="price-simple-ctas">
-              <a className="btn btn-primary" href="/pricing"><span>See pricing and add-ons →</span></a>
+              <a className="btn btn-primary" href="/pricing"><span>See everything included →</span></a>
               <a className="btn btn-secondary" href="/trial">Book your free 14-day trial</a>
             </div>
 
