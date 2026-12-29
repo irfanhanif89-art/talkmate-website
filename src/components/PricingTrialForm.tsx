@@ -59,7 +59,7 @@ export default function PricingTrialForm() {
             <ul className="ptf-trust">
               <li>No card needed to start</li>
               <li>No setup fee, no lock-in</li>
-              <li>From $97 a month after the trial, or walk away</li>
+              <li>$297 a month after the trial, or walk away</li>
             </ul>
           </div>
           <form className="ptf-form" onSubmit={submit}>

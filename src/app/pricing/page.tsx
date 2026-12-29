@@ -3,14 +3,15 @@ import PricingCards from '@/components/PricingCards'
 import PricingTrialForm from '@/components/PricingTrialForm'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta('/pricing', 'Pricing: from $97 a month · TalkMate', 'The TalkMate AI receptionist is $97 a month, GST included. Add only the extras you need, like booking, call routing or invoicing. No setup fee and no lock-in.')
+export const metadata = pageMeta('/pricing', 'Pricing: $297 a month · TalkMate', 'The TalkMate AI receptionist is $297 a month, GST included, with the Business Overhaul: your Google profile, website, reviews and social media done for you. No setup fee and no lock-in.')
 
 const FAQS = [
-  { q: 'Is there a limit on how many calls I get?', a: 'TalkMate comfortably covers the calls a normal small business gets. It answers 2 calls at once, or up to 8 with Busy Line Boost. If you expect very high call volumes, tell us on your setup call. No surprise bills.' },
+  { q: 'Is there a limit on how many calls I get?', a: '300 answered calls a month are included, which covers a busy tradie. We text you if you reach 250. If you regularly need more, we will talk it through with you first. No surprise bills.' },
   { q: 'Is there a setup fee?', a: 'No. There is no setup fee. We set up your AI receptionist, pick the voice, teach it about your business and help you get started at no extra cost. You just pay the monthly or yearly price.' },
-  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it with the add-ons that suit you, or walk away and pay nothing.' },
-  { q: 'Can I add or remove add-ons later?', a: 'Yes, anytime, in your TalkMate portal. The change happens straight away and you only pay for what you use.' },
-  { q: 'What is included for $97?', a: 'The full AI receptionist: it answers every call 24/7, takes job details, answers common questions, texts people back if you miss their call, chats on your website, replies to customer emails and asks happy customers for a Google review. Add-ons are only for extra jobs like booking into your calendar, putting calls through to your team or sending invoices.' },
+  { q: 'How does the free trial work?', a: 'We set it all up for free, then you use it on your real calls for 14 days. No card needed. At the end, keep it for $297 a month, or walk away and pay nothing.' },
+  { q: 'What is the Business Overhaul?', a: 'Eight things we do for your business in your first 30 days, included in your price: setup, website chat, missed call and quote follow-up, review booster, a Google profile makeover, a website and local SEO fix pack, a social media makeover and an offer and price review. Each one is sold on its own at the price shown. We do the work; we never promise a ranking.' },
+  { q: 'What if it is not for me?', a: 'Ask within 14 days of your first payment and we refund it in full. No lock-in, and you keep your own number the whole time.' },
+  { q: 'What is included for $297?', a: 'The full AI receptionist: it answers every call 24/7, takes job details, answers common questions, texts people back if you miss their call, chats on your website, replies to customer emails and asks happy customers for a Google review. Plus the eight Business Overhaul bonuses.' },
 ]
 
 export default function PricingPage() {
@@ -18,7 +19,7 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title={<>From $97 a month. <span style={{ color: 'var(--orange)' }}>Add only what you need.</span></>}
+        title={<>$297 a month. <span style={{ color: 'var(--orange)' }}>Everything included.</span></>}
         sub="Try it free for 14 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
         primary={{ label: 'Book your free 14-day trial', href: '#start-trial' }}
       />
