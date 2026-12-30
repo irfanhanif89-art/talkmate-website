@@ -1,6 +1,8 @@
 import PageHero from '@/components/PageHero'
 
-// Full Privacy Policy v3.1-2026-06. Source of truth: portal lib/legal-docs.ts —
+// Full Privacy Policy v3.2-2026-12 (website). v3.2 adds section 5, connected
+// calendars (Google API Limited Use disclosure). Portal lib/legal-docs.ts is still v3.1.
+// Previous header: v3.1-2026-06. Source of truth: portal lib/legal-docs.ts —
 // the same text clients sign during onboarding. Keep these two in sync.
 // v3.1 adds: mobile-application data (push tokens / device type), in-app
 // account deletion with a 30-day purge, social-account revocation, and Expo
@@ -8,7 +10,7 @@ import PageHero from '@/components/PageHero'
 
 export const metadata = {
   title: 'Privacy Policy · TalkMate',
-  description: 'How TalkMate collects, uses, and protects your data across our website, portal, and mobile apps. Privacy Act 1988 (Cth) compliant. Version 3.1, June 2026.',
+  description: 'How TalkMate collects, uses, and protects your data across our website, portal, and mobile apps. Privacy Act 1988 (Cth) compliant. Version 3.2, December 2026.',
 }
 
 const SECTIONS: Array<{ heading: string; body: string }> = [
@@ -29,31 +31,35 @@ const SECTIONS: Array<{ heading: string; body: string }> = [
     body: '4.1 Where your subscription plan includes Social DM Nurture and you have connected your Instagram Business Account or Facebook Business Page, TalkMate receives and stores direct message conversations sent to those accounts.\n4.2 Data collected from social media messages may include: the sender\'s Meta user ID, name, username or handle, profile picture URL, message content, media attachments, and message timestamps.\n4.3 This data is collected on your behalf and belongs to you. You are the data controller. TalkMate processes it only to provide the Social DM Nurture service.\n4.4 Social media message data is stored on servers located in Australia (Supabase, AWS ap-southeast-2, Sydney).\n4.5 TalkMate uses social message content to generate AI responses to leads on your behalf, to create and update contact records in your TalkMate CRM, and to provide you with conversation analytics in your portal.\n4.6 Social media message data is retained for 12 months from the date of the conversation, then automatically deleted.\n4.7 You may request deletion of your social media message data at any time by contacting hello@talkmate.com.au.\n4.8 You are responsible for ensuring that your use of automated responses via TalkMate\'s Social DM Nurture feature complies with Meta\'s Messaging Platform Policies and any applicable Australian laws regarding automated communications.\n4.9 You may revoke TalkMate\'s access to your social accounts at any time by disconnecting them from your portal settings or from within Meta\'s own app settings. On disconnection TalkMate immediately stops receiving new messages from those accounts.',
   },
   {
-    heading: '5. How we use your information',
-    body: '5.1 To provide and improve the TalkMate service.\n5.2 To process your subscription payments.\n5.3 To send you service-related communications including usage alerts and product updates.\n5.4 To provide customer support.',
+    heading: '5. Connected calendars (Google Calendar and Microsoft Outlook)',
+    body: '5.1 If you use the Scheduler add-on, you can choose to connect your Google Calendar or Microsoft Outlook calendar. You connect it yourself from the Scheduler settings in the portal, and you can disconnect it at any time.\n5.2 What we access: the email address of the calendar account, so we can show you which calendar is connected; the start and end times of events in your main calendar, so the receptionist does not book a job over something already in your diary; and permission to add, change and remove the calendar events TalkMate creates for your bookings.\n5.3 How we use it: only to put your TalkMate bookings into your calendar and keep them up to date, and to check whether a time is free while a caller is booking. We only look at whether a time is busy. We do not read, store or use the titles, descriptions, attendees or locations of your own events.\n5.4 What we store: an access token, encrypted with AES-256-GCM, so we can keep your bookings in sync; the calendar account email; and the ID of each event TalkMate created, so we can update or remove it later. We do not keep a copy of your calendar.\n5.5 We do not sell this data, use it for advertising, use it to train AI models, or transfer it to anyone else, except where needed to provide the calendar sync you asked for, to keep the service secure, or to comply with the law. Our staff do not view your calendar data unless you ask us for help with the connection or the law requires it.\n5.6 Disconnecting: when you disconnect, we delete the stored token straight away and, for Google, ask Google to cancel our access. Events TalkMate already added stay in your calendar until you delete them. You can also remove TalkMate\'s access at any time from your Google Account (myaccount.google.com/permissions) or your Microsoft account settings.\n5.7 TalkMate\'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.',
   },
   {
-    heading: '6. Data storage and security',
-    body: '6.1 All data is stored on servers located in Australia.\n6.2 Data is encrypted in transit using TLS and at rest.\n6.3 Access to your data is restricted to TalkMate staff who need it to provide support.\n6.4 Social media platform access tokens are encrypted using AES-256-GCM encryption and are never logged or exposed in plaintext.',
+    heading: '6. How we use your information',
+    body: '6.1 To provide and improve the TalkMate service.\n6.2 To process your subscription payments.\n6.3 To send you service-related communications including usage alerts and product updates.\n6.4 To provide customer support.',
   },
   {
-    heading: '7. Data retention',
-    body: '7.1 Your account data is retained for the duration of your subscription and deleted within 30 days of account closure on request.\n7.2 Call recordings are retained for 90 days by default. Adjustable in account settings.\n7.3 Contact records and call transcripts are retained for the duration of your subscription.\n7.4 Social media message data is retained for 12 months and then automatically deleted.',
+    heading: '7. Data storage and security',
+    body: '7.1 All data is stored on servers located in Australia.\n7.2 Data is encrypted in transit using TLS and at rest.\n7.3 Access to your data is restricted to TalkMate staff who need it to provide support.\n7.4 Social media platform access tokens are encrypted using AES-256-GCM encryption and are never logged or exposed in plaintext.',
   },
   {
-    heading: '8. Your rights',
-    body: '8.1 You have the right to access the personal information TalkMate holds about you.\n8.2 You have the right to request correction of inaccurate information.\n8.3 You have the right to request deletion of your data subject to legal retention requirements.\n8.4 You can export all your contact data at any time from your portal settings.\n8.5 To exercise these rights contact hello@talkmate.com.au.\n8.6 Account deletion: you can delete your account directly from within the TalkMate mobile app (Settings, then Delete account) or by contacting hello@talkmate.com.au. When you delete your account it is disabled immediately and your personal data is permanently deleted within 30 days, except for limited records we are required to keep to meet legal, tax, or accounting obligations.',
+    heading: '8. Data retention',
+    body: '8.1 Your account data is retained for the duration of your subscription and deleted within 30 days of account closure on request.\n8.2 Call recordings are retained for 90 days by default. Adjustable in account settings.\n8.3 Contact records and call transcripts are retained for the duration of your subscription.\n8.4 Social media message data is retained for 12 months and then automatically deleted.',
   },
   {
-    heading: '9. Third party services',
+    heading: '9. Your rights',
+    body: '9.1 You have the right to access the personal information TalkMate holds about you.\n9.2 You have the right to request correction of inaccurate information.\n9.3 You have the right to request deletion of your data subject to legal retention requirements.\n9.4 You can export all your contact data at any time from your portal settings.\n9.5 To exercise these rights contact hello@talkmate.com.au.\n9.6 Account deletion: you can delete your account directly from within the TalkMate mobile app (Settings, then Delete account) or by contacting hello@talkmate.com.au. When you delete your account it is disabled immediately and your personal data is permanently deleted within 30 days, except for limited records we are required to keep to meet legal, tax, or accounting obligations.',
+  },
+  {
+    heading: '10. Third party services',
     body: 'TalkMate uses the following third party services to provide the platform:\n• Vapi: voice AI infrastructure (USA, data processing agreement in place)\n• ElevenLabs: voice synthesis (USA, data processing agreement in place)\n• Supabase: database hosting (AWS ap-southeast-2, Sydney)\n• Stripe: payment processing (USA, PCI DSS compliant)\n• Vercel: application hosting (USA, data processing agreement in place)\n• Expo: mobile push notification delivery (USA, data processing agreement in place)\n• Twilio: SMS communications (USA, data processing agreement in place)\n• Meta Platforms Inc.: Instagram and Facebook messaging APIs for Social DM Nurture (USA, data processing agreement in place; applies to Social DM Nurture subscribers only)\nEach of these providers is bound by contract to protect your data to a standard comparable to that required under the Australian Privacy Act 1988.',
   },
   {
-    heading: '10. Complaints',
+    heading: '11. Complaints',
     body: 'If you have a privacy concern contact hello@talkmate.com.au. If we cannot resolve your concern you may contact the Office of the Australian Information Commissioner at oaic.gov.au.',
   },
   {
-    heading: '11. Changes to this policy',
+    heading: '12. Changes to this policy',
     body: 'We will notify you of material changes to this policy by email and by notice in your portal. Continued use of the Service after notification constitutes acceptance.',
   },
 ]
@@ -69,7 +75,7 @@ export default function PrivacyPage() {
       <section style={{ background: 'var(--light)' }}>
         <div className="section-pad" style={{ maxWidth: 760, margin: '0 auto', color: 'var(--navy)' }}>
           <article style={{ background: 'white', border: '1px solid var(--edge)', borderRadius: 14, padding: 36 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Version 3.1</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Version 3.2, December 2026</div>
             <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--navy)', marginBottom: 22 }}>TalkMate Privacy Policy</h2>
             {SECTIONS.map(s => (
               <div id={s.heading} key={s.heading} style={{ marginBottom: 22 }}>
