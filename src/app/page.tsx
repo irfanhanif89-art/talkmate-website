@@ -404,6 +404,10 @@ export default function HomePage() {
         <section className="section section--light" id="what-is-talkmate" data-screen-label="03b What is TalkMate">
           <div className="wrap">
             <h2 className="section-title">Why I built TalkMate, <span className="accent">and what it does for you.</span></h2>
+            <div className="founder-badge">
+              <img src="/irfan.jpg" alt="Irfan Hanif, founder of TalkMate" width={64} height={64} loading="lazy" />
+              <div><b>Irfan Hanif</b><span>Founder, Gold Coast</span></div>
+            </div>
             <p className="section-sub wid-video-intro">I&apos;m Irfan, the founder. In 2 minutes: a bit about me, then how TalkMate takes the calls, the bookings and the paperwork off your plate.</p>
             <div className="wid-video">
               <IntroVideo location="home" />
