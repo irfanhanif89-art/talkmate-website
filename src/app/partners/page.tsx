@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata = pageMeta('/partners', 'Partner program · TalkMate', 'Refer Australian businesses to TalkMate or offer it to your own clients, and earn a monthly commission for as long as they stay.')
 
 const STEPS = [
-  { n: '1', title: 'Share your referral link', body: 'Send it by text, WhatsApp or email. We write the message for you, so you don\'t have to.' },
+  { n: '1', title: 'Share your referral link', body: 'Send it by text or email. We write the message for you, so you don\'t have to.' },
   { n: '2', title: 'They sign up and start using it', body: 'You start earning once they have paid for their first month and TalkMate has answered at least 10 of their calls.' },
   { n: '3', title: 'You earn every month', body: '15% of what they pay us, paid into your bank account on the 1st of every month.' },
 ]
