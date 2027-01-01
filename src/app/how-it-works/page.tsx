@@ -25,7 +25,7 @@ export default function HowItWorksPage() {
         eyebrow="How it works"
         title={<>From a ringing phone to <span style={{ color: 'var(--orange)' }}>a booked job</span>, without you lifting a finger.</>}
         sub="TalkMate answers the call, takes the details, sends the customer a text and saves it all for you. Here&apos;s exactly what happens when your phone rings."
-        primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
+        primary={{ label: 'Start for free', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
       <FinalCTA
         heading={<>Book a 20-minute setup call and TalkMate can be <span className="orange">answering your phone within 24 hours</span>.</>}
         sub="No salesperson reading from a script. A real person who listens to how your business works, then sets it all up for you."
-        primary="Book your free 14-day trial"
+        primary="Start for free"
         primaryHref="/trial"
       />
     </>

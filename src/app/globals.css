@@ -166,3 +166,14 @@ h1, h2, .section-h { font-weight: 800; }
   .intro-video-pill small { margin-top: 0; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .intro-video-pill { transition: none; } }
+
+/* Chat bubble (injected by the TalkMate chat widget with inline styles).
+   Keep it smaller and lift it above any bar stuck to the bottom of the screen,
+   so it never sits on top of a button. --tm-sticky-h comes from useStickyOffset. */
+[data-talkmate-widget] > button[aria-label="Open chat"] {
+  width: 54px !important;
+  height: 54px !important;
+  right: 16px !important;
+  bottom: calc(var(--tm-sticky-h, 0px) + 16px) !important;
+  transition: bottom .2s ease;
+}

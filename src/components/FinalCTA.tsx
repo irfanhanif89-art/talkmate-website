@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 // Session 17B -- FinalCTA primary defaults to "Sign Up" pointing at the
 // signup flow on app.talkmate.com.au. Industry slug pages override the
 // primary prop to point somewhere else (e.g. the partner program).
-export default function FinalCTA({ heading, sub, primary = 'Book your free 14-day trial', primaryHref = '/trial', secondary = 'See pricing', secondaryHref = '/pricing' }: {
+export default function FinalCTA({ heading, sub, primary = 'Start for free', primaryHref = '/trial', secondary = 'See pricing', secondaryHref = '/pricing' }: {
   heading?: React.ReactNode
   sub?: React.ReactNode
   primary?: string

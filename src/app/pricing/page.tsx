@@ -1,6 +1,10 @@
 import PageHero from '@/components/PageHero'
 import PricingCards from '@/components/PricingCards'
 import PricingTrialForm from '@/components/PricingTrialForm'
+import NewYearStack from '@/components/NewYearStack'
+
+// Hourly, so the New Year block switches itself off after January.
+export const revalidate = 3600
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta('/pricing', 'Pricing: $297 a month · TalkMate', 'The TalkMate AI receptionist is $297 a month, GST included, with the Business Overhaul: your Google profile, website, reviews and social media done for you. No setup fee and no lock-in.')
@@ -21,8 +25,10 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={<>$297 a month. <span style={{ color: 'var(--orange)' }}>Everything included.</span></>}
         sub="Try it free for 14 days. We set it up for you. Pay yearly and get 2 months free. Prices include GST."
-        primary={{ label: 'Book your free 14-day trial', href: '#start-trial' }}
+        primary={{ label: 'Start for free', href: '#start-trial' }}
       />
+
+      <NewYearStack />
 
       <PricingCards />
 

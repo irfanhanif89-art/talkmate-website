@@ -41,7 +41,7 @@ export default function IndustriesPage() {
       <FinalCTA
         heading={<>Don&apos;t see your industry? <span className="orange">We probably handle it anyway.</span></>}
         sub="We teach TalkMate how your business works when we set it up, usually within 24 hours. Then you try it free for 14 days, no card needed."
-        primary="Book your free 14-day trial"
+        primary="Start for free"
         primaryHref="/trial"
       />
     </>

@@ -73,7 +73,7 @@ export default function FAQPage() {
               Talk to a real person on the Gold Coast. We&apos;ll answer honestly. No sales scripts.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <Link href="/trial" className="btn-orange">Book your free trial</Link>
+              <Link href="/trial" className="btn-orange">Start for free</Link>
               <a href="mailto:hello@talkmate.com.au" className="btn-ghost-light"><Phone size={16} /> Email us</a>
             </div>
           </div>

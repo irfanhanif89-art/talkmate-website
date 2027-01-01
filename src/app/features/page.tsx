@@ -52,7 +52,7 @@ export default function FeaturesPage() {
         eyebrow="Features"
         title={<>Built for every business that <span style={{ color: 'var(--orange)' }}>takes calls</span>.</>}
         sub="Everything here does one job: turn more of your calls into paid work. No fluff."
-        primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
+        primary={{ label: 'Start for free', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
@@ -109,7 +109,7 @@ export default function FeaturesPage() {
       <FinalCTA
         heading={<>See it all <span className="orange">in action</span> on your free 14-day trial.</>}
         sub="A real person sets it up with you and gives you an honest answer on whether TalkMate suits your business."
-        primary="Book your free 14-day trial"
+        primary="Start for free"
         primaryHref="/trial"
       />
     </>

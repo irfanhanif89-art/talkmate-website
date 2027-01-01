@@ -54,7 +54,7 @@ export default function Nav() {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      height: 68, padding: '0 32px',
+      height: 76, padding: '0 clamp(16px, 4vw, 32px)',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       background: 'rgba(247,249,252,0.97)',
       borderBottom: '1px solid rgba(27,36,51,0.07)',
@@ -95,23 +95,33 @@ export default function Nav() {
         >Log in</a>
         <a
           href="/trial"
+          className="nav-cta"
           style={{
-            padding: '9px 22px', fontFamily: 'Outfit, sans-serif',
-            fontSize: 14, fontWeight: 700, color: 'white',
+            padding: '12px 26px', fontFamily: 'Outfit, sans-serif',
+            fontSize: 16, fontWeight: 800, color: 'white',
             background: 'var(--orange)', border: 'none',
-            borderRadius: 9, cursor: 'pointer', textDecoration: 'none',
+            borderRadius: 10, cursor: 'pointer', textDecoration: 'none',
+            boxShadow: '0 8px 20px -8px rgba(232,98,42,0.75)',
           }}
-        >Free trial</a>
+        >Start for free</a>
       </div>
 
-      <button
-        className="lg:hidden"
-        aria-label="Open menu"
-        onClick={() => setMobileOpen(true)}
-        style={{ background: 'transparent', border: 'none', color: 'var(--ink)', cursor: 'pointer', padding: 6 }}
-      >
-        <Menu size={22} />
-      </button>
+      <div className="flex lg:hidden" style={{ alignItems: 'center', gap: 6 }}>
+        <a
+          href="/trial"
+          style={{
+            padding: '10px 16px', fontSize: 14, fontWeight: 800, color: 'white',
+            background: 'var(--orange)', borderRadius: 10, textDecoration: 'none', whiteSpace: 'nowrap',
+          }}
+        >Start for free</a>
+        <button
+          aria-label="Open menu"
+          onClick={() => setMobileOpen(true)}
+          style={{ background: 'transparent', border: 'none', color: 'var(--ink)', cursor: 'pointer', padding: 6 }}
+        >
+          <Menu size={24} />
+        </button>
+      </div>
 
       {mobileOpen && (
         <div className="lg:hidden" style={{ position: 'fixed', inset: 0, background: 'var(--bg)', zIndex: 200, padding: 24, overflowY: 'auto' }}>
@@ -161,7 +171,7 @@ export default function Nav() {
           </nav>
           <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <a href="https://app.talkmate.com.au/login" style={{ padding: '14px 18px', borderRadius: 10, border: '1px solid rgba(27,36,51,0.1)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600, textAlign: 'center', fontSize: 15 }}>Log in</a>
-            <a href="/trial" onClick={() => setMobileOpen(false)} style={{ padding: '14px 18px', borderRadius: 10, background: 'var(--orange)', color: 'white', textDecoration: 'none', fontWeight: 700, textAlign: 'center', fontSize: 15 }}>Free trial</a>
+            <a href="/trial" onClick={() => setMobileOpen(false)} style={{ padding: '14px 18px', borderRadius: 10, background: 'var(--orange)', color: 'white', textDecoration: 'none', fontWeight: 800, textAlign: 'center', fontSize: 16 }}>Start for free</a>
           </div>
         </div>
       )}

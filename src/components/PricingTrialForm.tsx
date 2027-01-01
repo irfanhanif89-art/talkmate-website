@@ -63,7 +63,7 @@ export default function PricingTrialForm() {
             </ul>
           </div>
           <form className="ptf-form" onSubmit={submit}>
-            <h3>Book your free trial</h3>
+            <h3>Start for free</h3>
             <label>Your name<input name="full_name" required autoComplete="name" maxLength={120} /></label>
             <label>Business name<input name="business_name" required autoComplete="organization" maxLength={160} /></label>
             <div className="ptf-row">
