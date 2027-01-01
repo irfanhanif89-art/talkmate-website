@@ -8,6 +8,14 @@ import { DEMO_LINE_TEL, DEMO_LINE_DISPLAY } from '@/lib/demo-line'
 import { track } from '@/lib/track'
 import { useStickyOffset } from '@/lib/use-sticky-offset'
 
+// "Three bad options" section. Keep every line true: the wage matches the
+// cost comparison used elsewhere on the site.
+const BAD_OPTIONS = [
+  { title: 'Let it go to voicemail', body: 'Plenty of callers won\'t leave a message. They hang up and ring the next business on Google. You never even find out the job existed.' },
+  { title: 'Hire a receptionist', body: 'Around $65,000 a year in wages, before super and leave. And they still go home at 5, take holidays and get sick.' },
+  { title: 'Answer it yourself', body: 'Climb down the ladder, take the gloves off and rush the customer in front of you. Then spend your evening ringing people back.' },
+]
+
 const HERO_DOES = [
   'Answers every call, day or night',
   'Books jobs straight into your calendar',
@@ -358,6 +366,38 @@ export default function HomePage() {
             {vapiErr && <p className="demo-err hero-demo-err" role="alert">{vapiErr}</p>}
             <p className="try-it-note">Uses your microphone. No signup, nothing to install.</p>
           </section>
+        </section>
+
+        {/* 03a THREE BAD OPTIONS */}
+        <section className="section section--options" id="options" data-screen-label="03a Three bad options">
+          <div className="wrap">
+            <p className="section-eyebrow">Sound familiar?</p>
+            <h2 className="section-title">Your phone rings on the job. <span className="accent">You&apos;ve got three bad options.</span></h2>
+
+            <div className="opt-grid">
+              {BAD_OPTIONS.map((o, i) => (
+                <div className="opt-card" key={o.title}>
+                  <span className="opt-num" aria-hidden="true">{i + 1}</span>
+                  <span className="opt-x" aria-hidden="true">✕</span>
+                  <h3>{o.title}</h3>
+                  <p>{o.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="opt-four">
+              <span className="opt-tick" aria-hidden="true">✓</span>
+              <div className="opt-four-body">
+                <p className="opt-four-kicker">Option four</p>
+                <h3>Let TalkMate answer it.</h3>
+                <p>It picks up every call in your business name, day or night, books the job and sends you the details. You finish the job you&apos;re on. $297 a month.</p>
+              </div>
+              <div className="opt-four-ctas">
+                <a className="btn btn-primary" href="/trial"><span>Start for free →</span></a>
+                <a className="opt-four-call" href={`tel:${DEMO_LINE_TEL}`} onClick={() => track('demo_call_click', { location: 'home_options' })}>Or ring our AI: <b>{DEMO_LINE_DISPLAY}</b></a>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* 03b WHAT IS TALKMATE */}
