@@ -13,7 +13,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/" className="btn-orange">Back to home</Link>
-          <Link href="/trial" className="btn-ghost">Book your free trial</Link>
+          <Link href="/trial" className="btn-ghost">Start for free</Link>
         </div>
       </div>
     </div>

@@ -6,6 +6,8 @@ import IntroVideo from '@/components/IntroVideo'
 import { WHAT_IT_DOES } from '@/lib/what-it-does'
 import { captureAttribution } from '@/lib/attribution'
 import { track } from '@/lib/track'
+import { DEMO_LINE_TEL, DEMO_LINE_DISPLAY } from '@/lib/demo-line'
+import { useStickyOffset } from '@/lib/use-sticky-offset'
 import { calendlySrc as buildCalendlySrc, startTrialRequest, completeTrialRequest, type TrialDone } from '@/lib/trial'
 
 // Free 14-day trial: a 3-step form (Dec 2026).
@@ -15,8 +17,6 @@ import { calendlySrc as buildCalendlySrc, startTrialRequest, completeTrialReques
 // Small steps first, then the bigger ask: each "Next" is a little yes.
 
 // The live demo line: a TalkMate agent answers it 24/7.
-const DEMO_LINE_TEL = '+61480892284'
-const DEMO_LINE_DISPLAY = '0480 892 284'
 
 const STEPS = [
   ['30 seconds', 'Tell us who you are and what your business is called.'],
@@ -36,6 +36,8 @@ export default function TrialPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState<TrialDone | null>(null)
+  const mbarRef = useRef<HTMLDivElement | null>(null)
+  useStickyOffset(mbarRef, !(step === 3 && done))
   const step2First = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -137,11 +139,16 @@ export default function TrialPage() {
           <section className="trial-intro">
             <h1>TalkMate takes your calls. <span>You take care of the business.</span></h1>
             <p className="trial-offer">We set it up for you. Try it free for 14 days, no card needed.</p>
+            <ul className="trial-proof">
+              <li>Gold Coast owned</li>
+              <li>Set up with you personally</li>
+              <li>14 day money-back guarantee</li>
+            </ul>
           </section>
 
           <section className="trial-video">
             <IntroVideo location="trial" />
-            <a className="trial-jump" href="#trial-form">Start my free trial</a>
+            <a className="trial-jump" href="#trial-form">Start for free</a>
           </section>
 
           <section className="trial-leadwrap">
@@ -194,7 +201,7 @@ export default function TrialPage() {
                 </div>
               ))}
             </div>
-            <a className="trial-list-cta" href="#trial-form">Start my free trial</a>
+            <a className="trial-list-cta" href="#trial-form">Start for free</a>
           </section>
 
           <div className="trial-form" id="trial-form">
@@ -206,7 +213,7 @@ export default function TrialPage() {
 
             {step === 1 ? (
               <form onSubmit={nextFromStep1} className="trial-stepform" key="s1">
-                <h2>Start your free 14-day trial</h2>
+                <h2>Start for free</h2>
                 <p className="trial-sub">First, who should we talk to?</p>
                 <label>Your name<input name="full_name" required autoComplete="name" maxLength={120} value={name} onChange={e => setName(e.target.value)} /></label>
                 <label>Mobile<input name="phone" required type="tel" autoComplete="tel" inputMode="tel" maxLength={40} value={phone} onChange={e => setPhone(e.target.value)} /></label>
@@ -229,6 +236,11 @@ export default function TrialPage() {
           </div>
         </div>
       </main>
+
+      <div className="trial-mbar" ref={mbarRef}>
+        <a className="trial-mbar-call" href={`tel:${DEMO_LINE_TEL}`} onClick={() => track('demo_call_click', { location: 'trial_bar' })}>Call our AI</a>
+        <a className="trial-mbar-start" href="#trial-form">Start for free</a>
+      </div>
     </div>
   )
 }
@@ -298,6 +310,13 @@ const CSS = `
 .trial-leadwrap { grid-area: lead; }
 .trial-callwrap { grid-area: call; }
 .trial-jump { display: none; }
+.trial-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 14px 0 0; }
+.trial-proof li { padding: 6px 12px; border-radius: 999px; background: rgba(34,197,94,0.12); color: #0F6B4C; font-size: 13.5px; font-weight: 700; }
+.trial-proof li::before { content: '✓ '; }
+.trial-mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid rgba(27,36,51,0.1); box-shadow: 0 -10px 30px -12px rgba(27,36,51,0.25); }
+.trial-mbar a { flex: 1; text-align: center; padding: 14px 10px; border-radius: 999px; font-size: 16px; font-weight: 800; text-decoration: none; }
+.trial-mbar-call { border: 2px solid var(--orange); color: var(--orange); background: #fff; }
+.trial-mbar-start { background: var(--orange); color: #fff; }
 .trial-how { grid-area: how; }
 .trial-form { grid-area: form; }
 .trial-list { grid-area: list; margin-top: 56px; padding-top: 48px; border-top: 1px solid rgba(27,36,51,0.1); }
@@ -377,7 +396,11 @@ const CSS = `
   .trial-progress span { transition: none; }
 }
 @media (max-width: 900px) {
-  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'video' 'lead' 'form' 'call' 'how' 'list'; row-gap: 24px; }
+  .trial-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'call' 'video' 'lead' 'form' 'how' 'list'; row-gap: 24px; }
+  .trial-main { padding-bottom: 110px; }
+  .trial-mbar { display: flex; }
+  .trial-proof { gap: 6px; }
+  .trial-proof li { padding: 5px 10px; font-size: 12.5px; }
   .trial-intro h1 { margin-bottom: 12px; }
   .trial-offer { font-size: 16px; }
   .trial-leadwrap .trial-lead { margin-bottom: 0; }

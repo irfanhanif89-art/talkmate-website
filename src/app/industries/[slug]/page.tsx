@@ -36,7 +36,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
         eyebrow={ind.hero.eyebrow}
         title={<>{ind.hero.title} <span style={{ color: 'var(--orange)' }}>{ind.hero.accent}</span></>}
         sub={ind.hero.sub}
-        primary={{ label: 'Book your free 14-day trial', href: '/trial' }}
+        primary={{ label: 'Start for free', href: '/trial' }}
         secondary={{ label: 'See pricing', href: '/pricing' }}
       />
 
@@ -151,7 +151,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       <FinalCTA
         heading={<>Ready for <span className="orange">a second you</span>?</>}
         sub={`We set TalkMate up for your ${ind.name.toLowerCase()} business within 24 hours. Then you try it free for 14 days, no card needed.`}
-        primary="Book your free 14-day trial"
+        primary="Start for free"
         primaryHref="/trial"
       />
     </>

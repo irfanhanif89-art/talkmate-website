@@ -66,14 +66,14 @@
 /* ---------- Header ---------- */
 .tm-home header { padding-top: 22px; padding-bottom: 8px; }
 .tm-home .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.tm-home .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; font-size: 19px; }
+.tm-home .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; font-size: 24px; }
 .tm-home .brand-mark {
-  width: 26px; height: 26px; flex-shrink: 0;
+  width: 44px; height: 44px; flex-shrink: 0;
   /* Canonical refreshed logo (squircle + gradient + sheen + wifi) — baked into the SVG */
   background: url("/logo-mark.svg") center / contain no-repeat;
 }
 
-.tm-home .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); }
+.tm-home .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .tm-home .nav-links a:hover { color: var(--ink); transition: color .15s ease; }
 
 .tm-home .nav-right { display: flex; align-items: center; gap: 14px; }
@@ -87,12 +87,12 @@
   transition: all .15s ease;
 }
 .tm-home .phone-pill:hover { background: rgba(255, 107, 53, 0.12); border-color: rgba(255, 107, 53, 0.45); color: var(--ink); }
-.tm-home .login { font-size: 14px; color: var(--muted); padding: 0 6px; }
+.tm-home .login { font-size: 15px; font-weight: 600; color: var(--ink); padding: 0 6px; }
 .tm-home .login:hover { color: var(--ink); }
 .tm-home .signup {
-  padding: 10px 18px; border-radius: var(--radius-pill);
+  padding: 13px 26px; border-radius: var(--radius-pill);
   background: linear-gradient(180deg, var(--orange) 0%, #E85A26 100%);
-  color: #fff; font-weight: 600; font-size: 14px;
+  color: #fff; font-weight: 800; font-size: 16px; white-space: nowrap;
   box-shadow: 0 6px 20px -8px rgba(255, 107, 53, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: filter .15s ease, transform .15s ease;
 }
@@ -503,7 +503,11 @@
   .tm-home { --pad: 20px; }
   .tm-home .nav-links { display: none; }
   .tm-home .login { display: inline-block; }
-  .tm-home .signup { padding: 9px 16px; font-size: 13px; }
+  .tm-home .signup { padding: 10px 16px; font-size: 14px; }
+  .tm-home .brand { font-size: 20px; gap: 9px; }
+  .tm-home .brand-mark { width: 36px; height: 36px; }
+  .tm-home .nav-right { gap: 8px; }
+  .tm-home .login { font-size: 14px; padding: 0 4px; }
   .tm-home .phone-pill { padding: 9px 10px; font-size: 0; gap: 0; }
   .tm-home .phone-pill .num-text { display: none; }
   .tm-home .phone-pill .ico { font-size: 14px; }
@@ -1087,3 +1091,10 @@
 }
 .tm-home .price-simple-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px auto 0; }
 @media (max-width: 560px) { .tm-home .price-simple-ctas .btn { width: 100%; justify-content: center; } }
+
+/* Demo line under the hero buttons: customers ring it to hear the AI */
+.tm-home .hero-demo-line { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 16px 10px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(232,98,42,0.45); background: rgba(232,98,42,0.08); color: var(--ink); font-size: 15px; font-weight: 500; }
+.tm-home .hero-demo-line b { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tm-home .hero-demo-line:hover { background: rgba(232,98,42,0.16); }
+.tm-home .hero-demo-icon { width: 30px; height: 30px; border-radius: 999px; background: var(--orange); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+@media (max-width: 900px) { .tm-home .hero-demo-line { display: flex; width: 100%; box-sizing: border-box; justify-content: flex-start; } }

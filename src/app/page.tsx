@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import './talkmate-home.css'
 import IntroVideo, { INTRO_VIDEO_LENGTH } from '@/components/IntroVideo'
 import { WHAT_IT_DOES } from '@/lib/what-it-does'
+import { DEMO_LINE_TEL, DEMO_LINE_DISPLAY } from '@/lib/demo-line'
+import { track } from '@/lib/track'
+import { useStickyOffset } from '@/lib/use-sticky-offset'
 
 const HERO_DOES = [
   'Answers every call, day or night',
@@ -99,6 +102,8 @@ export default function HomePage() {
   // ----- sticky CTA -----
   const [stickyShow, setStickyShow] = useState(false)
   const [stickyDismissed, setStickyDismissed] = useState(false)
+  const stickyRef = useRef<HTMLDivElement | null>(null)
+  useStickyOffset(stickyRef, stickyShow && !stickyDismissed)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -216,8 +221,16 @@ export default function HomePage() {
             <span>TalkMate</span>
           </a>
 
+          <div className="nav-links">
+            <a href="/how-it-works">How it works</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/industries">Industries</a>
+            <a href="/faq">FAQ</a>
+          </div>
+
           <div className="nav-right">
             <a className="login" href="https://app.talkmate.com.au/login">Log in</a>
+            <a className="signup" href="/trial">Start for free</a>
           </div>
         </nav>
       </header>
@@ -241,12 +254,19 @@ export default function HomePage() {
 
             <div className="cta-row">
               <a className="btn btn-primary" href="/trial">
-                <span>Book your free 14-day trial →</span>
+                <span>Start for free →</span>
               </a>
               <button type="button" className="btn btn-secondary" onClick={handleDemoClick} disabled={vapiState === 'connecting'}>
                 {vapiState === 'active' ? 'End the demo call' : vapiState === 'connecting' ? 'Connecting…' : 'Hear it answer a call'}
               </button>
             </div>
+
+            <a className="hero-demo-line" href={`tel:${DEMO_LINE_TEL}`} onClick={() => track('demo_call_click', { location: 'home_hero' })}>
+              <span className="hero-demo-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
+              </span>
+              <span>Or ring our AI now: <b>{DEMO_LINE_DISPLAY}</b></span>
+            </a>
 
             <a className="hero-watch" href="#what-is-talkmate" onClick={handleAnchor}>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11.2-6.9a1 1 0 0 0 0-1.72L9.5 4.24A1 1 0 0 0 8 5.1z" /></svg>
@@ -258,12 +278,12 @@ export default function HomePage() {
             <div className="trust-row">
               <span><span className="tick">✓</span> Set up for you</span>
               <span><span className="tick">✓</span> Ready in 24 hours</span>
-              <span><span className="tick">✓</span> Free 14-day trial</span>
-              <span><span className="tick">✓</span> Cancel anytime</span>
+              <span><span className="tick">✓</span> 14 days free, no card</span>
+              <span><span className="tick">✓</span> 14 day money-back guarantee</span>
             </div>
 
             <p className="real-trust">
-              Trusted by real Australian businesses including Hume Towing (Gold Coast).
+              Built and run on the Gold Coast. We set it up with you personally, on a call.
             </p>
 
           </section>
@@ -347,7 +367,7 @@ export default function HomePage() {
             <p className="section-sub wid-video-intro">I&apos;m Irfan, the founder. In 2 minutes: a bit about me, then how TalkMate takes the calls, the bookings and the paperwork off your plate.</p>
             <div className="wid-video">
               <IntroVideo location="home" />
-              <a className="btn btn-primary" href="/trial"><span>Book your free 14-day trial →</span></a>
+              <a className="btn btn-primary" href="/trial"><span>Start for free →</span></a>
             </div>
             <p className="section-sub"><b>The full list.</b> Every job TalkMate takes off your hands, and what that means for your business.</p>
 
@@ -392,7 +412,7 @@ export default function HomePage() {
             </div>
 
             <div className="how-cta">
-              <a className="btn btn-primary" href="/trial"><span>Start my free trial</span></a>
+              <a className="btn btn-primary" href="/trial"><span>Start for free →</span></a>
             </div>
           </div>
         </section>
@@ -485,14 +505,14 @@ export default function HomePage() {
 
             <div className="price-trust-row">
               <span><span className="tk">✓</span> No setup fee</span>
-              <span><span className="tk">✓</span> Free 14-day trial</span>
+              <span><span className="tk">✓</span> 14 days free, no card</span>
               <span><span className="tk">✓</span> No lock-in contracts</span>
               <span><span className="tk">✓</span> 14 day money-back</span>
             </div>
 
             <div className="price-simple-ctas">
               <a className="btn btn-primary" href="/pricing"><span>See everything included →</span></a>
-              <a className="btn btn-secondary" href="/trial">Book your free 14-day trial</a>
+              <a className="btn btn-secondary" href="/trial">Start for free</a>
             </div>
 
             <p className="price-footnote">Set up for you, usually within 24 hours. Prices include GST.</p>
@@ -545,11 +565,11 @@ export default function HomePage() {
 
       {/* STICKY CTA */}
       {!stickyDismissed && (
-        <div className={`sticky-cta${stickyShow ? ' show' : ''}`}>
+        <div ref={stickyRef} className={`sticky-cta${stickyShow ? ' show' : ''}`}>
           <p><span className="accent">Every missed call</span> is a job for someone else. Try TalkMate free for 14 days.</p>
           <div className="sticky-right">
-            <a className="btn-pill" href="/pricing">Pricing</a>
-            <a className="btn-pill btn-pill-primary" href="/trial">Free trial →</a>
+            <a className="btn-pill" href={`tel:${DEMO_LINE_TEL}`} onClick={() => track('demo_call_click', { location: 'home_sticky' })}>Call our AI</a>
+            <a className="btn-pill btn-pill-primary" href="/trial">Start for free →</a>
             <button className="sticky-close" aria-label="Dismiss" onClick={dismissSticky}>×</button>
           </div>
         </div>

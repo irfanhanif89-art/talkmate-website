@@ -35,7 +35,7 @@ export default function PartnersPage() {
         title={<>Earn <span style={{ color: '#15803D' }}>monthly income</span> sharing TalkMate.</>}
         sub="Refer once. Earn every month. 15% of what they pay, into your bank on the 1st. No limits, and it doesn&apos;t run out."
         primary={{ label: 'Join the Partner Program', href: '#join' }}
-        secondary={{ label: 'Book a free trial', href: '/trial' }}
+        secondary={{ label: 'Start for free', href: '/trial' }}
       />
 
       <section style={{ background: 'var(--bg)' }}>
