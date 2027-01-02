@@ -1,0 +1,33 @@
+# TalkMate
+
+> TalkMate is an Australian AI receptionist and answering service for tradies and small businesses. It answers every call 24/7 in the business's own name, takes the caller's details, spots urgent jobs, books jobs or saves a callback, texts the customer to confirm, and sends the owner a summary of every call in the TalkMate app. Gold Coast owned and operated.
+
+Key facts:
+- Price: $297 a month, GST included, with 300 answered calls a month. No setup fee, no lock-in, cancel anytime.
+- Setup: done for the customer, usually within 24 hours. The business keeps its existing phone number and forwards calls to TalkMate.
+- Trial: we set it up for free, then the business tries it on real calls for 14 days. No card needed.
+- Built for: electricians, plumbers, air conditioning, solar and battery installers and other trades, plus property managers, clinics and other busy Australian small businesses.
+- If a caller asks, the receptionist always says it is an AI.
+- Data is stored in Australia.
+- Demo line: ring 0480 892 284 to hear it answer.
+
+## Main pages
+- [Home](https://talkmate.com.au/): what TalkMate does and why it was built
+- [Pricing](https://talkmate.com.au/pricing): $297 a month and what is included
+- [How it works](https://talkmate.com.au/how-it-works): setup, testing and the free trial
+- [Features](https://talkmate.com.au/features): everything the receptionist does
+- [Questions and answers](https://talkmate.com.au/faq)
+- [Start for free](https://talkmate.com.au/trial)
+
+## For tradies
+- [AI receptionist for tradies](https://talkmate.com.au/industries/trades)
+- [AI receptionist for electricians](https://talkmate.com.au/ai-receptionist/electricians)
+- [AI receptionist for plumbers](https://talkmate.com.au/ai-receptionist/plumbers)
+- [AI receptionist for air conditioning businesses](https://talkmate.com.au/ai-receptionist/air-conditioning)
+- [AI receptionist for solar and battery installers](https://talkmate.com.au/ai-receptionist/solar-and-battery)
+
+## Other industries
+- [All industries](https://talkmate.com.au/industries)
+- [Property management](https://talkmate.com.au/industries/property-management)
+- [Real estate](https://talkmate.com.au/industries/real-estate)
+- [Healthcare and clinics](https://talkmate.com.au/industries/healthcare)

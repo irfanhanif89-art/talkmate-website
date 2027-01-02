@@ -2,6 +2,7 @@ import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import { Phone } from 'lucide-react'
 import { pageMeta } from '@/lib/seo'
+import { JsonLd, faqLd } from '@/lib/jsonld'
 
 export const metadata = pageMeta('/faq', 'Questions and answers · TalkMate AI Receptionist', 'Answers to common questions about TalkMate: pricing, setup, how calls are handled, keeping your number and the free trial.')
 
@@ -40,6 +41,7 @@ const SECTIONS: Array<{ heading: string; faqs: Array<{ q: string; a: string }> }
 export default function FAQPage() {
   return (
     <>
+      <JsonLd data={faqLd(SECTIONS.flatMap(s => s.faqs))} />
       <PageHero
         eyebrow="Questions"
         title={<>Honest answers. <span style={{ color: 'var(--orange)' }}>No spin.</span></>}

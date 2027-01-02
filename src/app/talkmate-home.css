@@ -829,7 +829,7 @@
 .tm-home .final-fineprint { color: var(--vmuted); font-size: 13px; margin-top: 4px; }
 
 .tm-home .footer { border-top: 1px solid var(--border); padding: 56px 0 28px; position: relative; z-index: 1; background: #EEF2F7; }
-.tm-home .footer-inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 42px; }
+.tm-home .footer-inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 36px; }
 .tm-home .footer-brand .brand { margin-bottom: 14px; }
 .tm-home .footer-brand p { margin: 0 0 4px; color: var(--muted); font-size: 13.5px; max-width: 280px; line-height: 1.55; }
 .tm-home .footer-brand .footer-muted { color: var(--vmuted); font-size: 12.5px; margin-top: 8px; }

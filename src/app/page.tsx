@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import './talkmate-home.css'
+import { JsonLd, serviceLd } from '@/lib/jsonld'
+import { TRADE_PAGES } from '@/lib/trade-pages'
 import IntroVideo, { INTRO_VIDEO_LENGTH } from '@/components/IntroVideo'
 import { WHAT_IT_DOES } from '@/lib/what-it-does'
 import { DEMO_LINE_TEL, DEMO_LINE_DISPLAY } from '@/lib/demo-line'
@@ -222,6 +224,7 @@ export default function HomePage() {
 
   return (
     <div className="tm-home">
+      <JsonLd data={serviceLd({ audience: 'Australian tradies and small businesses', url: 'https://talkmate.com.au' })} />
       <header className="wrap" data-screen-label="Header">
         <nav className="nav">
           <a href="/" className="brand" aria-label="TalkMate home">
@@ -585,6 +588,13 @@ export default function HomePage() {
               <a href="/industries">Industries</a>
             </div>
             <div className="footer-col">
+              <p className="footer-h">For tradies</p>
+              <a href="/industries/trades">All trades</a>
+              {TRADE_PAGES.map(t => (
+                <a key={t.slug} href={`/ai-receptionist/${t.slug}`}>{t.trade.charAt(0).toUpperCase() + t.trade.slice(1)}</a>
+              ))}
+            </div>
+            <div className="footer-col">
               <p className="footer-h">Company</p>
               <a href="/about">About us</a>
               <a href="/partners">Partner program</a>
@@ -601,7 +611,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>© 2026 TalkMate Pty Ltd · Gold Coast, QLD</p>
+            <p>© {new Date().getFullYear()} TalkMate Pty Ltd · Gold Coast, QLD</p>
             <p>Built on the <span className="orange">Gold Coast</span> for Australian business.</p>
           </div>
         </div>
