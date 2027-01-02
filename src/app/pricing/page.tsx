@@ -1,4 +1,5 @@
 import PageHero from '@/components/PageHero'
+import { JsonLd, serviceLd } from '@/lib/jsonld'
 import PricingCards from '@/components/PricingCards'
 import PricingTrialForm from '@/components/PricingTrialForm'
 import NewYearStack from '@/components/NewYearStack'
@@ -21,6 +22,7 @@ const FAQS = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={serviceLd({ url: 'https://talkmate.com.au/pricing' })} />
       <PageHero
         eyebrow="Pricing"
         title={<>$297 a month. <span style={{ color: 'var(--orange)' }}>Everything included.</span></>}

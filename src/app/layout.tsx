@@ -6,14 +6,15 @@ import StickyBottomBar from '@/components/StickyBottomBar'
 import ChatbotWidget from '@/components/ChatbotWidget'
 import AttributionCapture from '@/components/AttributionCapture'
 import { GOOGLE_ADS_ID } from '@/lib/track'
+import { JsonLd, organizationLd, websiteLd } from '@/lib/jsonld'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://talkmate.com.au'),
-  title: "TalkMate, Australia's AI Receptionist for Small Business",
-  description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
+  title: "TalkMate: AI Receptionist for Australian Tradies and Small Business",
+  description: 'TalkMate is an AI receptionist and answering service for Australian tradies and small businesses. It answers every call 24/7 in your business name, takes the details, books the job and lets you know in the app. Set up for you within 24 hours.',
   openGraph: {
-    title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
+    title: "TalkMate: AI Receptionist for Australian Tradies and Small Business",
+    description: 'TalkMate is an AI receptionist and answering service for Australian tradies and small businesses. It answers every call 24/7 in your business name, takes the details, books the job and lets you know in the app. Set up for you within 24 hours.',
     url: 'https://talkmate.com.au',
     siteName: 'TalkMate',
     locale: 'en_AU',
@@ -22,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "TalkMate, Australia's AI Receptionist for Small Business",
-    description: 'TalkMate is an AI receptionist for busy Australian businesses. It answers every call 24/7, takes the details, books the job and lets you know in the app. Free 14-day trial.',
+    title: "TalkMate: AI Receptionist for Australian Tradies and Small Business",
+    description: 'TalkMate is an AI receptionist and answering service for Australian tradies and small businesses. It answers every call 24/7 in your business name, takes the details, books the job and lets you know in the app. Set up for you within 24 hours.',
     images: ['/og-image.png'],
   },
 }
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             />
           </noscript>
         )}
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <AttributionCapture />
         <Nav />
         <main>{children}</main>

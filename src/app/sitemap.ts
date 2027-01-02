@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { INDUSTRIES } from '@/lib/industries'
 import { RECEPTIONISTS } from '@/lib/receptionists'
 import { posts } from './blog/data/posts'
+import { TRADE_PAGES } from '@/lib/trade-pages'
 
 const BASE = 'https://talkmate.com.au'
 
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   return [
     ...main.map(([path, priority]) => ({ url: `${BASE}${path}`, priority })),
+    ...TRADE_PAGES.map(t => ({ url: `${BASE}/ai-receptionist/${t.slug}`, priority: 0.8 })),
     ...INDUSTRIES.map(i => ({ url: `${BASE}/industries/${i.slug}`, priority: 0.7 })),
     ...RECEPTIONISTS.map(r => ({ url: `${BASE}/receptionist/${r.slug}`, priority: 0.4 })),
     ...posts.map(p => ({ url: `${BASE}/blog/${p.slug}`, priority: 0.5 })),

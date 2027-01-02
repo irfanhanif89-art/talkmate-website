@@ -9,6 +9,8 @@ import { INDUSTRIES, getIndustry, INDUSTRY_CRM } from '@/lib/industries'
 import { Database } from 'lucide-react'
 import { receptionistForIndustry } from '@/lib/receptionists'
 import { pageMeta } from '@/lib/seo'
+import { TRADE_PAGES } from '@/lib/trade-pages'
+import { JsonLd, breadcrumbLd } from '@/lib/jsonld'
 
 export async function generateStaticParams() {
   return INDUSTRIES.map(i => ({ slug: i.slug }))
@@ -19,8 +21,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   if (!i) return { title: 'Industry · TalkMate' }
   return pageMeta(
     `/industries/${i.slug}`,
-    `${i.name} · TalkMate AI Receptionist`,
-    `${i.tagline} TalkMate answers, captures, and confirms every call for ${i.name.toLowerCase()} in Australia.`,
+    i.seoTitle ?? `${i.name} · TalkMate AI Receptionist`,
+    i.seoDescription ?? `${i.tagline} TalkMate answers, captures, and confirms every call for ${i.name.toLowerCase()} in Australia.`,
   )
 }
 
@@ -32,6 +34,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: ind.name, path: `/industries/${ind.slug}` }])} />
       <PageHero
         eyebrow={ind.hero.eyebrow}
         title={<>{ind.hero.title} <span style={{ color: 'var(--orange)' }}>{ind.hero.accent}</span></>}
@@ -118,6 +121,27 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {ind.slug === 'trades' && (
+        <section style={{ background: 'var(--light)' }}>
+          <div className="section-pad" style={{ maxWidth: 980, margin: '0 auto', textAlign: 'center' as const }}>
+            <div className="section-eyebrow">Pick your trade</div>
+            <h2 style={{ fontSize: 'clamp(24px, 3.4vw, 32px)', fontWeight: 800, color: 'var(--ink)', letterSpacing: '-1px', lineHeight: 1.15, margin: '10px 0 24px' }}>
+              See how it works for <span style={{ color: 'var(--orange)' }}>your trade</span>.
+            </h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+              {TRADE_PAGES.map(t => (
+                <Link key={t.slug} href={`/ai-receptionist/${t.slug}`} style={{
+                  padding: '12px 18px', borderRadius: 12, background: 'white', border: '1px solid var(--edge)',
+                  color: 'var(--navy)', fontWeight: 700, fontSize: 15, textDecoration: 'none',
+                }}>
+                  AI receptionist for {t.trade} →
+                </Link>
+              ))}
             </div>
           </div>
         </section>

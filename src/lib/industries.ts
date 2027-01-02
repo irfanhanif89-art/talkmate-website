@@ -6,6 +6,8 @@ export interface IndustryDef {
   slug: string
   name: string
   tagline: string
+  seoTitle?: string        // overrides the default '<name> · TalkMate AI Receptionist'
+  seoDescription?: string
   hero: { eyebrow: string; title: string; accent: string; sub: string }
   handles: Array<[string, string]>   // [what it does, what that means for you]
   demo: {
@@ -110,6 +112,8 @@ export const INDUSTRIES: IndustryDef[] = [
     slug: 'trades',
     name: 'Trades & Services',
     tagline: "Jobs booked while you're on the tools.",
+    seoTitle: 'AI Receptionist for Tradies in Australia · TalkMate',
+    seoDescription: 'An AI receptionist and answering service for Australian tradies. TalkMate answers every call in your business name while you are on the tools, spots the emergencies and books the jobs. $297 a month, no lock-in.',
     hero: {
       eyebrow: 'Trades & Services',
       title: 'You stay on the tools.',
@@ -160,12 +164,6 @@ export const INDUSTRIES: IndustryDef[] = [
         { from: 'caller', text: 'Adam, 0412 555 234.' },
         { from: 'agent', text: "All booked in, Adam. The driver will text you when they're 5 minutes away.", orange: true },
       ],
-    },
-    testimonial: {
-      quote: 'I was driving at 11pm when a breakdown came in. TalkMate took the whole job, wrote it all down and texted the customer. I just drove to the location.',
-      name: 'Ben, Hume Towing',
-      location: 'Gold Coast',
-      badge: 'TalkMate customer',
     },
   },
   {

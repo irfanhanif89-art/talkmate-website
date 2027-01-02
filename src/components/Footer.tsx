@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Logo from './Logo'
+import { TRADE_PAGES } from '@/lib/trade-pages'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -28,6 +29,11 @@ export default function Footer() {
           { href: '/#app', label: 'iPhone app' },
         ]} />
 
+        <FooterCol heading="For tradies" links={[
+          { href: '/industries/trades', label: 'All trades' },
+          ...TRADE_PAGES.map(t => ({ href: `/ai-receptionist/${t.slug}`, label: t.trade.charAt(0).toUpperCase() + t.trade.slice(1) })),
+        ]} />
+
         <FooterCol heading="Company" links={[
           { href: '/about', label: 'About us' },
           { href: '/partners', label: 'Partner program' },
@@ -50,7 +56,7 @@ export default function Footer() {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap',
         fontSize: 12, color: 'rgba(27,36,51,0.61)',
       }}>
-        <span>© 2026 TalkMate Pty Ltd · Gold Coast, QLD</span>
+        <span>© {new Date().getFullYear()} TalkMate Pty Ltd · Gold Coast, QLD</span>
         <span>Built on the <span style={{ color: 'var(--orange)' }}>Gold Coast</span> for Australian business</span>
       </div>
     </footer>
